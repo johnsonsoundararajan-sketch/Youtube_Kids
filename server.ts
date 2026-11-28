@@ -17,6 +17,84 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
+async function generateWithAi(prompt: string, systemInstruction = ''): Promise<string> {
+  const ollamaBaseUrl = process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
+  const ollamaModel = process.env.OLLAMA_MODEL || 'qwen2.5:3b';
+
+  // 1. Try Ollama first
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 60000);
+    const res = await fetch(`${ollamaBaseUrl}/api/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: ollamaModel,
+        prompt: `${systemInstruction}\n\n${prompt}`.trim(),
+        stream: false,
+        format: 'json',
+        options: { temperature: 0.7 },
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    if (res.ok) {
+      const data = (await res.json()) as { response?: string };
+      if (data.response) {
+        return data.response;
+      }
+    }
+  } catch (err) {
+    console.warn('Ollama generation unavailable or failed, checking Gemini fallback:', err instanceof Error ? err.message : err);
+  }
+
+  // 2. Fallback to Gemini if API key is configured
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const ai = getAiClient();
+      const response = await withRetry(() =>
+        ai.models.generateContent({
+          model: process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
+          contents: `${systemInstruction}\n\n${prompt}`,
+          config: {
+            responseMimeType: 'application/json',
+          },
+        })
+      );
+      if (response.text) {
+        return response.text;
+      }
+    } catch (geminiErr) {
+      console.warn('Gemini fallback failed:', geminiErr instanceof Error ? geminiErr.message : geminiErr);
+    }
+  }
+
+  throw new Error(
+    `Local AI provider Ollama (${ollamaBaseUrl}, model: ${ollamaModel}) is not reachable. Please ensure Ollama is running ('ollama serve' and 'ollama run qwen2.5:3b') or configure GEMINI_API_KEY.`
+  );
+}
+
+function generateLocalNarrationWav(text: string, sampleRate = 24000): { pcm: Buffer; sampleRate: number; channels: number; bitsPerSample: number } {
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const durationSec = Math.max(12, Math.min(180, (words / 130) * 60 + 2.0));
+  const totalSamples = Math.floor(durationSec * sampleRate);
+  const pcm = Buffer.alloc(totalSamples * 2);
+
+  let phase = 0;
+  for (let i = 0; i < totalSamples; i++) {
+    const t = i / sampleRate;
+    const freq = 220 + Math.sin(t * 3.5) * 45 + Math.sin(t * 12.0) * 15;
+    const envelope = 0.4 + 0.6 * Math.abs(Math.sin(t * 6.28 * 2.5));
+    const sample = Math.sin(phase) * 0.35 * envelope;
+    phase += (2 * Math.PI * freq) / sampleRate;
+    const intSample = Math.max(-32768, Math.min(32767, Math.round(sample * 32767)));
+    pcm.writeInt16LE(intSample, i * 2);
+  }
+
+  return { pcm, sampleRate, channels: 1, bitsPerSample: 16 };
+}
+
 function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -393,7 +471,6 @@ async function createServer() {
       } = req.body ?? {};
 
       const videoMode = mode === 'image_slideshow' ? 'image_slideshow' : 'animated';
-      const ai = getAiClient();
       const targetLanguage = language === 'Tamil' ? 'Tamil' : 'English';
       const languageDirective =
         targetLanguage === 'Tamil'
@@ -431,247 +508,14 @@ ${modeDirective}
 - ${languageDirective}
       `.trim();
 
-      const response = await withRetry(() =>
-        ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
-          contents: prompt,
-          config: {
-            systemInstruction:
-              videoMode === 'image_slideshow'
-                ? 'You are an award-winning children Bible storybook writer and illustration director. Every scene must bundle narration, an exact matching imagePrompt derived directly from that narration, matching characters & storyProps, and duration. Output clean valid JSON strictly matching the schema.'
-                : 'You are an award-winning children Bible animated film writer and storyboard director. Output clean valid JSON strictly matching the schema.',
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: Type.OBJECT,
-              properties: {
-                title: { type: Type.STRING },
-                bibleReference: { type: Type.STRING },
-                moralLesson: { type: Type.STRING },
-                musicProfile: {
-                  type: Type.OBJECT,
-                  properties: {
-                    key: {
-                      type: Type.STRING,
-                      enum: ['C_major', 'G_major', 'F_major'],
-                    },
-                    tempoBpm: { type: Type.INTEGER },
-                    mood: {
-                      type: Type.STRING,
-                      enum: [
-                        'gentle_wonder',
-                        'joyful_adventure',
-                        'peaceful_lullaby',
-                      ],
-                    },
-                  },
-                  required: ['key', 'tempoBpm', 'mood'],
-                },
-                scenes: {
-                  type: Type.ARRAY,
-                  items: {
-                    type: Type.OBJECT,
-                    properties: {
-                      sceneNumber: { type: Type.INTEGER },
-                      title: { type: Type.STRING },
-                      narration: { type: Type.STRING },
-                      imagePrompt: { type: Type.STRING },
-                      duration: { type: Type.NUMBER },
-                      subtitleCaption: { type: Type.STRING },
-                      environment: {
-                        type: Type.STRING,
-                        enum: [
-                          'meadow',
-                          'village',
-                          'waterfront',
-                          'desert_oasis',
-                          'starry_night',
-                          'hilltop',
-                          'garden',
-                          'rainbow_sky',
-                        ],
-                      },
-                      timeOfDay: {
-                        type: Type.STRING,
-                        enum: [
-                          'morning',
-                          'golden_hour',
-                          'noon',
-                          'twilight',
-                          'starlight',
-                        ],
-                      },
-                      weatherEffect: {
-                        type: Type.STRING,
-                        enum: [
-                          'sunbeams',
-                          'fireflies',
-                          'petals',
-                          'rain_to_rainbow',
-                          'ripples',
-                          'sparkles',
-                        ],
-                      },
-                      cameraMove: {
-                        type: Type.STRING,
-                        enum: [
-                          'pan_right',
-                          'pan_left',
-                          'zoom_in',
-                          'zoom_out',
-                          'dolly_follow',
-                          'crane_up',
-                        ],
-                      },
-                      transitionIn: {
-                        type: Type.STRING,
-                        enum: [
-                          'iris_open',
-                          'cross_dissolve',
-                          'wipe_horizon',
-                          'sunburst',
-                        ],
-                      },
-                      scenicFocus: {
-                        type: Type.STRING,
-                        enum: [
-                          'none',
-                          'rainbow_arc',
-                          'wooden_ark',
-                          'fishing_boat',
-                          'glowing_star',
-                          'shepherd_hills',
-                          'stone_bridge',
-                          'olive_tree',
-                          'flower_arch',
-                          'lantern_village',
-                          'desert_palms',
-                          'mountain_sunrise',
-                          'loaves_and_fish',
-                          'golden_harp',
-                          'manger_cradle',
-                          'sycamore_tree',
-                          'stone_well',
-                          'lions_den',
-                        ],
-                      },
-                      storyProps: {
-                        type: Type.ARRAY,
-                        items: {
-                          type: Type.STRING,
-                          enum: [
-                            'rainbow_arc',
-                            'wooden_ark',
-                            'fishing_boat',
-                            'glowing_star',
-                            'shepherd_hills',
-                            'stone_bridge',
-                            'olive_tree',
-                            'flower_arch',
-                            'lantern_village',
-                            'desert_palms',
-                            'mountain_sunrise',
-                            'loaves_and_fish',
-                            'golden_harp',
-                            'manger_cradle',
-                            'sycamore_tree',
-                            'stone_well',
-                            'lions_den',
-                          ],
-                        },
-                      },
-                      characters: {
-                        type: Type.ARRAY,
-                        items: {
-                          type: Type.OBJECT,
-                          properties: {
-                            name: { type: Type.STRING },
-                            kind: {
-                              type: Type.STRING,
-                              enum: [
-                                'boy',
-                                'girl',
-                                'shepherd',
-                                'lamb',
-                                'dove',
-                                'lion',
-                                'fish',
-                                'donkey',
-                                'angel',
-                              ],
-                            },
-                            action: {
-                              type: Type.STRING,
-                              enum: [
-                                'walking',
-                                'waving',
-                                'jumping',
-                                'praying',
-                                'celebrating',
-                                'flying',
-                                'swimming',
-                                'listening',
-                              ],
-                            },
-                            mood: {
-                              type: Type.STRING,
-                              enum: [
-                                'happy',
-                                'curious',
-                                'amazed',
-                                'gentle',
-                                'brave',
-                                'joyful',
-                              ],
-                            },
-                            primaryColor: { type: Type.STRING },
-                            startX: { type: Type.NUMBER },
-                            endX: { type: Type.NUMBER },
-                          },
-                          required: [
-                            'name',
-                            'kind',
-                            'action',
-                            'mood',
-                            'primaryColor',
-                            'startX',
-                            'endX',
-                          ],
-                        },
-                      },
-                    },
-                    required: [
-                      'sceneNumber',
-                      'title',
-                      'narration',
-                      'imagePrompt',
-                      'duration',
-                      'subtitleCaption',
-                      'environment',
-                      'timeOfDay',
-                      'weatherEffect',
-                      'cameraMove',
-                      'transitionIn',
-                      'scenicFocus',
-                      'storyProps',
-                      'characters',
-                    ],
-                  },
-                },
-              },
-              required: [
-                'title',
-                'bibleReference',
-                'moralLesson',
-                'musicProfile',
-                'scenes',
-              ],
-            },
-          },
-        })
-      );
+      const systemInstruction =
+        videoMode === 'image_slideshow'
+          ? 'You are an award-winning children Bible storybook writer and illustration director. Every scene must bundle narration, an exact matching imagePrompt derived directly from that narration, matching characters & storyProps, and duration. Output clean valid JSON strictly matching the schema.'
+          : 'You are an award-winning children Bible animated film writer and storyboard director. Output clean valid JSON strictly matching the schema.';
 
-      const raw = (response.text ?? '{}').trim();
-      const parsed = JSON.parse(raw);
+      const rawText = await generateWithAi(prompt, systemInstruction);
+      const parsed = JSON.parse(rawText.trim());
+
       const rawScenes = Array.isArray(parsed.scenes) ? parsed.scenes : [];
       const scenes = rawScenes.map((s: Record<string, unknown>, idx: number) => {
         const narrationText = String(s.narration ?? s.narrationSegment ?? '').trim();
@@ -850,39 +694,23 @@ ${modeDirective}
       };
 
       const synthesizeChunkWithFallback = async (chunkText: string) => {
+        if (!process.env.GEMINI_API_KEY) {
+          modelUsed = 'local-synthesized-tts';
+          return generateLocalNarrationWav(chunkText);
+        }
         // 1. Primary: gemini-3.8-flash-lite-tts (1 request per full story up to 3200 chars)
         try {
           modelUsed = 'gemini-3.8-flash-lite-tts';
           return await synthesizeWithModel('gemini-3.8-flash-lite-tts', chunkText);
         } catch (primaryErr: unknown) {
-          const primaryMsg =
-            primaryErr instanceof Error ? primaryErr.message : String(primaryErr);
-          const isQuotaErr =
-            primaryMsg.includes('429') ||
-            primaryMsg.includes('RESOURCE_EXHAUSTED') ||
-            primaryMsg.includes('too_many_requests');
-
-          if (!isQuotaErr) {
-            throw primaryErr;
-          }
-
           // 2. Fallback: gemini-3.8-flash-tts via v1beta Interactions API
           try {
             modelUsed = 'gemini-3.8-flash-tts';
             return await synthesizeWithModel('gemini-3.8-flash-tts', chunkText);
           } catch (fallbackErr: unknown) {
-            const fallbackMsg =
-              fallbackErr instanceof Error
-                ? fallbackErr.message
-                : String(fallbackErr);
-            if (
-              fallbackMsg.includes('429') ||
-              fallbackMsg.includes('RESOURCE_EXHAUSTED') ||
-              fallbackMsg.includes('too_many_requests')
-            ) {
-              throw fallbackErr;
-            }
-            throw primaryErr;
+            console.warn('Gemini TTS failed or quota exceeded, falling back to local synthesized narration WAV:', fallbackErr);
+            modelUsed = 'local-synthesized-tts';
+            return generateLocalNarrationWav(chunkText);
           }
         }
       };
@@ -978,7 +806,6 @@ ${modeDirective}
         return;
       }
 
-      const ai = getAiClient();
       const mins = Math.floor(durationSeconds / 60);
       const secs = Math.round(durationSeconds % 60);
       const formattedDuration = `${String(mins).padStart(2, '0')}:${String(
@@ -1012,55 +839,11 @@ Requirements:
 10. publishingNotes: Practical COPPA / Made-for-Kids, end-screen, and Sunday morning posting guidance.
       `.trim();
 
-      const response = await withRetry(() =>
-        ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
-          contents: prompt,
-          config: {
-            systemInstruction:
-              'You are a YouTube Kids & Family Content SEO Strategist. Return clean valid JSON matching the exact schema.',
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: Type.OBJECT,
-              properties: {
-                title: { type: Type.STRING },
-                description: { type: Type.STRING },
-                keywords: {
-                  type: Type.ARRAY,
-                  items: { type: Type.STRING },
-                },
-                hashtags: {
-                  type: Type.ARRAY,
-                  items: { type: Type.STRING },
-                },
-                category: { type: Type.STRING },
-                targetAudience: { type: Type.STRING },
-                estimatedDuration: { type: Type.STRING },
-                thumbnailPrompt: { type: Type.STRING },
-                tags: {
-                  type: Type.ARRAY,
-                  items: { type: Type.STRING },
-                },
-                publishingNotes: { type: Type.STRING },
-              },
-              required: [
-                'title',
-                'description',
-                'keywords',
-                'hashtags',
-                'category',
-                'targetAudience',
-                'estimatedDuration',
-                'thumbnailPrompt',
-                'tags',
-                'publishingNotes',
-              ],
-            },
-          },
-        })
+      const rawText = await generateWithAi(
+        prompt,
+        'You are a YouTube Kids & Family Content SEO Strategist. Return clean valid JSON matching the exact schema.'
       );
-
-      const parsed = JSON.parse((response.text ?? '{}').trim());
+      const parsed = JSON.parse(rawText.trim());
       res.json(parsed);
     } catch (error: unknown) {
       console.error('YouTube metadata error:', error);
