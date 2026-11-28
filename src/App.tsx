@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Moon, Sun, Languages, LogOut, ShieldCheck } from 'lucide-react';
 import { HeaderBar } from './components/HeaderBar';
 import { VideoStage } from './components/VideoStage';
+import {
+  SceneImageUploadStudio,
+  type UploadedSceneImageItem,
+} from './components/SceneImageUploadStudio';
 import { ApprovalModal } from './components/ApprovalModal';
 import { ScriptAndHistory } from './components/ScriptAndHistory';
 import { GoogleSignInButton } from './components/GoogleSignInButton';
@@ -30,10 +34,7 @@ import {
   generateBalancedSoundtrack,
 } from './lib/musicEngine';
 import { renderAnimatedVideo } from './lib/animationRenderer';
-import {
-  generateSceneIllustrations,
-  renderSlideshowVideo,
-} from './lib/imageStoryRenderer';
+import { renderUploadedImagesSlideshowVideo } from './lib/imageStoryRenderer';
 import type {
   GeneratedStory,
   PublishResult,
@@ -79,6 +80,7 @@ export default function App() {
   const [videoMimeType, setVideoMimeType] = useState<string>('video/mp4');
   const [narrationUrl, setNarrationUrl] = useState<string | null>(null);
   const [musicUrl, setMusicUrl] = useState<string | null>(null);
+  const [mixedAudioBuffer, setMixedAudioBuffer] = useState<AudioBuffer | null>(null);
 
   const [history, setHistory] = useState<StoryProjectRecord[]>(() =>
     loadProjectHistory()
@@ -94,8 +96,24 @@ export default function App() {
   const [isSigningIn, setIsSigningIn] = useState<boolean>(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
+  const [uploadedSceneImages, setUploadedSceneImages] = useState<
+    Record<number, UploadedSceneImageItem>
+  >({});
+
   const narrationDataUrlRef = useRef<string | null>(null);
   const sceneTimingsRef = useRef<SceneAudioTiming[] | null>(null);
+  const uploadedImagesRef = useRef<Record<number, UploadedSceneImageItem>>({});
+  const preparedAudioRef = useRef<{
+    storyId: string;
+    language: StoryLanguage;
+    voiceOption: VoiceOption;
+    syncedStory: GeneratedStory;
+    narrationBlob: Blob;
+    musicOnlyBlob: Blob;
+    mixedBuffer: AudioBuffer;
+    speechTimeline: Float32Array;
+    totalDurationSec: number;
+  } | null>(null);
   const urlsRef = useRef<{
     video: string | null;
     narration: string | null;
@@ -133,6 +151,9 @@ export default function App() {
       if (urlsRef.current.video) URL.revokeObjectURL(urlsRef.current.video);
       if (urlsRef.current.narration) URL.revokeObjectURL(urlsRef.current.narration);
       if (urlsRef.current.music) URL.revokeObjectURL(urlsRef.current.music);
+      Object.values(uploadedImagesRef.current).forEach((item) => {
+        URL.revokeObjectURL(item.url);
+      });
     };
   }, []);
 
@@ -140,6 +161,20 @@ export default function App() {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 4500);
   }, []);
+
+  const replaceAllUploadedImages = useCallback(
+    (next: Record<number, UploadedSceneImageItem>) => {
+      const keptUrls = new Set(Object.values(next).map((item) => item.url));
+      Object.values(uploadedImagesRef.current).forEach((item) => {
+        if (!keptUrls.has(item.url)) {
+          URL.revokeObjectURL(item.url);
+        }
+      });
+      uploadedImagesRef.current = next;
+      setUploadedSceneImages(next);
+    },
+    []
+  );
 
   const setMediaObjectUrls = useCallback(
     (blobs: {
@@ -175,13 +210,57 @@ export default function App() {
     []
   );
 
-  const compileAudioAndVideoFromStory = useCallback(
+  const clearVideoUrlOnly = useCallback(() => {
+    if (urlsRef.current.video) {
+      URL.revokeObjectURL(urlsRef.current.video);
+      urlsRef.current = { ...urlsRef.current, video: null };
+    }
+    setVideoUrl(null);
+  }, []);
+
+  const persistUploadedImagesToCache = useCallback(
+    async (
+      projectId: string,
+      images: Record<number, UploadedSceneImageItem>,
+      overrideMedia?: {
+        videoBlob?: Blob;
+        narrationBlob?: Blob;
+        musicBlob?: Blob;
+      }
+    ) => {
+      const existing = await loadCachedProjectMedia(projectId);
+      const uploadedSceneImages: Record<number, Blob> = {};
+      const uploadedSceneImageNames: Record<number, string> = {};
+      for (const [k, item] of Object.entries(images)) {
+        const sceneNum = Number(k);
+        uploadedSceneImages[sceneNum] = item.blob;
+        uploadedSceneImageNames[sceneNum] = item.name;
+      }
+      await cacheProjectMedia(projectId, {
+        videoBlob: overrideMedia?.videoBlob ?? existing?.videoBlob,
+        narrationBlob: overrideMedia?.narrationBlob ?? existing?.narrationBlob,
+        musicBlob: overrideMedia?.musicBlob ?? existing?.musicBlob,
+        uploadedSceneImages,
+        uploadedSceneImageNames,
+      });
+    },
+    []
+  );
+
+  const blobToDataUrl = (blob: Blob): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error('Failed to read cached audio blob.'));
+      reader.readAsDataURL(blob);
+    });
+
+  const prepareStoryAudioAndSync = useCallback(
     async (
       targetStory: GeneratedStory,
       existingNarrationDataUrl?: string | null,
       musicOnlyFallback = false
     ) => {
-      const isImageStory = targetStory.videoMode === 'image_slideshow';
       setErrorMessage(null);
       setStatus('Generating');
 
@@ -193,7 +272,7 @@ export default function App() {
 
       if (musicOnlyFallback) {
         setStageLabel('Preparing music-only soundtrack for story scenes...');
-        setProgress(30);
+        setProgress(35);
         let cursor = 0;
         measuredTimings = targetStory.scenes.map((scene) => {
           const dur = Math.max(4, scene.duration || 12);
@@ -214,7 +293,7 @@ export default function App() {
         setStageLabel(
           `Recording ${targetStory.voiceOption} narration in ${targetStory.language}...`
         );
-        setProgress(24);
+        setProgress(30);
 
         let narDataUrl = existingNarrationDataUrl || null;
 
@@ -244,7 +323,7 @@ export default function App() {
 
         setStatus('Processing');
         setStageLabel('Composing soft magical music & syncing scene timings...');
-        setProgress(48);
+        setProgress(62);
 
         const decoded = await decodeAudioDataUrl(narDataUrl);
         narrationBuffer = decoded.buffer;
@@ -253,7 +332,7 @@ export default function App() {
 
       setStatus('Processing');
       setStageLabel('Composing soft magical music & syncing scene timings...');
-      setProgress(48);
+      setProgress(68);
 
       const { mixedBuffer, musicOnlyBlob, totalDurationSec, introOffsetSec } =
         await generateBalancedSoundtrack(narrationBuffer, targetStory.musicProfile);
@@ -300,23 +379,6 @@ export default function App() {
         scenes: syncedScenes,
         estimatedDurationSec: Math.round(totalDurationSec),
       };
-      setStory(syncedStory);
-      setDurationSeconds(totalDurationSec);
-
-      if (isImageStory) {
-        setStageLabel('Illustrating each scene directly from its narration...');
-        setProgress(58);
-        await generateSceneIllustrations(syncedStory, (scenePct) => {
-          setProgress(58 + Math.round(scenePct * 0.12));
-        });
-      }
-
-      setStageLabel(
-        isImageStory
-          ? 'Converting synced scene illustrations into slideshow MP4 video...'
-          : 'Rendering animated characters, camera moves & MP4 video...'
-      );
-      setProgress(70);
 
       const speechTimeline = computeAmplitudeTimeline(
         narrationBuffer,
@@ -325,43 +387,110 @@ export default function App() {
         totalDurationSec
       );
 
-      const { blob: videoBlob, mimeType } = isImageStory
-        ? await renderSlideshowVideo(
-            syncedStory,
-            mixedBuffer,
-            speechTimeline,
-            totalDurationSec,
-            (renderPct) => {
-              setProgress(70 + Math.round(renderPct * 0.3));
-            }
-          )
-        : await renderAnimatedVideo(
-            syncedStory,
-            mixedBuffer,
-            speechTimeline,
-            totalDurationSec,
-            (renderPct) => {
-              setProgress(70 + Math.round(renderPct * 0.3));
-            }
-          );
+      const prepared = {
+        storyId: syncedStory.id,
+        language: syncedStory.language,
+        voiceOption: syncedStory.voiceOption,
+        syncedStory,
+        narrationBlob,
+        musicOnlyBlob,
+        mixedBuffer,
+        speechTimeline,
+        totalDurationSec,
+      };
+      preparedAudioRef.current = prepared;
+      setMixedAudioBuffer(prepared.mixedBuffer);
+      setStory(syncedStory);
+      setDurationSeconds(totalDurationSec);
+
+      return prepared;
+    },
+    []
+  );
+
+  const compileAudioAndVideoFromStory = useCallback(
+    async (
+      targetStory: GeneratedStory,
+      existingNarrationDataUrl?: string | null,
+      musicOnlyFallback = false
+    ) => {
+      const isImageStory = targetStory.videoMode === 'image_slideshow';
+      const prepared = await prepareStoryAudioAndSync(
+        targetStory,
+        existingNarrationDataUrl,
+        musicOnlyFallback
+      );
+
+      // In Image Story Mode, STOP after script + audio generation so the user can copy
+      // each scene's Image Prompt and manually upload scene images before creating video.
+      if (isImageStory) {
+        setMediaObjectUrls({
+          narrationBlob: prepared.narrationBlob,
+          musicBlob: prepared.musicOnlyBlob,
+        });
+        await persistUploadedImagesToCache(
+          prepared.syncedStory.id,
+          uploadedImagesRef.current,
+          {
+            narrationBlob: prepared.narrationBlob,
+            musicBlob: prepared.musicOnlyBlob,
+          }
+        );
+
+        const record: StoryProjectRecord = {
+          id: prepared.syncedStory.id,
+          story: prepared.syncedStory,
+          durationSeconds: prepared.totalDurationSec,
+          status: 'AwaitingImages',
+        };
+        setHistory((prev) => {
+          const filtered = prev.filter((p) => p.id !== record.id);
+          const next = [record, ...filtered];
+          saveProjectHistory(next);
+          return next;
+        });
+        setActiveProjectId(prepared.syncedStory.id);
+        setStatus('AwaitingImages');
+        setProgress(100);
+        setStageLabel('Script & audio ready. Copy prompts and upload scene images below.');
+        showToast('Script & audio generated. Upload your scene images below to create the video.');
+        setTimeout(() => {
+          const el = document.getElementById('image-upload-studio');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+        return;
+      }
+
+      setStageLabel('Rendering animated characters, camera moves & MP4 video...');
+      setProgress(70);
+
+      const { blob: videoBlob, mimeType } = await renderAnimatedVideo(
+        prepared.syncedStory,
+        prepared.mixedBuffer,
+        prepared.speechTimeline,
+        prepared.totalDurationSec,
+        (renderPct) => {
+          setProgress(70 + Math.round(renderPct * 0.3));
+        }
+      );
 
       setMediaObjectUrls({
         videoBlob,
-        narrationBlob,
-        musicBlob: musicOnlyBlob,
+        narrationBlob: prepared.narrationBlob,
+        musicBlob: prepared.musicOnlyBlob,
         mimeType,
       });
 
-      await cacheProjectMedia(syncedStory.id, {
+      await cacheProjectMedia(prepared.syncedStory.id, {
         videoBlob,
-        narrationBlob,
-        musicBlob: musicOnlyBlob,
+        narrationBlob: prepared.narrationBlob,
+        musicBlob: prepared.musicOnlyBlob,
       });
 
       const record: StoryProjectRecord = {
-        id: syncedStory.id,
-        story: syncedStory,
-        durationSeconds: totalDurationSec,
+        id: prepared.syncedStory.id,
+        story: prepared.syncedStory,
+        durationSeconds: prepared.totalDurationSec,
         status: 'Completed',
         videoMimeType: mimeType,
       };
@@ -372,12 +501,241 @@ export default function App() {
         saveProjectHistory(next);
         return next;
       });
-      setActiveProjectId(syncedStory.id);
+      setActiveProjectId(prepared.syncedStory.id);
       setStatus('Completed');
       setProgress(100);
       setStageLabel('Completed');
     },
-    [setMediaObjectUrls]
+    [
+      prepareStoryAudioAndSync,
+      persistUploadedImagesToCache,
+      setMediaObjectUrls,
+      showToast,
+    ]
+  );
+
+  const handleCreateImageStoryVideo = useCallback(async () => {
+    if (!story || story.videoMode !== 'image_slideshow') return;
+
+    const currentUploads = uploadedImagesRef.current;
+    const missingScene = story.scenes.find((s) => !currentUploads[s.sceneNumber]?.url);
+    if (missingScene) {
+      showToast(
+        `Please upload an image for Scene ${missingScene.sceneNumber} (${missingScene.title}) first.`
+      );
+      return;
+    }
+
+    setErrorMessage(null);
+    setActiveGenerationMode('image_slideshow');
+    setStatus('Processing');
+    setStageLabel('Preparing uploaded scene images & synced soundtrack...');
+    setProgress(15);
+
+    try {
+      const cachedPrepared = preparedAudioRef.current;
+      const matchesCurrent =
+        cachedPrepared !== null &&
+        cachedPrepared.storyId === story.id &&
+        cachedPrepared.language === storyLanguage &&
+        cachedPrepared.voiceOption === voiceOption;
+
+      let prepared = matchesCurrent ? cachedPrepared : null;
+      if (!prepared) {
+        let reusedDataUrl: string | null =
+          story.language === storyLanguage && story.voiceOption === voiceOption
+            ? narrationDataUrlRef.current
+            : null;
+
+        if (
+          !reusedDataUrl &&
+          story.language === storyLanguage &&
+          story.voiceOption === voiceOption
+        ) {
+          const cached = await loadCachedProjectMedia(story.id);
+          if (cached?.narrationBlob) {
+            reusedDataUrl = await blobToDataUrl(cached.narrationBlob);
+            narrationDataUrlRef.current = reusedDataUrl;
+          }
+        }
+
+        const updatedStory: GeneratedStory = {
+          ...story,
+          language: storyLanguage,
+          voiceOption,
+          videoMode: 'image_slideshow',
+        };
+        prepared = await prepareStoryAudioAndSync(updatedStory, reusedDataUrl, false);
+      }
+
+      const uploadedUrlMap: Record<number, string> = {};
+      for (const scene of prepared.syncedStory.scenes) {
+        uploadedUrlMap[scene.sceneNumber] = currentUploads[scene.sceneNumber].url;
+      }
+
+      setStageLabel('Creating slideshow MP4 video from your uploaded images...');
+      setProgress(25);
+
+      const { blob: videoBlob, mimeType } = await renderUploadedImagesSlideshowVideo(
+        prepared.syncedStory,
+        uploadedUrlMap,
+        prepared.mixedBuffer,
+        prepared.speechTimeline,
+        prepared.totalDurationSec,
+        (renderPct) => {
+          setProgress(25 + Math.round(renderPct * 0.75));
+        }
+      );
+
+      setMediaObjectUrls({
+        videoBlob,
+        narrationBlob: prepared.narrationBlob,
+        musicBlob: prepared.musicOnlyBlob,
+        mimeType,
+      });
+
+      await persistUploadedImagesToCache(prepared.syncedStory.id, currentUploads, {
+        videoBlob,
+        narrationBlob: prepared.narrationBlob,
+        musicBlob: prepared.musicOnlyBlob,
+      });
+
+      const record: StoryProjectRecord = {
+        id: prepared.syncedStory.id,
+        story: prepared.syncedStory,
+        durationSeconds: prepared.totalDurationSec,
+        status: 'Completed',
+        videoMimeType: mimeType,
+      };
+      setHistory((prev) => {
+        const filtered = prev.filter((p) => p.id !== record.id);
+        const next = [record, ...filtered];
+        saveProjectHistory(next);
+        return next;
+      });
+      setActiveProjectId(prepared.syncedStory.id);
+      setStatus('Completed');
+      setProgress(100);
+      setStageLabel('Completed');
+      showToast('Slideshow video created from your uploaded images.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      console.error('Image slideshow render failed:', err);
+      setStatus('Failed');
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Failed to create video from uploaded images.'
+      );
+    } finally {
+      setActiveGenerationMode(null);
+    }
+  }, [
+    story,
+    storyLanguage,
+    voiceOption,
+    prepareStoryAudioAndSync,
+    persistUploadedImagesToCache,
+    setMediaObjectUrls,
+    showToast,
+  ]);
+
+  const handleUploadSceneImage = useCallback(
+    (sceneNumber: number, file: File) => {
+      if (!story) return;
+      const nextUrl = URL.createObjectURL(file);
+      const nextMap: Record<number, UploadedSceneImageItem> = {
+        ...uploadedImagesRef.current,
+        [sceneNumber]: {
+          blob: file,
+          url: nextUrl,
+          name: file.name,
+        },
+      };
+      replaceAllUploadedImages(nextMap);
+      void persistUploadedImagesToCache(story.id, nextMap);
+
+      if (status === 'Completed' || status === 'Failed') {
+        clearVideoUrlOnly();
+        setErrorMessage(null);
+        setStatus('AwaitingImages');
+      }
+    },
+    [story, status, replaceAllUploadedImages, persistUploadedImagesToCache, clearVideoUrlOnly]
+  );
+
+  const handleUploadMultipleImages = useCallback(
+    (fileList: FileList) => {
+      if (!story) return;
+      const imageFiles = Array.from(fileList)
+        .filter((f) => f.type.startsWith('image/'))
+        .sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+        );
+      if (imageFiles.length === 0) return;
+
+      const nextMap: Record<number, UploadedSceneImageItem> = {
+        ...uploadedImagesRef.current,
+      };
+      const emptyScenes = story.scenes
+        .filter((s) => !nextMap[s.sceneNumber]?.url)
+        .map((s) => s.sceneNumber);
+      const targetSceneNums =
+        emptyScenes.length > 0
+          ? emptyScenes.concat(
+              story.scenes
+                .filter((s) => Boolean(nextMap[s.sceneNumber]?.url))
+                .map((s) => s.sceneNumber)
+            )
+          : story.scenes.map((s) => s.sceneNumber);
+
+      let assigned = 0;
+      for (let i = 0; i < imageFiles.length && i < targetSceneNums.length; i++) {
+        const sceneNum = targetSceneNums[i];
+        const file = imageFiles[i];
+        nextMap[sceneNum] = {
+          blob: file,
+          url: URL.createObjectURL(file),
+          name: file.name,
+        };
+        assigned++;
+      }
+
+      replaceAllUploadedImages(nextMap);
+      void persistUploadedImagesToCache(story.id, nextMap);
+
+      if (status === 'Completed' || status === 'Failed') {
+        clearVideoUrlOnly();
+        setErrorMessage(null);
+        setStatus('AwaitingImages');
+      }
+      showToast(`Uploaded ${assigned} scene image${assigned === 1 ? '' : 's'}.`);
+    },
+    [
+      story,
+      status,
+      replaceAllUploadedImages,
+      persistUploadedImagesToCache,
+      clearVideoUrlOnly,
+      showToast,
+    ]
+  );
+
+  const handleRemoveSceneImage = useCallback(
+    (sceneNumber: number) => {
+      if (!story) return;
+      const nextMap: Record<number, UploadedSceneImageItem> = {
+        ...uploadedImagesRef.current,
+      };
+      delete nextMap[sceneNumber];
+      replaceAllUploadedImages(nextMap);
+      void persistUploadedImagesToCache(story.id, nextMap);
+
+      if (status === 'Completed' || status === 'Failed') {
+        clearVideoUrlOnly();
+        setErrorMessage(null);
+        setStatus('AwaitingImages');
+      }
+    },
+    [story, status, replaceAllUploadedImages, persistUploadedImagesToCache, clearVideoUrlOnly]
   );
 
   const handleGenerateStory = useCallback(
@@ -391,9 +749,12 @@ export default function App() {
           : `Writing an original ${storyLanguage} Bible kids story...`
       );
       setProgress(10);
-      setVideoUrl(null);
+      clearVideoUrlOnly();
       narrationDataUrlRef.current = null;
       sceneTimingsRef.current = null;
+      preparedAudioRef.current = null;
+      setMixedAudioBuffer(null);
+      replaceAllUploadedImages({});
 
       try {
         const storyRes = await fetch('/api/story/generate', {
@@ -451,6 +812,8 @@ export default function App() {
       voiceOption,
       themeTopic,
       story?.title,
+      clearVideoUrlOnly,
+      replaceAllUploadedImages,
       compileAudioAndVideoFromStory,
     ]
   );
@@ -458,6 +821,40 @@ export default function App() {
   const handleRegenerateVideo = useCallback(async () => {
     if (!story) return;
     const mode = story.videoMode || 'animated';
+
+    if (mode === 'image_slideshow') {
+      const allUploaded = story.scenes.every(
+        (s) => Boolean(uploadedImagesRef.current[s.sceneNumber]?.url)
+      );
+      if (allUploaded) {
+        await handleCreateImageStoryVideo();
+        return;
+      }
+      setActiveGenerationMode(mode);
+      try {
+        const updatedStory: GeneratedStory = {
+          ...story,
+          voiceOption,
+          language: storyLanguage,
+          videoMode: mode,
+        };
+        const reuseExistingAudio =
+          voiceOption === story.voiceOption && storyLanguage === story.language;
+        await compileAudioAndVideoFromStory(
+          updatedStory,
+          reuseExistingAudio ? narrationDataUrlRef.current : null
+        );
+      } catch (err) {
+        setStatus('Failed');
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Failed to regenerate audio.'
+        );
+      } finally {
+        setActiveGenerationMode(null);
+      }
+      return;
+    }
+
     setActiveGenerationMode(mode);
     try {
       const updatedStory: GeneratedStory = {
@@ -481,7 +878,13 @@ export default function App() {
     } finally {
       setActiveGenerationMode(null);
     }
-  }, [story, voiceOption, storyLanguage, compileAudioAndVideoFromStory]);
+  }, [
+    story,
+    voiceOption,
+    storyLanguage,
+    handleCreateImageStoryVideo,
+    compileAudioAndVideoFromStory,
+  ]);
 
   const handleContinueMusicOnly = useCallback(async () => {
     if (!story) return;
@@ -511,7 +914,9 @@ export default function App() {
       '',
       ...story.scenes.map(
         (s) =>
-          `Scene ${s.sceneNumber}: ${s.title} (${s.environment}, ${s.cameraMove})\n${s.narrationSegment}\n`
+          `Scene ${s.sceneNumber}: ${s.title} (${s.environment}, ${s.cameraMove})\n${s.narration || s.narrationSegment}\n${
+            s.imagePrompt ? `Image Prompt: ${s.imagePrompt}\n` : ''
+          }`
       ),
     ].join('\n');
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -531,8 +936,22 @@ export default function App() {
     setDurationSeconds(record.durationSeconds);
     setErrorMessage(null);
     narrationDataUrlRef.current = null;
+    preparedAudioRef.current = null;
 
     const cached = await loadCachedProjectMedia(record.id);
+    const restoredUploads: Record<number, UploadedSceneImageItem> = {};
+    if (cached?.uploadedSceneImages) {
+      for (const [key, blob] of Object.entries(cached.uploadedSceneImages)) {
+        const sceneNum = Number(key);
+        restoredUploads[sceneNum] = {
+          blob,
+          url: URL.createObjectURL(blob),
+          name: cached.uploadedSceneImageNames?.[sceneNum] || `scene-${sceneNum}.png`,
+        };
+      }
+    }
+    replaceAllUploadedImages(restoredUploads);
+
     if (cached?.videoBlob) {
       setMediaObjectUrls({
         videoBlob: cached.videoBlob,
@@ -542,8 +961,19 @@ export default function App() {
       });
       setStatus('Completed');
       setProgress(100);
+    } else if (record.story.videoMode === 'image_slideshow') {
+      setMediaObjectUrls({
+        narrationBlob: cached?.narrationBlob,
+        musicBlob: cached?.musicBlob,
+      });
+      setStatus('AwaitingImages');
+      setProgress(100);
+      showToast('Image story loaded. Upload any remaining scene images and click Create Video.');
     } else {
-      setMediaObjectUrls({});
+      setMediaObjectUrls({
+        narrationBlob: cached?.narrationBlob,
+        musicBlob: cached?.musicBlob,
+      });
       setStatus('Idle');
       showToast('Story loaded. Click Regenerate Video to re-render the MP4 file.');
     }
@@ -626,6 +1056,17 @@ export default function App() {
 
   const activeRecord = history.find((h) => h.id === story?.id);
   const isBusy = status === 'Generating' || status === 'Processing';
+  const uploadedSceneUrls = useMemo(() => {
+    const map: Record<number, string> = {};
+    for (const [k, item] of Object.entries(uploadedSceneImages)) {
+      map[Number(k)] = item.url;
+    }
+    return map;
+  }, [uploadedSceneImages]);
+  const allImageScenesUploaded =
+    story?.videoMode === 'image_slideshow'
+      ? story.scenes.every((s) => Boolean(uploadedSceneImages[s.sceneNumber]?.url))
+      : true;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
@@ -828,17 +1269,34 @@ export default function App() {
           videoMimeType={videoMimeType}
           narrationUrl={narrationUrl}
           musicUrl={musicUrl}
+          mixedAudioBuffer={mixedAudioBuffer}
           status={status}
           stageLabel={stageLabel}
           progress={progress}
           durationSeconds={durationSeconds}
           errorMessage={errorMessage}
+          uploadedSceneUrls={uploadedSceneUrls}
+          canRenderVideo={allImageScenesUploaded}
           copy={copy}
           onRegenerateStory={() => handleGenerateStory(story?.videoMode || 'animated')}
           onRegenerateVideo={handleRegenerateVideo}
           onContinueMusicOnly={handleContinueMusicOnly}
           onDownloadScript={handleDownloadScript}
         />
+
+        {/* IMAGE STORY MANUAL UPLOAD STUDIO */}
+        {story && story.videoMode === 'image_slideshow' && (
+          <SceneImageUploadStudio
+            story={story}
+            uploadedImages={uploadedSceneImages}
+            isBusy={isBusy}
+            copy={copy}
+            onUploadSceneImage={handleUploadSceneImage}
+            onUploadMultipleImages={handleUploadMultipleImages}
+            onRemoveSceneImage={handleRemoveSceneImage}
+            onCreateVideo={handleCreateImageStoryVideo}
+          />
+        )}
 
         {/* BOTTOM SECTION: Large Green APPROVE Button */}
         <section className="flex flex-col items-center justify-center py-2">
@@ -857,6 +1315,7 @@ export default function App() {
           story={story}
           history={history}
           activeProjectId={activeProjectId}
+          uploadedSceneUrls={uploadedSceneUrls}
           copy={copy}
           onLoadProject={handleLoadProject}
           onDeleteProject={handleDeleteProject}

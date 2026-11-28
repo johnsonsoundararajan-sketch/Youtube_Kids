@@ -2,9 +2,14 @@ import 'dotenv/config';
 import express, { type Request, type Response } from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { GoogleGenAI, Type } from '@google/genai';
+
+const execFileAsync = promisify(execFile);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1454,6 +1459,246 @@ Requirements:
       },
     });
   });
+
+  interface FinalizeJob {
+    tempDir: string;
+    videoPath: string;
+    audioPath: string;
+    outputPath: string;
+    expiresAt: number;
+  }
+  const finalizeJobs = new Map<string, FinalizeJob>();
+
+  async function runFfmpegFinalize(
+    inputVideoPath: string,
+    inputAudioPath: string | null,
+    outputMp4Path: string
+  ): Promise<Buffer> {
+    let canCopyVideo = false;
+    try {
+      const { stdout } = await execFileAsync(
+        'ffprobe',
+        [
+          '-v',
+          'error',
+          '-select_streams',
+          'v:0',
+          '-show_entries',
+          'stream=codec_name,pix_fmt',
+          '-of',
+          'json',
+          inputVideoPath,
+        ],
+        { timeout: 15000 }
+      );
+      const parsed = JSON.parse(stdout || '{}') as {
+        streams?: Array<{ codec_name?: string; pix_fmt?: string }>;
+      };
+      const vStream = parsed.streams?.[0];
+      canCopyVideo =
+        vStream?.codec_name === 'h264' && vStream?.pix_fmt === 'yuv420p';
+    } catch {
+      canCopyVideo = false;
+    }
+
+    const videoArgs = canCopyVideo
+      ? ['-c:v', 'copy']
+      : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p'];
+
+    const ffmpegArgs = inputAudioPath
+      ? [
+          '-y',
+          '-i',
+          inputVideoPath,
+          '-i',
+          inputAudioPath,
+          '-map',
+          '0:v:0',
+          '-map',
+          '1:a:0',
+          ...videoArgs,
+          '-c:a',
+          'aac',
+          '-profile:a',
+          'aac_low',
+          '-b:a',
+          '160k',
+          '-ar',
+          '48000',
+          '-ac',
+          '2',
+          '-movflags',
+          '+faststart',
+          '-shortest',
+          outputMp4Path,
+        ]
+      : [
+          '-y',
+          '-i',
+          inputVideoPath,
+          '-map',
+          '0:v:0',
+          '-an',
+          ...videoArgs,
+          '-movflags',
+          '+faststart',
+          outputMp4Path,
+        ];
+
+    await execFileAsync('ffmpeg', ffmpegArgs, {
+      timeout: 180000,
+      maxBuffer: 10 * 1024 * 1024,
+    });
+
+    const finalMp4 = await fs.promises.readFile(outputMp4Path);
+    if (finalMp4.length < 1024) {
+      throw new Error('FFmpeg produced an empty MP4 output.');
+    }
+    return finalMp4;
+  }
+
+  app.post('/api/video/finalize-mp4/init', async (req: Request, res: Response) => {
+    try {
+      const now = Date.now();
+      for (const [id, job] of finalizeJobs.entries()) {
+        if (job.expiresAt < now) {
+          finalizeJobs.delete(id);
+          void fs.promises.rm(job.tempDir, { recursive: true, force: true }).catch(() => {});
+        }
+      }
+
+      const videoExt = req.body?.videoExt === 'webm' ? 'webm' : 'mp4';
+      const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'bkvc-mux-'));
+      const jobId = crypto.randomUUID();
+      finalizeJobs.set(jobId, {
+        tempDir,
+        videoPath: path.join(tempDir, `input.${videoExt}`),
+        audioPath: path.join(tempDir, 'audio.wav'),
+        outputPath: path.join(tempDir, 'output.mp4'),
+        expiresAt: now + 15 * 60_000,
+      });
+
+      res.json({ jobId });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  app.post(
+    '/api/video/finalize-mp4/chunk',
+    express.raw({ type: 'application/octet-stream', limit: '16mb' }),
+    async (req: Request, res: Response) => {
+      try {
+        const jobId = String(req.headers['x-job-id'] || '');
+        const part = req.headers['x-part'] === 'audio' ? 'audio' : 'video';
+        const job = finalizeJobs.get(jobId);
+        if (!job) {
+          res.status(404).json({ error: 'Finalize job not found or expired.' });
+          return;
+        }
+        const chunk = req.body as Buffer;
+        if (!Buffer.isBuffer(chunk) || chunk.length === 0) {
+          res.status(400).json({ error: 'Empty chunk payload.' });
+          return;
+        }
+        const targetPath = part === 'audio' ? job.audioPath : job.videoPath;
+        await fs.promises.appendFile(targetPath, chunk);
+        res.json({ ok: true, bytes: chunk.length });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        res.status(500).json({ error: msg });
+      }
+    }
+  );
+
+  app.post('/api/video/finalize-mp4/complete', async (req: Request, res: Response) => {
+    const jobId = String(req.body?.jobId || '');
+    const stripAudio = Boolean(req.body?.stripAudio);
+    const job = finalizeJobs.get(jobId);
+    if (!job) {
+      res.status(404).json({ error: 'Finalize job not found or expired.' });
+      return;
+    }
+    finalizeJobs.delete(jobId);
+
+    try {
+      const hasAudio = !stripAudio && fs.existsSync(job.audioPath);
+      const finalMp4 = await runFfmpegFinalize(
+        job.videoPath,
+        hasAudio ? job.audioPath : null,
+        job.outputPath
+      );
+      res.setHeader('Content-Type', 'video/mp4');
+      res.setHeader('Content-Length', String(finalMp4.length));
+      res.send(finalMp4);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const missingBinary = msg.includes('ENOENT');
+      console.warn('Server MP4 finalization skipped:', msg);
+      res.status(missingBinary ? 501 : 500).json({
+        error: missingBinary ? 'ffmpeg unavailable' : msg,
+      });
+    } finally {
+      await fs.promises.rm(job.tempDir, { recursive: true, force: true }).catch(() => {});
+    }
+  });
+
+  app.post(
+    '/api/video/finalize-mp4',
+    express.raw({ type: 'application/octet-stream', limit: '250mb' }),
+    async (req: Request, res: Response) => {
+      let tempDir: string | null = null;
+      try {
+        const body = req.body as Buffer;
+        if (!Buffer.isBuffer(body) || body.length < 256) {
+          res.status(400).json({ error: 'Invalid binary payload.' });
+          return;
+        }
+
+        const videoLen = body.readUInt32LE(0);
+        if (videoLen < 128 || 4 + videoLen + 44 > body.length) {
+          res.status(400).json({ error: 'Malformed video/audio frame header.' });
+          return;
+        }
+
+        const videoExt = req.headers['x-video-ext'] === 'webm' ? 'webm' : 'mp4';
+        const videoBytes = body.subarray(4, 4 + videoLen);
+        const wavBytes = body.subarray(4 + videoLen);
+
+        tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'bkvc-mux-'));
+        const inputVideoPath = path.join(tempDir, `input.${videoExt}`);
+        const inputAudioPath = path.join(tempDir, 'audio.wav');
+        const outputMp4Path = path.join(tempDir, 'output.mp4');
+
+        await Promise.all([
+          fs.promises.writeFile(inputVideoPath, videoBytes),
+          fs.promises.writeFile(inputAudioPath, wavBytes),
+        ]);
+
+        const finalMp4 = await runFfmpegFinalize(
+          inputVideoPath,
+          inputAudioPath,
+          outputMp4Path
+        );
+
+        res.setHeader('Content-Type', 'video/mp4');
+        res.setHeader('Content-Length', String(finalMp4.length));
+        res.send(finalMp4);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const missingBinary = msg.includes('ENOENT');
+        console.warn('Server MP4 finalization skipped:', msg);
+        res.status(missingBinary ? 501 : 500).json({
+          error: missingBinary ? 'ffmpeg unavailable' : msg,
+        });
+      } finally {
+        if (tempDir) {
+          await fs.promises.rm(tempDir, { recursive: true, force: true }).catch(() => {});
+        }
+      }
+    }
+  );
 
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');

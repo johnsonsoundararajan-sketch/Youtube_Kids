@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { BookOpen, CheckCircle2, Film, FolderOpen, Trash2 } from 'lucide-react';
 import type { GeneratedStory, StoryProjectRecord } from '../types/story';
-import { generateSceneIllustrations } from '../lib/imageStoryRenderer';
 import type { UI_COPY } from '../lib/i18n';
 
 interface ScriptAndHistoryProps {
   story: GeneratedStory | null;
   history: StoryProjectRecord[];
   activeProjectId: string | null;
+  uploadedSceneUrls?: Record<number, string>;
   copy: (typeof UI_COPY)['en'];
   onLoadProject: (record: StoryProjectRecord) => void;
   onDeleteProject: (projectId: string) => void;
@@ -19,38 +19,13 @@ export function ScriptAndHistory({
   story,
   history,
   activeProjectId,
+  uploadedSceneUrls,
   copy,
   onLoadProject,
   onDeleteProject,
 }: ScriptAndHistoryProps) {
   const [tab, setTab] = useState<'script' | 'scenes'>('script');
   const [imgError, setImgError] = useState(false);
-  const [sceneThumbs, setSceneThumbs] = useState<string[]>([]);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (!story || story.videoMode !== 'image_slideshow') {
-      setSceneThumbs([]);
-      return;
-    }
-    void generateSceneIllustrations(story).then((plates) => {
-      if (cancelled) return;
-      const thumbs = plates.map((plate) => {
-        const thumbCanvas = document.createElement('canvas');
-        thumbCanvas.width = 320;
-        thumbCanvas.height = 180;
-        const tctx = thumbCanvas.getContext('2d');
-        if (tctx) {
-          tctx.drawImage(plate, 0, 0, 320, 180);
-        }
-        return thumbCanvas.toDataURL('image/jpeg', 0.82);
-      });
-      setSceneThumbs(thumbs);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [story]);
 
   const isImageStory = story?.videoMode === 'image_slideshow';
 
@@ -150,8 +125,8 @@ export function ScriptAndHistory({
           </div>
         ) : (
           <div className="mt-5 max-h-80 overflow-y-auto pr-1 divide-y divide-slate-200 dark:divide-slate-800">
-            {story.scenes.map((scene, idx) => {
-              const thumb = sceneThumbs[idx];
+            {story.scenes.map((scene) => {
+              const thumb = uploadedSceneUrls?.[scene.sceneNumber];
               const scenePrompt = scene.imagePrompt || scene.visualDescription;
               const sceneNarration = scene.narration || scene.narrationSegment;
               const sceneDur =
@@ -167,6 +142,7 @@ export function ScriptAndHistory({
                     <img
                       src={thumb}
                       alt={scene.title}
+                      referrerPolicy="no-referrer"
                       className="h-16 w-28 shrink-0 rounded-md border border-slate-200 dark:border-slate-700 object-cover"
                     />
                   )}

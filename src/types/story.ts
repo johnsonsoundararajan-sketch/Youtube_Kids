@@ -12,6 +12,7 @@ export type VideoStatus =
   | 'Idle'
   | 'Generating'
   | 'Processing'
+  | 'AwaitingImages'
   | 'Completed'
   | 'Failed';
 

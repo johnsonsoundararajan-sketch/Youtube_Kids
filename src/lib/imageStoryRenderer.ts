@@ -887,6 +887,123 @@ export async function generateSceneIllustrations(
   return plates;
 }
 
+function loadUploadedImageElement(url: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Failed to load one of the uploaded scene images.'));
+    img.src = url;
+  });
+}
+
+function drawUploadedCoverPlate(img: HTMLImageElement): HTMLCanvasElement {
+  const plate = document.createElement('canvas');
+  plate.width = PLATE_W;
+  plate.height = PLATE_H;
+  const ctx = plate.getContext('2d');
+  if (!ctx) return plate;
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = '#0F172A';
+  ctx.fillRect(0, 0, PLATE_W, PLATE_H);
+
+  const imgRatio = (img.naturalWidth || PLATE_W) / Math.max(1, img.naturalHeight || PLATE_H);
+  const targetRatio = PLATE_W / PLATE_H;
+  let drawW = PLATE_W;
+  let drawH = PLATE_H;
+  if (imgRatio > targetRatio) {
+    drawW = drawH * imgRatio;
+  } else {
+    drawH = drawW / imgRatio;
+  }
+  const dx = (PLATE_W - drawW) / 2;
+  const dy = (PLATE_H - drawH) / 2;
+  ctx.drawImage(img, dx, dy, drawW, drawH);
+
+  return plate;
+}
+
+function createAwaitingUploadPlate(scene: StoryScene): HTMLCanvasElement {
+  const plate = document.createElement('canvas');
+  plate.width = PLATE_W;
+  plate.height = PLATE_H;
+  const ctx = plate.getContext('2d');
+  if (!ctx) return plate;
+
+  const bg = ctx.createLinearGradient(0, 0, PLATE_W, PLATE_H);
+  bg.addColorStop(0, '#0F172A');
+  bg.addColorStop(1, '#1E1B4B');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, PLATE_W, PLATE_H);
+
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([10, 8]);
+  ctx.strokeRect(48, 48, PLATE_W - 96, PLATE_H - 96);
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#A78BFA';
+  ctx.font = '700 22px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    `SCENE ${String(scene.sceneNumber).padStart(2, '0')} · AWAITING UPLOADED IMAGE`,
+    PLATE_W / 2,
+    PLATE_H / 2 - 26
+  );
+
+  ctx.fillStyle = '#F8FAFC';
+  ctx.font = '700 34px system-ui, -apple-system, sans-serif';
+  ctx.fillText(scene.title || `Scene ${scene.sceneNumber}`, PLATE_W / 2, PLATE_H / 2 + 22);
+
+  return plate;
+}
+
+export async function prepareUploadedScenePlates(
+  story: GeneratedStory,
+  uploadedImageUrls: Record<number, string>,
+  onProgress?: (pct: number) => void
+): Promise<HTMLCanvasElement[]> {
+  const plates: HTMLCanvasElement[] = [];
+  const total = Math.max(1, story.scenes.length);
+
+  for (let i = 0; i < story.scenes.length; i++) {
+    const scene = story.scenes[i];
+    const url = uploadedImageUrls[scene.sceneNumber];
+    if (!url) {
+      throw new Error(
+        `Missing uploaded image for Scene ${scene.sceneNumber} (${scene.title}). Please upload images for all scenes first.`
+      );
+    }
+    const img = await loadUploadedImageElement(url);
+    plates.push(drawUploadedCoverPlate(img));
+    onProgress?.(Math.round(((i + 1) / total) * 100));
+  }
+
+  return plates;
+}
+
+export async function preparePreviewPlatesFromUploads(
+  story: GeneratedStory,
+  uploadedImageUrls: Record<number, string>
+): Promise<HTMLCanvasElement[]> {
+  const plates: HTMLCanvasElement[] = [];
+  for (const scene of story.scenes) {
+    const url = uploadedImageUrls[scene.sceneNumber];
+    if (url) {
+      try {
+        const img = await loadUploadedImageElement(url);
+        plates.push(drawUploadedCoverPlate(img));
+        continue;
+      } catch {
+        // Fall through to awaiting slate if image fails to decode
+      }
+    }
+    plates.push(createAwaitingUploadPlate(scene));
+  }
+  return plates;
+}
+
 function drawKenBurnsPlate(
   ctx: CanvasRenderingContext2D,
   plate: HTMLCanvasElement,
@@ -1013,5 +1130,29 @@ export async function renderSlideshowVideo(
     speechTimeline,
     totalDurationSec,
     onProgress
+  );
+}
+
+export async function renderUploadedImagesSlideshowVideo(
+  story: GeneratedStory,
+  uploadedImageUrls: Record<number, string>,
+  mixedAudio: AudioBuffer,
+  speechTimeline: Float32Array,
+  totalDurationSec: number,
+  onProgress: (pct: number) => void
+): Promise<{ blob: Blob; mimeType: string }> {
+  const scenePlates = await prepareUploadedScenePlates(
+    story,
+    uploadedImageUrls,
+    (prepPct) => onProgress(Math.round(prepPct * 0.15))
+  );
+
+  return encodeCanvasVideo(
+    (ctx, timeSec) =>
+      renderImageSlideshowFrame(ctx, story, scenePlates, timeSec, totalDurationSec),
+    mixedAudio,
+    speechTimeline,
+    totalDurationSec,
+    (encodePct) => onProgress(15 + Math.round(encodePct * 0.85))
   );
 }

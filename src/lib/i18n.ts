@@ -56,6 +56,20 @@ export const UI_COPY: Record<
     scheduledDate: string;
     scheduledTime: string;
     timezone: string;
+    awaitingImagesStatus: string;
+    uploadStudioTitle: string;
+    uploadStudioSubtitle: string;
+    uploadMultipleBtn: string;
+    createVideoFromImagesBtn: string;
+    creatingVideoFromImagesBtn: string;
+    copyPromptBtn: string;
+    uploadSceneBtn: string;
+    replaceSceneBtn: string;
+    removeSceneBtn: string;
+    missingImagesHint: string;
+    imagePromptLabel: string;
+    narrationLabel: string;
+    dropzoneHint: string;
   }
 > = {
   en: {
@@ -66,7 +80,7 @@ export const UI_COPY: Record<
     generateBtn: 'Generate Story & Video',
     generatingBtn: 'Creating Story & Video...',
     generateImageStoryBtn: 'Generate Image Story',
-    generatingImageStoryBtn: 'Creating Image Story...',
+    generatingImageStoryBtn: 'Generating Script & Audio...',
     imageStoryModeLabel: 'Image Story',
     animatedModeLabel: 'Animated Story',
     sceneIllustrationsTab: 'Scene Illustrations',
@@ -98,7 +112,7 @@ export const UI_COPY: Record<
     loadProject: 'Open in Studio',
     deleteProject: 'Remove',
     emptyStageTitle: 'Ready to Create a New Bible Story',
-    emptyStageSubtitle: 'Choose animated character storytelling or storyline-matched scene illustration slideshow mode with exact narration sync and balanced music.',
+    emptyStageSubtitle: 'Choose animated character storytelling or generate a script & audio with scene image prompts for your own custom illustrations.',
     approvalTitle: 'YouTube Publishing & Approval Studio',
     copyMetadata: 'Copy Metadata',
     copied: 'Copied',
@@ -112,6 +126,20 @@ export const UI_COPY: Record<
     scheduledDate: 'Scheduled Date',
     scheduledTime: 'Scheduled Time',
     timezone: 'Timezone',
+    awaitingImagesStatus: 'Awaiting Images',
+    uploadStudioTitle: 'Scene Image Prompts & Manual Upload',
+    uploadStudioSubtitle: 'Script and audio are ready. Copy each scene prompt, upload your own scene images below, and build your video.',
+    uploadMultipleBtn: 'Upload Multiple Images (Order 1 → 8)',
+    createVideoFromImagesBtn: 'Create Video from Uploaded Images',
+    creatingVideoFromImagesBtn: 'Creating Slideshow Video...',
+    copyPromptBtn: 'Copy Prompt',
+    uploadSceneBtn: 'Upload Image',
+    replaceSceneBtn: 'Replace',
+    removeSceneBtn: 'Remove',
+    missingImagesHint: 'Upload an image for every scene to create the video.',
+    imagePromptLabel: 'Image Prompt',
+    narrationLabel: 'Narration',
+    dropzoneHint: 'Drop image here or click to upload',
   },
   ta: {
     appTitle: 'Bible Kids Video Creator',
@@ -121,7 +149,7 @@ export const UI_COPY: Record<
     generateBtn: 'கதை & வீடியோ உருவாக்கு',
     generatingBtn: 'உருவாக்கப்படுகிறது...',
     generateImageStoryBtn: 'படக் கதை உருவாக்கு',
-    generatingImageStoryBtn: 'படக் கதை உருவாகிறது...',
+    generatingImageStoryBtn: 'கதை & குரல் உருவாகிறது...',
     imageStoryModeLabel: 'படக் கதை',
     animatedModeLabel: 'அனிமேஷன் கதை',
     sceneIllustrationsTab: 'காட்சி படங்கள்',
@@ -153,7 +181,7 @@ export const UI_COPY: Record<
     loadProject: 'திறக்கவும்',
     deleteProject: 'நீக்கு',
     emptyStageTitle: 'புதிய வேதாகம கதையை உருவாக்க தயாராக உள்ளது',
-    emptyStageSubtitle: 'அனிமேஷன் கதை அல்லது கதை வரிகளுடன் பொருந்திய காட்சிப் பட ஸ்லைடுஷோ முறையில் இனிமையான குரல் மற்றும் இசையுடன் வீடியோவை உருவாக்குங்கள்.',
+    emptyStageSubtitle: 'அனிமேஷன் கதை அல்லது படக் கதை முறையில் கதை, குரல் மற்றும் காட்சி படக் குறிப்புகளை உருவாக்குங்கள்.',
     approvalTitle: 'YouTube வெளியீடு & ஒப்புதல்',
     copyMetadata: 'விவரங்களை நகலெடு',
     copied: 'நகலெடுக்கப்பட்டது',
@@ -167,5 +195,19 @@ export const UI_COPY: Record<
     scheduledDate: 'தேதி',
     scheduledTime: 'நேரம்',
     timezone: 'நேர மண்டலம்',
+    awaitingImagesStatus: 'படங்கள் தேவை',
+    uploadStudioTitle: 'காட்சி படக் குறிப்புகள் & பதிவேற்றம்',
+    uploadStudioSubtitle: 'கதையும் குரலும் தயார். ஒவ்வொரு காட்சிப் படக் குறிப்பையும் நகலெடுத்து, படங்களைப் பதிவேற்றி வீடியோவை உருவாக்குங்கள்.',
+    uploadMultipleBtn: 'பல படங்களை பதிவேற்று (1 → 8)',
+    createVideoFromImagesBtn: 'பதிவேற்றிய படங்களிலிருந்து வீடியோ உருவாக்கு',
+    creatingVideoFromImagesBtn: 'வீடியோ உருவாக்கப்படுகிறது...',
+    copyPromptBtn: 'குறிப்பை நகலெடு',
+    uploadSceneBtn: 'படம் பதிவேற்று',
+    replaceSceneBtn: 'மாற்று',
+    removeSceneBtn: 'நீக்கு',
+    missingImagesHint: 'வீடியோ உருவாக்க அனைத்து காட்சிகளுக்கும் படங்களைப் பதிவேற்றவும்.',
+    imagePromptLabel: 'படக் குறிப்பு (Image Prompt)',
+    narrationLabel: 'கதை வசனம்',
+    dropzoneHint: 'படத்தை இங்கே இழுத்து விடவும் அல்லது கிளிக் செய்யவும்',
   },
 };

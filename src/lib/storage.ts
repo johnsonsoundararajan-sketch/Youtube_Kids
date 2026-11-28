@@ -74,13 +74,17 @@ function openMediaDb(): Promise<IDBDatabase> {
   });
 }
 
+export interface CachedProjectMedia {
+  videoBlob?: Blob;
+  narrationBlob?: Blob;
+  musicBlob?: Blob;
+  uploadedSceneImages?: Record<number, Blob>;
+  uploadedSceneImageNames?: Record<number, string>;
+}
+
 export async function cacheProjectMedia(
   projectId: string,
-  media: {
-    videoBlob?: Blob;
-    narrationBlob?: Blob;
-    musicBlob?: Blob;
-  }
+  media: CachedProjectMedia
 ): Promise<void> {
   try {
     const db = await openMediaDb();
@@ -97,18 +101,12 @@ export async function cacheProjectMedia(
   }
 }
 
-export async function loadCachedProjectMedia(projectId: string): Promise<{
-  videoBlob?: Blob;
-  narrationBlob?: Blob;
-  musicBlob?: Blob;
-} | null> {
+export async function loadCachedProjectMedia(
+  projectId: string
+): Promise<CachedProjectMedia | null> {
   try {
     const db = await openMediaDb();
-    const result = await new Promise<{
-      videoBlob?: Blob;
-      narrationBlob?: Blob;
-      musicBlob?: Blob;
-    } | null>((resolve, reject) => {
+    const result = await new Promise<CachedProjectMedia | null>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const store = tx.objectStore(STORE_NAME);
       const req = store.get(projectId);
