@@ -23,8 +23,10 @@ import {
   deleteCachedProjectMedia,
   loadCachedProjectMedia,
   loadProjectHistory,
+  loadStoryGenerationHistory,
   loadSettings,
   saveProjectHistory,
+  saveStoryGenerationHistory,
   saveSettings,
 } from './lib/storage';
 import {
@@ -39,6 +41,7 @@ import type {
   GeneratedStory,
   PublishResult,
   SceneAudioTiming,
+  StoryGenerationHistoryEntry,
   StoryLanguage,
   StoryProjectRecord,
   StoryVideoMode,
@@ -55,6 +58,31 @@ const VOICE_OPTIONS: VoiceOption[] = [
   'Boy Character',
   'Animal Character',
 ];
+
+function ensureUniqueSceneImagePrompts(
+  scenes: GeneratedStory['scenes']
+): GeneratedStory['scenes'] {
+  const prompts = scenes.map(
+    (scene) => scene.imagePrompt || scene.visualDescription || scene.narration
+  );
+  const promptKeys = prompts.map((prompt) =>
+    prompt
+      .normalize('NFKC')
+      .toLocaleLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '')
+  );
+  if (new Set(promptKeys).size === promptKeys.length) return scenes;
+
+  return scenes.map((scene, index) => {
+    const narration = scene.narration || scene.narrationSegment;
+    const prompt = `${prompts[index]} Scene ${scene.sceneNumber}: ${scene.title}. Illustrate this exact moment from the story: ${narration}`;
+    return {
+      ...scene,
+      imagePrompt: prompt,
+      visualDescription: prompt,
+    };
+  });
+}
 
 export default function App() {
   const initialSettings = loadSettings();
@@ -85,6 +113,9 @@ export default function App() {
   const [history, setHistory] = useState<StoryProjectRecord[]>(() =>
     loadProjectHistory()
   );
+  const [storyGenerationHistory, setStoryGenerationHistory] = useState<
+    StoryGenerationHistoryEntry[]
+  >(() => loadStoryGenerationHistory());
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [isApprovalOpen, setIsApprovalOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -764,7 +795,7 @@ export default function App() {
             language: storyLanguage,
             voiceOption,
             theme: themeTopic.trim(),
-            previousTitle: story?.title || '',
+            storyHistory: storyGenerationHistory,
             mode,
           }),
         });
@@ -774,11 +805,31 @@ export default function App() {
         }
 
         const rawStory = storyJson as GeneratedStory;
+        const storyTitleKey = rawStory.title
+          .normalize('NFKC')
+          .toLocaleLowerCase()
+          .replace(/[^\p{L}\p{N}]/gu, '');
+        if (
+          storyGenerationHistory.some(
+            (entry) =>
+              (rawStory.variationKey &&
+                entry.variationKey === rawStory.variationKey) ||
+              entry.title
+                .normalize('NFKC')
+                .toLocaleLowerCase()
+                .replace(/[^\p{L}\p{N}]/gu, '') === storyTitleKey
+          )
+        ) {
+          throw new Error(
+            `The generated story "${rawStory.title}" is already in your local story history. Please generate again for a new story.`
+          );
+        }
         const resolvedMode = rawStory.videoMode || mode;
         const generatedStory: GeneratedStory = {
           ...rawStory,
+          storyCategory: rawStory.storyCategory || 'Bible story',
           videoMode: resolvedMode,
-          scenes: rawStory.scenes.map((scene) => {
+          scenes: ensureUniqueSceneImagePrompts(rawStory.scenes).map((scene) => {
             const narrationText = scene.narration || scene.narrationSegment || '';
             const promptText = scene.imagePrompt || scene.visualDescription || narrationText;
             return {
@@ -794,6 +845,24 @@ export default function App() {
             };
           }),
         };
+        const nextStoryGenerationHistory = [
+          ...storyGenerationHistory,
+          {
+            title: generatedStory.title,
+            storyCategory: generatedStory.storyCategory || 'Bible story',
+            variationKey: generatedStory.variationKey,
+            bibleReference: generatedStory.bibleReference,
+            moralLesson: generatedStory.moralLesson,
+            plotSummary:
+              generatedStory.narrationScript.slice(0, 240) ||
+              generatedStory.scenes
+                .map((scene) => scene.narration)
+                .join(' ')
+                .slice(0, 240),
+          },
+        ].slice(-1000);
+        saveStoryGenerationHistory(nextStoryGenerationHistory);
+        setStoryGenerationHistory(nextStoryGenerationHistory);
         setStory(generatedStory);
         setActiveProjectId(generatedStory.id);
         await compileAudioAndVideoFromStory(generatedStory, null);
@@ -811,7 +880,7 @@ export default function App() {
       storyLanguage,
       voiceOption,
       themeTopic,
-      story?.title,
+      storyGenerationHistory,
       clearVideoUrlOnly,
       replaceAllUploadedImages,
       compileAudioAndVideoFromStory,
@@ -929,7 +998,10 @@ export default function App() {
   };
 
   const handleLoadProject = async (record: StoryProjectRecord) => {
-    setStory(record.story);
+    setStory({
+      ...record.story,
+      scenes: ensureUniqueSceneImagePrompts(record.story.scenes),
+    });
     setActiveProjectId(record.id);
     setStoryLanguage(record.story.language);
     setVoiceOption(record.story.voiceOption);
@@ -1034,9 +1106,24 @@ export default function App() {
         }
       }
     } catch (err) {
-      setAuthError(
-        err instanceof Error ? err.message : 'Google sign-in failed.'
-      );
+      const errorCode =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? err.code
+          : null;
+      if (errorCode === 'auth/unauthorized-domain') {
+        const hostname = window.location.hostname;
+        const localHostHint =
+          hostname === '127.0.0.1'
+            ? ` Try opening http://localhost:${window.location.port || '3000'} instead.`
+            : '';
+        setAuthError(
+          `Firebase Authentication is not authorized for "${hostname}".${localHostHint} If needed, add "${hostname}" in Firebase Console > Authentication > Settings > Authorized domains.`
+        );
+      } else {
+        setAuthError(
+          err instanceof Error ? err.message : 'Google sign-in failed.'
+        );
+      }
     } finally {
       setIsSigningIn(false);
     }

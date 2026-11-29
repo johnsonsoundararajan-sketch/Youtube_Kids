@@ -92,13 +92,21 @@ export function ScriptAndHistory({
                 Original Bible Storytelling Script
               </h3>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Every generated story includes a positive moral lesson, scripture reference, 2–3 minute child-friendly narration in English or Tamil, and 8 continuous story scenes.
+                Every generated story includes a positive moral lesson, scripture reference, 2–4 minute child-friendly narration in English or Tamil, and 8 continuous story scenes.
               </p>
             </div>
           </div>
         ) : tab === 'script' ? (
           <div className="mt-5 space-y-5">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div>
+                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {copy.storyCategory}
+                </div>
+                <div className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">
+                  {story.storyCategory || 'Bible story'}
+                </div>
+              </div>
               <div>
                 <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {copy.bibleReference}

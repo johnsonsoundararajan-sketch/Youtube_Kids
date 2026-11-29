@@ -1,9 +1,15 @@
-import type { StoryProjectRecord, UILocale } from '../types/story';
+import type {
+  StoryGenerationHistoryEntry,
+  StoryProjectRecord,
+  UILocale,
+} from '../types/story';
 
 const HISTORY_KEY = 'bible_kids_video_creator_history_v1';
+const STORY_GENERATION_HISTORY_KEY = 'bible_kids_story_generation_history_v1';
 const SETTINGS_KEY = 'bible_kids_video_creator_settings_v1';
 const DB_NAME = 'bible_kids_media_cache_v1';
 const STORE_NAME = 'media_blobs';
+const MAX_STORY_GENERATION_HISTORY = 1000;
 
 export interface AppSettings {
   darkMode: boolean;
@@ -53,6 +59,62 @@ export function saveProjectHistory(records: StoryProjectRecord[]): void {
     } catch {
       // Ignore
     }
+  }
+}
+
+export function loadStoryGenerationHistory(): StoryGenerationHistoryEntry[] {
+  let archived: StoryGenerationHistoryEntry[] = [];
+  try {
+    const raw = localStorage.getItem(STORY_GENERATION_HISTORY_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      archived = parsed.filter(
+        (entry): entry is StoryGenerationHistoryEntry =>
+          entry !== null &&
+          typeof entry === 'object' &&
+          typeof entry.title === 'string' &&
+          typeof entry.storyCategory === 'string' &&
+          typeof entry.bibleReference === 'string' &&
+          typeof entry.moralLesson === 'string' &&
+          typeof entry.plotSummary === 'string'
+      );
+    }
+  } catch {
+    archived = [];
+  }
+
+  const projectEntries = loadProjectHistory()
+    .slice()
+    .reverse()
+    .map(({ story }): StoryGenerationHistoryEntry => ({
+      title: story.title,
+      storyCategory: story.storyCategory || 'Bible story',
+      bibleReference: story.bibleReference,
+      moralLesson: story.moralLesson,
+      plotSummary: story.narrationScript.slice(0, 240),
+      variationKey: story.variationKey,
+    }));
+
+  const uniqueEntries = new Map<string, StoryGenerationHistoryEntry>();
+  for (const entry of [...projectEntries, ...archived]) {
+    const key = entry.title.normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    if (key) uniqueEntries.set(key, entry);
+  }
+  return [...uniqueEntries.values()].slice(-MAX_STORY_GENERATION_HISTORY);
+}
+
+export function saveStoryGenerationHistory(
+  entries: StoryGenerationHistoryEntry[]
+): void {
+  try {
+    localStorage.setItem(
+      STORY_GENERATION_HISTORY_KEY,
+      JSON.stringify(entries.slice(-MAX_STORY_GENERATION_HISTORY))
+    );
+  } catch {
+    throw new Error(
+      'Could not save story-generation history in this browser. Free some browser storage and try again to prevent duplicate stories.'
+    );
   }
 }
 

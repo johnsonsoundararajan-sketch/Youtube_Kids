@@ -153,9 +153,13 @@ export interface MusicProfile {
 export interface GeneratedStory {
   id: string;
   title: string;
+  storyTitle?: string;
+  storyCategory?: string;
+  variationKey?: string;
   bibleReference: string;
   moralLesson: string;
   narrationScript: string;
+  script?: string;
   language: StoryLanguage;
   voiceOption: VoiceOption;
   theme?: string;
@@ -164,6 +168,15 @@ export interface GeneratedStory {
   musicProfile: MusicProfile;
   createdAt: string;
   estimatedDurationSec: number;
+}
+
+export interface StoryGenerationHistoryEntry {
+  title: string;
+  storyCategory: string;
+  variationKey?: string;
+  bibleReference: string;
+  moralLesson: string;
+  plotSummary: string;
 }
 
 export interface YouTubeMetadata {

@@ -33,6 +33,7 @@ export const UI_COPY: Record<
     downloadScript: string;
     regenerateStory: string;
     regenerateVideo: string;
+    storyCategory: string;
     moralLesson: string;
     bibleReference: string;
     storyScript: string;
@@ -103,6 +104,7 @@ export const UI_COPY: Record<
     downloadScript: 'Download Script',
     regenerateStory: 'Regenerate Story',
     regenerateVideo: 'Regenerate Video',
+    storyCategory: 'Story Category',
     moralLesson: 'Moral Lesson',
     bibleReference: 'Bible Reference',
     storyScript: 'Story Script',
@@ -172,6 +174,7 @@ export const UI_COPY: Record<
     downloadScript: 'கதை பதிவிறக்கு',
     regenerateStory: 'புதிய கதை',
     regenerateVideo: 'வீடியோ மீண்டும் உருவாக்கு',
+    storyCategory: 'கதை வகை',
     moralLesson: 'நல்லொழுக்க பாடம்',
     bibleReference: 'வேதாகம குறிப்பு',
     storyScript: 'முழு கதை',
