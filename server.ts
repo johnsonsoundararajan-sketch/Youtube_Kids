@@ -452,6 +452,177 @@ function getVoiceConfig(voiceOption: string): {
   }
 }
 
+function getOfflineFallbackStory(language: string, voiceOption: string, videoMode: string, theme: string) {
+  const isTamil = language === 'Tamil';
+  return {
+    title: isTamil ? 'ஐந்து அப்பங்களும் இரண்டு மீன்களும்' : (theme ? theme : 'The Boy with Five Loaves and Two Fish'),
+    bibleReference: 'John 6:5-13',
+    moralLesson: isTamil ? 'சிறிய அன்பளிப்பும் பெரிய அற்புதமாக மாறலாம்!' : 'When we share what we have with love, great miracles happen!',
+    musicProfile: {
+      key: 'G_major',
+      tempoBpm: 84,
+      mood: 'joyful_adventure',
+    },
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: isTamil ? 'கூட்டம் கூடுதல்' : 'The Gathering Crowd',
+        narration: isTamil ? 'இயேசுக்க்கு அருகில் ஒரு பெரிய கூட்டம் கூடிவந்தது.' : 'A large crowd gathered to listen to Jesus teaching by the green hillside.',
+        imagePrompt: 'A peaceful green hillside with a warm morning sun and families listening attentively.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'பெரிய கூட்டம் கூடிவந்தது' : 'A large crowd gathered',
+        environment: 'meadow',
+        timeOfDay: 'morning',
+        weatherEffect: 'sunbeams',
+        cameraMove: 'zoom_in',
+        transitionIn: 'iris_open',
+        scenicFocus: 'shepherd_hills',
+        storyProps: ['shepherd_hills', 'flower_arch'],
+        characters: [
+          { name: 'Jesus', kind: 'shepherd', action: 'listening', mood: 'gentle', primaryColor: '#2563EB', startX: 0.45, endX: 0.45 }
+        ]
+      },
+      {
+        sceneNumber: 2,
+        title: isTamil ? 'பசியோடு இருந்த மக்கள்' : 'The Hungry Crowd',
+        narration: isTamil ? 'மாலை நேரத்தில் அனைவரும் பசியாக இருந்தனர்.' : 'As evening approached, the people grew very hungry after a long day.',
+        imagePrompt: 'Golden hour sunlight over a gentle sloping meadow as families rest.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'அனைவரும் பசியாக இருந்தனர்' : 'Everyone grew hungry',
+        environment: 'meadow',
+        timeOfDay: 'golden_hour',
+        weatherEffect: 'fireflies',
+        cameraMove: 'pan_right',
+        transitionIn: 'cross_dissolve',
+        scenicFocus: 'shepherd_hills',
+        storyProps: ['shepherd_hills'],
+        characters: [
+          { name: 'Boy', kind: 'boy', action: 'listening', mood: 'curious', primaryColor: '#EC4899', startX: 0.5, endX: 0.5 }
+        ]
+      },
+      {
+        sceneNumber: 3,
+        title: isTamil ? 'சிறுவனின் அன்பளிப்பு' : 'The Boy Steps Forward',
+        narration: isTamil ? 'ஒரு சிறுவன் தன் சிறிய உணவுப்பொட்டலத்தை முன்வைத்தான்.' : 'A kind little boy stepped forward and shared his small lunch with Jesus.',
+        imagePrompt: 'A cheerful boy holding a wicker basket with loaves and fish.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'சிறுவன் தன் உணவை பகிர்ந்தான்' : 'The boy shared his lunch',
+        environment: 'waterfront',
+        timeOfDay: 'morning',
+        weatherEffect: 'sparkles',
+        cameraMove: 'zoom_in',
+        transitionIn: 'cross_dissolve',
+        scenicFocus: 'loaves_and_fish',
+        storyProps: ['loaves_and_fish', 'stone_bridge'],
+        characters: [
+          { name: 'Boy', kind: 'boy', action: 'celebrating', mood: 'happy', primaryColor: '#2563EB', startX: 0.48, endX: 0.48 }
+        ]
+      },
+      {
+        sceneNumber: 4,
+        title: isTamil ? 'ஐந்து அப்பங்களும் இரண்டு மீன்களும்' : 'Five Loaves and Two Fish',
+        narration: isTamil ? 'அதில் ஐந்து அப்பங்களும் இரண்டு மீன்களும் இருந்தன.' : 'He offered five small barley loaves and two little fish in a woven basket.',
+        imagePrompt: 'Close up of a woven wicker basket filled with five golden loaves of bread and two silvery-blue fish on a cloth.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'ஐந்து அப்பங்களும் இரண்டு மீன்களும்' : 'Five loaves and two fish',
+        environment: 'waterfront',
+        timeOfDay: 'morning',
+        weatherEffect: 'sunbeams',
+        cameraMove: 'zoom_out',
+        transitionIn: 'cross_dissolve',
+        scenicFocus: 'loaves_and_fish',
+        storyProps: ['loaves_and_fish'],
+        characters: []
+      },
+      {
+        sceneNumber: 5,
+        title: isTamil ? 'இயேசுவின் நன்றி ஜெபம்' : 'Jesus Gives Thanks',
+        narration: isTamil ? 'இயேசு அவற்றை பெற்றுக்கொண்டு நன்றி செலுத்தினார்.' : 'Jesus looked up to heaven, gave thanks, and blessed the humble food.',
+        imagePrompt: 'Jesus blessing the food with golden morning light shining down.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'இயேசு நன்றி செலுத்தினார்' : 'Jesus gave thanks',
+        environment: 'waterfront',
+        timeOfDay: 'golden_hour',
+        weatherEffect: 'sunbeams',
+        cameraMove: 'crane_up',
+        transitionIn: 'wipe_horizon',
+        scenicFocus: 'loaves_and_fish',
+        storyProps: ['loaves_and_fish', 'stone_bridge'],
+        characters: [
+          { name: 'Jesus', kind: 'shepherd', action: 'praying', mood: 'gentle', primaryColor: '#2563EB', startX: 0.42, endX: 0.42 }
+        ]
+      },
+      {
+        sceneNumber: 6,
+        title: isTamil ? 'பெரிய அற்புதம்' : 'The Great Miracle',
+        narration: isTamil ? 'அந்த உணவைக் கொண்டு அனைவரையும் திருப்தியாக போஷித்தார்கள்.' : 'Miraculously, the food multiplied to feed thousands of families until everyone was full.',
+        imagePrompt: 'Joyful families sharing bread and fish by the sparkling lake shore.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'அனைவரும் திருப்தி அடைந்தனர்' : 'Everyone was filled',
+        environment: 'waterfront',
+        timeOfDay: 'morning',
+        weatherEffect: 'sparkles',
+        cameraMove: 'pan_left',
+        transitionIn: 'cross_dissolve',
+        scenicFocus: 'fishing_boat',
+        storyProps: ['fishing_boat', 'loaves_and_fish'],
+        characters: [
+          { name: 'Girl', kind: 'girl', action: 'celebrating', mood: 'amazed', primaryColor: '#EC4899', startX: 0.55, endX: 0.55 }
+        ]
+      },
+      {
+        sceneNumber: 7,
+        title: isTamil ? 'பன்னிரண்டு கூடைகள்' : 'Twelve Baskets of Leftovers',
+        narration: isTamil ? 'மிச்சங்கள் பன்னிரண்டு கூடைகளில் சேகரிக்கப்பட்டன.' : 'Twelve baskets of leftovers were gathered, showing boundless abundance.',
+        imagePrompt: 'Wicker baskets overflowing with bread and fish by the green grass.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'பன்னிரண்டு கூடைகள் மிச்சம்' : 'Twelve baskets left over',
+        environment: 'meadow',
+        timeOfDay: 'morning',
+        weatherEffect: 'sparkles',
+        cameraMove: 'zoom_in',
+        transitionIn: 'cross_dissolve',
+        scenicFocus: 'loaves_and_fish',
+        storyProps: ['loaves_and_fish', 'flower_arch'],
+        characters: []
+      },
+      {
+        sceneNumber: 8,
+        title: isTamil ? 'அன்பின் பாடம்' : 'The Lesson of Sharing',
+        narration: isTamil ? 'சிறுவனின் சிறிய அன்பளிப்பு பெரிய அற்புதமாக மாறியது.' : 'When we share what we have with love, wonderful miracles happen every day.',
+        imagePrompt: 'A happy boy and families smiling under a bright golden sunrise.',
+        duration: 12,
+        subtitleCaption: isTamil ? 'அன்போடு பகிர்வோம்' : 'Share with love',
+        environment: 'hilltop',
+        timeOfDay: 'golden_hour',
+        weatherEffect: 'sunbeams',
+        cameraMove: 'zoom_out',
+        transitionIn: 'iris_open',
+        scenicFocus: 'mountain_sunrise',
+        storyProps: ['mountain_sunrise', 'flower_arch'],
+        characters: [
+          { name: 'Boy', kind: 'boy', action: 'waving', mood: 'happy', primaryColor: '#2563EB', startX: 0.48, endX: 0.48 }
+        ]
+      }
+    ]
+  };
+}
+
+function getOfflineFallbackMetadata(title: string, language: string, durationStr: string) {
+  return {
+    title: `${title} | Bible Kids Animated Story`,
+    description: `A heartwarming Bible story animated for children and families. Watch, learn, and be inspired!\n\nBible Reference: John 6:5-13\nLesson: Sharing with love brings great blessings.\n\nSubscribe for more Bible Kids stories! #BibleStories #KidsAnimation #BibleKids`,
+    keywords: ['bible stories for kids', 'animated bible story', 'jesus stories', 'sunday school', 'five loaves and two fish'],
+    hashtags: ['#BibleStories', '#KidsAnimation', '#SundaySchool', '#BibleKids', '#JesusStories'],
+    category: 'Education',
+    targetAudience: 'Children ages 4-10, Christian families, Sunday School classrooms (Made for Kids / COPPA compliant)',
+    estimatedDuration: durationStr,
+    thumbnailPrompt: 'Vibrant 16:9 YouTube thumbnail of a joyful boy sharing bread and fish with warm golden lighting, high CTR, family-friendly.',
+    tags: ['Bible stories', 'Kids animation', 'Jesus', 'Sunday school', 'Parables'],
+    publishingNotes: 'COPPA compliant (Made for Kids). Recommended publish time: Sunday morning 9:00 AM.'
+  };
+}
+
 async function createServer() {
   const app = express();
   app.use(express.json({ limit: '15mb' }));
@@ -513,8 +684,14 @@ ${modeDirective}
           ? 'You are an award-winning children Bible storybook writer and illustration director. Every scene must bundle narration, an exact matching imagePrompt derived directly from that narration, matching characters & storyProps, and duration. Output clean valid JSON strictly matching the schema.'
           : 'You are an award-winning children Bible animated film writer and storyboard director. Output clean valid JSON strictly matching the schema.';
 
-      const rawText = await generateWithAi(prompt, systemInstruction);
-      const parsed = JSON.parse(rawText.trim());
+      let parsed: any;
+      try {
+        const rawText = await generateWithAi(prompt, systemInstruction);
+        parsed = JSON.parse(rawText.trim());
+      } catch (aiErr) {
+        console.warn('AI generation (Ollama/Gemini) unavailable, using built-in offline fallback story:', aiErr);
+        parsed = getOfflineFallbackStory(targetLanguage, voiceOption, videoMode, theme);
+      }
 
       const rawScenes = Array.isArray(parsed.scenes) ? parsed.scenes : [];
       const scenes = rawScenes.map((s: Record<string, unknown>, idx: number) => {
@@ -839,11 +1016,17 @@ Requirements:
 10. publishingNotes: Practical COPPA / Made-for-Kids, end-screen, and Sunday morning posting guidance.
       `.trim();
 
-      const rawText = await generateWithAi(
-        prompt,
-        'You are a YouTube Kids & Family Content SEO Strategist. Return clean valid JSON matching the exact schema.'
-      );
-      const parsed = JSON.parse(rawText.trim());
+      let parsed: any;
+      try {
+        const rawText = await generateWithAi(
+          prompt,
+          'You are a YouTube Kids & Family Content SEO Strategist. Return clean valid JSON matching the exact schema.'
+        );
+        parsed = JSON.parse(rawText.trim());
+      } catch (aiErr) {
+        console.warn('AI generation unavailable for metadata, using offline fallback:', aiErr);
+        parsed = getOfflineFallbackMetadata(title, language, formattedDuration);
+      }
       res.json(parsed);
     } catch (error: unknown) {
       console.error('YouTube metadata error:', error);
