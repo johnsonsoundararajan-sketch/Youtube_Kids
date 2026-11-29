@@ -1,7 +1,9 @@
 import * as Mp4Muxer from 'mp4-muxer';
 import * as WebMMuxer from 'webm-muxer';
 import type {
+  CameraMove,
   GeneratedStory,
+  SceneAnimationPlan,
   SceneEnvironment,
   StoryScene,
   TimeOfDay,
@@ -12,6 +14,7 @@ import {
   type TimeLighting,
 } from './characterRenderer';
 import { encodeAudioBufferToWav } from './musicEngine';
+import { applyAnimationPlanToScene } from './scenePlanning';
 
 export { drawCharacter, type CharacterRenderSpec };
 
@@ -19,7 +22,7 @@ export const WIDTH = 1280;
 export const HEIGHT = 720;
 const FPS = 24;
 
-const ENVIRONMENT_BACKDROPS: Record<SceneEnvironment, string> = {
+const ENVIRONMENT_BACKDROPS: Partial<Record<SceneEnvironment, string>> = {
   meadow: '/src/assets/images/bg_meadow_valley_1795737036662.jpg',
   village: '/src/assets/images/bg_storybook_village_1795737037057.jpg',
   waterfront: '/src/assets/images/bg_sunlit_river_1795737037171.jpg',
@@ -33,6 +36,7 @@ const ENVIRONMENT_BACKDROPS: Record<SceneEnvironment, string> = {
 const backdropImageCache = new Map<string, HTMLImageElement>();
 const backdropLoadPromises = new Map<string, Promise<HTMLImageElement | null>>();
 let painterlyGrainPattern: CanvasPattern | null = null;
+let transitionCanvas: HTMLCanvasElement | null = null;
 
 function loadBackdropImage(url: string): Promise<HTMLImageElement | null> {
   const existing = backdropLoadPromises.get(url);
@@ -58,7 +62,8 @@ function loadBackdropImage(url: string): Promise<HTMLImageElement | null> {
 }
 
 export function getBackdropImage(env: SceneEnvironment): HTMLImageElement | null {
-  const url = ENVIRONMENT_BACKDROPS[env] || ENVIRONMENT_BACKDROPS.meadow;
+  const url = ENVIRONMENT_BACKDROPS[env];
+  if (!url) return null;
   const cached = backdropImageCache.get(url);
   if (cached && cached.complete && cached.naturalWidth > 0) {
     return cached;
@@ -74,8 +79,8 @@ export async function preloadEnvironmentBackdrops(
     ? Array.from(
         new Set(
           scenes.map(
-            (s) => ENVIRONMENT_BACKDROPS[s.environment] || ENVIRONMENT_BACKDROPS.meadow
-          )
+            (s) => ENVIRONMENT_BACKDROPS[s.environment]
+          ).filter((url): url is string => Boolean(url))
         )
       )
     : Object.values(ENVIRONMENT_BACKDROPS);
@@ -108,6 +113,16 @@ export function getPainterlyGrainPattern(
   tctx.putImageData(imgData, 0, 0);
   painterlyGrainPattern = ctx.createPattern(tile, 'repeat');
   return painterlyGrainPattern;
+}
+
+function getTransitionContext(): CanvasRenderingContext2D | null {
+  if (typeof document === 'undefined') return null;
+  if (!transitionCanvas) {
+    transitionCanvas = document.createElement('canvas');
+    transitionCanvas.width = WIDTH;
+    transitionCanvas.height = HEIGHT;
+  }
+  return transitionCanvas.getContext('2d');
 }
 
 export const TIME_LIGHTING: Record<TimeOfDay, TimeLighting> = {
@@ -177,6 +192,86 @@ export function easeInOut(t: number): number {
   return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 }
 
+export interface CameraFrame {
+  scale: number;
+  x: number;
+  y: number;
+}
+
+export function calculateCameraFrame(
+  scene: StoryScene,
+  plan: SceneAnimationPlan | undefined,
+  sceneLocalTime: number,
+  sceneProgress: number
+): CameraFrame {
+  const movement: CameraMove = plan?.camera.movement ?? scene.cameraMove;
+  const progress = plan?.camera.duration
+    ? Math.min(1, Math.max(0, sceneLocalTime / plan.camera.duration))
+    : sceneProgress;
+  const eased = easeInOut(progress);
+  let scale = 1.05;
+  let x = 0;
+  let y = 0;
+
+  switch (movement) {
+    case 'zoom_in':
+      scale = lerp(1.02, 1.14, eased);
+      break;
+    case 'zoom_out':
+      scale = lerp(1.14, 1.02, eased);
+      break;
+    case 'pan_right':
+      scale = 1.08;
+      x = lerp(34, -34, eased);
+      break;
+    case 'pan_left':
+      scale = 1.08;
+      x = lerp(-34, 34, eased);
+      break;
+    case 'pan_up':
+    case 'crane_up':
+      scale = 1.08;
+      y = lerp(20, -22, eased);
+      break;
+    case 'pan_down':
+      scale = 1.08;
+      y = lerp(-18, 22, eased);
+      break;
+    case 'dolly_follow':
+      scale = 1.08;
+      x = lerp(24, -24, eased);
+      break;
+    case 'follow_character':
+    case 'focus_character': {
+      scale = movement === 'focus_character' ? 1.13 : 1.07;
+      const targetId = plan?.camera.focusCharacterId;
+      const target = scene.characters.find(
+        (character) =>
+          character.name.toLowerCase().replace(/[^a-z0-9]+/g, '_') === targetId
+      ) ?? scene.characters[0];
+      if (target) {
+        const characterPlan = plan?.characters.find(
+          (character) =>
+            character.characterId ===
+            target.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')
+        );
+        const startX = characterPlan?.position?.startX ?? target.startX;
+        const endX = characterPlan?.position?.endX ?? target.endX;
+        const worldX = lerp(startX, endX, eased) * WIDTH;
+        x = Math.max(-180, Math.min(180, WIDTH * 0.52 - worldX * scale));
+      }
+      break;
+    }
+    case 'hold':
+      scale = 1.04;
+      break;
+  }
+
+  if (plan?.camera.shot === 'wide') scale *= 0.91;
+  if (plan?.camera.shot === 'close_up') scale *= 1.1;
+  return { scale, x, y };
+}
+
 export function drawRoundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -204,37 +299,266 @@ export function drawPaintedFallbackBackdrop(
   lighting: TimeLighting,
   timeSec: number
 ) {
+  const environment = scene.environment;
+  const night = environment === 'night_sky' || environment === 'starry_night';
+  const interior = environment === 'house_interior' || environment === 'palace' || environment === 'temple';
+  const water = environment === 'river' || environment === 'sea' || environment === 'storm';
   const skyGrad = ctx.createLinearGradient(0, 0, 0, HEIGHT * 0.65);
-  skyGrad.addColorStop(0, lighting.skyTop);
-  skyGrad.addColorStop(1, lighting.skyBottom);
+  skyGrad.addColorStop(0, night ? '#101B36' : environment === 'storm' ? '#475569' : lighting.skyTop);
+  skyGrad.addColorStop(1, night ? '#334155' : environment === 'storm' ? '#94A3B8' : lighting.skyBottom);
   ctx.fillStyle = skyGrad;
   ctx.fillRect(-140, -140, WIDTH + 280, HEIGHT + 280);
 
-  const isDesert = scene.environment === 'desert_oasis';
-  const mtnGrad = ctx.createLinearGradient(0, 120, 0, 440);
-  mtnGrad.addColorStop(0, isDesert ? '#F59E0B' : '#6D93B8');
-  mtnGrad.addColorStop(1, isDesert ? '#B45309' : '#3E5B7B');
-  ctx.fillStyle = mtnGrad;
-  ctx.beginPath();
-  ctx.moveTo(-140, 480);
-  ctx.lineTo(180, 130);
-  ctx.lineTo(520, 320);
-  ctx.lineTo(860, 110);
-  ctx.lineTo(WIDTH + 140, 360);
-  ctx.lineTo(WIDTH + 140, 520);
-  ctx.closePath();
-  ctx.fill();
+  if (environment === 'mountain' || environment === 'hilltop' || environment === 'cave') {
+    ctx.fillStyle = environment === 'cave' ? '#34404C' : '#5D7891';
+    ctx.beginPath();
+    ctx.moveTo(-30, 490);
+    ctx.lineTo(215, 164);
+    ctx.lineTo(398, 365);
+    ctx.lineTo(650, 104);
+    ctx.lineTo(914, 395);
+    ctx.lineTo(1110, 186);
+    ctx.lineTo(1320, 444);
+    ctx.lineTo(1320, 540);
+    ctx.lineTo(-30, 540);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = environment === 'cave' ? '#1E293B' : '#8399AA';
+    ctx.beginPath();
+    ctx.moveTo(500, 300);
+    ctx.lineTo(650, 104);
+    ctx.lineTo(810, 280);
+    ctx.lineTo(720, 245);
+    ctx.lineTo(650, 278);
+    ctx.lineTo(590, 242);
+    ctx.closePath();
+    ctx.fill();
+  }
 
-  const groundGrad = ctx.createLinearGradient(0, 460, 0, HEIGHT);
-  groundGrad.addColorStop(0, isDesert ? '#EAB308' : '#6C8B3E');
-  groundGrad.addColorStop(1, isDesert ? '#92400E' : '#364F24');
+  const groundColor =
+    environment === 'desert' || environment === 'desert_oasis'
+      ? ['#D6A75C', '#B97B3C']
+      : environment === 'storm' || water
+        ? ['#52717D', '#385A68']
+        : night
+          ? ['#30433C', '#1E302A']
+          : environment === 'house_interior' || interior
+            ? ['#B98255', '#754A38']
+            : ['#71924D', '#3E603B'];
+  const groundGrad = ctx.createLinearGradient(0, 450, 0, HEIGHT);
+  groundGrad.addColorStop(0, groundColor[0]);
+  groundGrad.addColorStop(1, groundColor[1]);
   ctx.fillStyle = groundGrad;
-  ctx.fillRect(-140, 470, WIDTH + 280, HEIGHT - 350);
+  ctx.fillRect(-100, 450, WIDTH + 200, HEIGHT - 400);
 
-  // Subtle animated shimmer so fallback is never static
+  if (water) {
+    const waterY = environment === 'river' ? 485 : 440;
+    const waterGrad = ctx.createLinearGradient(0, waterY, 0, HEIGHT);
+    waterGrad.addColorStop(0, environment === 'storm' ? '#4C7386' : '#5FA7B5');
+    waterGrad.addColorStop(1, environment === 'storm' ? '#243C56' : '#1E6480');
+    ctx.fillStyle = waterGrad;
+    ctx.fillRect(0, waterY, WIDTH, HEIGHT - waterY);
+    ctx.strokeStyle = 'rgba(230, 250, 255, 0.5)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 10; i++) {
+      const y = waterY + 28 + i * 27;
+      const x = ((timeSec * (environment === 'storm' ? 40 : 14) + i * 137) % (WIDTH + 120)) - 60;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + 32, y - 6, x + 72, y);
+      ctx.stroke();
+    }
+  }
+
+  if (environment === 'village' || environment === 'palace' || environment === 'temple') {
+    const palace = environment === 'palace';
+    const temple = environment === 'temple';
+    const baseY = palace || temple ? 470 : 462;
+    const fill = palace ? '#C89455' : temple ? '#D8C8A3' : '#D9A878';
+    const roof = palace ? '#765246' : temple ? '#E8D8B7' : '#80543D';
+    for (let i = 0; i < 4; i++) {
+      const x = 70 + i * 302;
+      const width = palace ? 220 : temple ? 250 : 174;
+      const height = palace ? 190 : temple ? 175 : 120 + (i % 2) * 25;
+      ctx.fillStyle = fill;
+      ctx.fillRect(x, baseY - height, width, height);
+      ctx.fillStyle = roof;
+      ctx.beginPath();
+      if (temple) {
+        ctx.moveTo(x - 16, baseY - height);
+        ctx.lineTo(x + width / 2, baseY - height - 52);
+        ctx.lineTo(x + width + 16, baseY - height);
+      } else {
+        ctx.moveTo(x - 12, baseY - height + 4);
+        ctx.lineTo(x + width / 2, baseY - height - 44);
+        ctx.lineTo(x + width + 12, baseY - height + 4);
+      }
+      ctx.closePath();
+      ctx.fill();
+      if (temple) {
+        ctx.fillStyle = '#F2E7D0';
+        for (let column = 0; column < 4; column++) {
+          ctx.fillRect(x + 25 + column * 55, baseY - height + 12, 18, height - 12);
+        }
+      } else if (palace) {
+        ctx.fillStyle = '#F5D17A';
+        ctx.fillRect(x + width / 2 - 22, baseY - height - 34, 44, 34);
+      } else {
+        ctx.fillStyle = '#F6D596';
+        ctx.fillRect(x + 22, baseY - height + 34, 32, 39);
+        ctx.fillRect(x + width - 54, baseY - height + 34, 32, 39);
+        ctx.fillStyle = '#65402F';
+        ctx.fillRect(x + width / 2 - 17, baseY - 54, 34, 54);
+      }
+    }
+  }
+
+  if (environment === 'forest' || environment === 'garden' || environment === 'pasture') {
+    const treeCount = environment === 'forest' ? 11 : 5;
+    for (let i = 0; i < treeCount; i++) {
+      const x = i * (WIDTH / Math.max(1, treeCount - 1));
+      const height = 145 + ((i * 43) % 70);
+      ctx.fillStyle = environment === 'forest' ? '#563E2B' : '#76533A';
+      ctx.fillRect(x - 12, 455 - height * 0.48, 24, height * 0.48);
+      ctx.fillStyle = environment === 'forest' ? '#315E45' : '#477345';
+      ctx.beginPath();
+      ctx.arc(x, 455 - height * 0.68, environment === 'forest' ? 66 : 52, 0, Math.PI * 2);
+      ctx.arc(x - 34, 455 - height * 0.56, 38, 0, Math.PI * 2);
+      ctx.arc(x + 32, 455 - height * 0.55, 39, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (environment === 'pasture') {
+      ctx.strokeStyle = '#806447';
+      ctx.lineWidth = 5;
+      for (let i = 0; i < 4; i++) {
+        const x = 90 + i * 34;
+        ctx.beginPath();
+        ctx.moveTo(x, 580);
+        ctx.lineTo(x, 650);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(80, 600);
+      ctx.lineTo(205, 600);
+      ctx.moveTo(80, 630);
+      ctx.lineTo(205, 630);
+      ctx.stroke();
+    }
+  }
+
+  if (environment === 'desert' || environment === 'desert_oasis' || environment === 'road') {
+    ctx.fillStyle = environment === 'road' ? '#BCA078' : '#E5B761';
+    ctx.beginPath();
+    ctx.moveTo(470, HEIGHT);
+    ctx.quadraticCurveTo(580, 565, 615, 480);
+    ctx.quadraticCurveTo(715, 570, 835, HEIGHT);
+    ctx.closePath();
+    ctx.fill();
+    if (environment === 'desert' || environment === 'desert_oasis') {
+      for (let i = 0; i < 3; i++) {
+        const x = 100 + i * 490;
+        ctx.fillStyle = '#765338';
+        ctx.fillRect(x, 386, 14, 105);
+        ctx.strokeStyle = '#477345';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(x + 7, 400);
+        ctx.quadraticCurveTo(x - 36, 352, x - 68, 382);
+        ctx.moveTo(x + 7, 402);
+        ctx.quadraticCurveTo(x + 40, 350, x + 82, 374);
+        ctx.stroke();
+      }
+    }
+  }
+
+  if (environment === 'house_interior') {
+    ctx.fillStyle = '#A46D4E';
+    ctx.fillRect(86, 185, 210, 170);
+    ctx.fillStyle = '#93C6D7';
+    ctx.fillRect(105, 202, 172, 136);
+    ctx.strokeStyle = '#E5C89D';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(96, 193, 190, 154);
+    ctx.fillStyle = '#754A38';
+    ctx.fillRect(820, 380, 250, 38);
+    ctx.fillRect(865, 418, 24, 95);
+    ctx.fillRect(1000, 418, 24, 95);
+    ctx.fillStyle = '#4F392F';
+    ctx.fillRect(1060, 340, 92, 130);
+  }
+
+  if (environment === 'night_sky' || environment === 'starry_night') {
+    ctx.fillStyle = '#FFF1B8';
+    ctx.beginPath();
+    ctx.arc(1040, 130, 45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#263856';
+    ctx.beginPath();
+    ctx.arc(1060, 115, 40, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 45; i++) {
+      const x = (i * 191) % WIDTH;
+      const y = (i * 79) % 290;
+      const pulse = 0.5 + Math.abs(Math.sin(timeSec * 1.8 + i)) * 0.5;
+      ctx.fillStyle = `rgba(255, 247, 204, ${pulse})`;
+      ctx.beginPath();
+      ctx.arc(x, y, i % 4 === 0 ? 2 : 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  if (environment === 'storm') {
+    ctx.fillStyle = 'rgba(51, 65, 85, 0.55)';
+    for (let i = 0; i < 6; i++) {
+      const x = ((i * 260 + timeSec * 8) % (WIDTH + 200)) - 100;
+      ctx.beginPath();
+      ctx.ellipse(x, 92 + (i % 2) * 38, 126, 28, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(226, 242, 255, 0.55)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 26; i++) {
+      const x = (i * 53 + timeSec * 54) % WIDTH;
+      const y = (i * 71 + timeSec * 115) % HEIGHT;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 9, y + 24);
+      ctx.stroke();
+    }
+  }
+
+  if (environment === 'cave') {
+    ctx.fillStyle = '#1F2937';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 520);
+    ctx.quadraticCurveTo(150, 390, 285, 512);
+    ctx.quadraticCurveTo(640, 660, 970, 500);
+    ctx.quadraticCurveTo(1130, 390, WIDTH, 525);
+    ctx.lineTo(WIDTH, 0);
+    ctx.closePath();
+    ctx.fill();
+    const opening = ctx.createRadialGradient(640, 380, 35, 640, 380, 370);
+    opening.addColorStop(0, 'rgba(245, 220, 159, 0.55)');
+    opening.addColorStop(1, 'rgba(245, 220, 159, 0)');
+    ctx.fillStyle = opening;
+    ctx.fillRect(250, 80, 780, 560);
+  }
+
+  if (environment === 'rainbow_sky') {
+    const bands = ['#F87171', '#FBBF24', '#A3E635', '#38BDF8', '#818CF8'];
+    bands.forEach((color, index) => {
+      ctx.strokeStyle = `${color}88`;
+      ctx.lineWidth = 17;
+      ctx.beginPath();
+      ctx.arc(WIDTH * 0.52, HEIGHT * 0.78, 290 - index * 19, Math.PI, Math.PI * 2);
+      ctx.stroke();
+    });
+  }
+
   ctx.fillStyle = lighting.sunGlow;
   ctx.beginPath();
-  ctx.arc(WIDTH * 0.72 + Math.sin(timeSec * 0.3) * 12, 150, 180, 0, Math.PI * 2);
+  ctx.arc(WIDTH * 0.76 + Math.sin(timeSec * 0.18) * 10, 138, 105, 0, Math.PI * 2);
   ctx.fill();
 }
 
@@ -313,7 +637,7 @@ export function drawAtmosphericParticles(
   ctx.globalCompositeOperation = lighting.gradeBlend;
   ctx.fillStyle = lighting.gradeColor;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
+  ctx.restore();
 }
 
 export function drawTitleAndMoralOverlays(
@@ -401,7 +725,7 @@ export function resolveActiveSceneAtTime(
         const dur = Math.max(0.25, end - start);
         const local = Math.max(0, clampedTime - start);
         return {
-          scene: s,
+          scene: applyAnimationPlanToScene(s, story.animationPlans?.[i]),
           sceneIdx: i,
           sceneLocalTime: local,
           sceneDuration: dur,
@@ -443,7 +767,7 @@ export function resolveActiveSceneAtTime(
   }
 
   return {
-    scene: scenes[0],
+    scene: applyAnimationPlanToScene(scenes[0], story.animationPlans?.[0]),
     sceneIdx: 0,
     sceneLocalTime: clampedTime,
     sceneDuration: Math.max(1, totalDurationSec),
@@ -451,12 +775,224 @@ export function resolveActiveSceneAtTime(
   };
 }
 
+function drawProceduralSceneProps(
+  ctx: CanvasRenderingContext2D,
+  scene: StoryScene,
+  timeSec: number
+) {
+  const props = new Set(scene.storyProps ?? []);
+  if (scene.scenicFocus && scene.scenicFocus !== 'none') props.add(scene.scenicFocus);
+
+  for (const prop of props) {
+    ctx.save();
+    switch (prop) {
+      case 'stone_well':
+        ctx.fillStyle = '#7A7568';
+        ctx.beginPath();
+        ctx.ellipse(196, 581, 55, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(141, 526, 18, 58);
+        ctx.fillRect(233, 526, 18, 58);
+        ctx.fillRect(142, 526, 109, 13);
+        ctx.strokeStyle = '#D5C7A8';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(196, 533);
+        ctx.lineTo(196, 568);
+        ctx.stroke();
+        break;
+      case 'wooden_ark':
+      case 'fishing_boat':
+        ctx.fillStyle = 'rgba(27, 38, 48, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(970, 607, 135, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = prop === 'wooden_ark' ? '#80502E' : '#9A633B';
+        ctx.strokeStyle = '#4E3528';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(835, 540);
+        ctx.quadraticCurveTo(970, 566, 1106, 540);
+        ctx.lineTo(1075, 590);
+        ctx.quadraticCurveTo(970, 615, 865, 590);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#D6B77D';
+        ctx.fillRect(920, 500, 100, 42);
+        ctx.strokeRect(920, 500, 100, 42);
+        break;
+      case 'lantern_village':
+        ctx.fillStyle = '#594332';
+        ctx.fillRect(1112, 360, 12, 208);
+        ctx.fillStyle = '#B87939';
+        ctx.fillRect(1088, 356, 60, 68);
+        ctx.fillStyle = `rgba(255, 205, 103, ${0.38 + Math.sin(timeSec * 3) * 0.08})`;
+        ctx.fillRect(1100, 369, 36, 40);
+        break;
+      case 'flower_arch':
+        ctx.strokeStyle = '#477345';
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.arc(640, 418, 185, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        for (let i = 0; i < 18; i++) {
+          const angle = Math.PI + (i / 17) * Math.PI;
+          const x = 640 + Math.cos(angle) * 185;
+          const y = 418 + Math.sin(angle) * 185;
+          ctx.fillStyle = ['#F8B4C4', '#F6D67A', '#EBD8FA'][i % 3];
+          ctx.beginPath();
+          ctx.arc(x, y, 7 + (i % 3), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      case 'olive_tree':
+        ctx.fillStyle = '#72513B';
+        ctx.beginPath();
+        ctx.moveTo(110, 640);
+        ctx.lineTo(153, 402);
+        ctx.lineTo(184, 402);
+        ctx.lineTo(216, 640);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#557644';
+        for (let i = 0; i < 7; i++) {
+          ctx.beginPath();
+          ctx.ellipse(165 + (i % 3) * 35, 389 - Math.floor(i / 3) * 32, 54, 28, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      case 'stone_bridge':
+        ctx.fillStyle = '#B6AA91';
+        ctx.beginPath();
+        ctx.moveTo(845, 537);
+        ctx.quadraticCurveTo(970, 420, 1100, 537);
+        ctx.lineTo(1083, 560);
+        ctx.quadraticCurveTo(970, 464, 864, 560);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#766F61';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        break;
+      case 'glowing_star':
+        ctx.fillStyle = 'rgba(255, 226, 145, 0.22)';
+        ctx.beginPath();
+        ctx.arc(640, 165, 48 + Math.sin(timeSec * 2) * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFF1B8';
+        ctx.beginPath();
+        ctx.arc(640, 165, 12, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      case 'loaves_and_fish':
+        ctx.fillStyle = '#8B5E34';
+        ctx.beginPath();
+        ctx.ellipse(1025, 611, 57, 27, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#E7B96D';
+        ctx.beginPath();
+        ctx.ellipse(1005, 594, 25, 11, -0.2, 0, Math.PI * 2);
+        ctx.ellipse(1045, 592, 23, 10, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#87C6CF';
+        ctx.beginPath();
+        ctx.ellipse(1027, 620, 25, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      case 'rainbow_arc':
+        ['#F87171', '#FBBF24', '#A3E635', '#38BDF8', '#818CF8'].forEach(
+          (color, index) => {
+            ctx.strokeStyle = `${color}99`;
+            ctx.lineWidth = 13;
+            ctx.beginPath();
+            ctx.arc(640, 690, 390 - index * 17, Math.PI, Math.PI * 2);
+            ctx.stroke();
+          }
+        );
+        break;
+      case 'desert_palms':
+        ctx.fillStyle = '#805538';
+        ctx.fillRect(1092, 420, 18, 220);
+        ctx.strokeStyle = '#527847';
+        ctx.lineWidth = 15;
+        ctx.beginPath();
+        ctx.moveTo(1100, 434);
+        ctx.quadraticCurveTo(1050, 369, 1018, 391);
+        ctx.moveTo(1100, 434);
+        ctx.quadraticCurveTo(1148, 360, 1190, 391);
+        ctx.stroke();
+        break;
+      case 'lions_den':
+        ctx.fillStyle = 'rgba(43, 48, 50, 0.75)';
+        ctx.beginPath();
+        ctx.ellipse(1000, 585, 112, 82, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#93816A';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.ellipse(1000, 587, 115, 82, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        break;
+      case 'manger_cradle':
+        ctx.fillStyle = '#795334';
+        ctx.beginPath();
+        ctx.moveTo(1015, 565);
+        ctx.lineTo(1120, 565);
+        ctx.lineTo(1104, 606);
+        ctx.lineTo(1032, 606);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#E3B66F';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(1030, 560);
+        ctx.lineTo(1108, 560);
+        ctx.stroke();
+        break;
+      case 'golden_harp':
+        ctx.strokeStyle = '#D6A94D';
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(1050, 610);
+        ctx.quadraticCurveTo(1090, 515, 1145, 535);
+        ctx.lineTo(1145, 615);
+        ctx.stroke();
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(1060 + i * 13, 566);
+          ctx.lineTo(1070 + i * 11, 610);
+          ctx.stroke();
+        }
+        break;
+      case 'sycamore_tree':
+        ctx.fillStyle = '#77563D';
+        ctx.fillRect(1020, 376, 54, 280);
+        ctx.fillStyle = '#4F7848';
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.ellipse(1030 + (i % 3) * 55, 364 - Math.floor(i / 3) * 42, 69, 40, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      case 'shepherd_hills':
+      case 'mountain_sunrise':
+      case 'none':
+        break;
+    }
+    ctx.restore();
+  }
+}
+
 export function renderStoryFrame(
   ctx: CanvasRenderingContext2D,
   story: GeneratedStory,
   timeSec: number,
   totalDurationSec: number,
-  speechAmp: number
+  speechAmp: number,
+  skipCharacters = false,
+  transitionSource = false
 ) {
   const scenes = story.scenes;
   if (!scenes.length) return;
@@ -469,43 +1005,18 @@ export function renderStoryFrame(
 
   const lighting = TIME_LIGHTING[scene.timeOfDay] ?? TIME_LIGHTING.golden_hour;
   const grainPattern = getPainterlyGrainPattern(ctx);
+  const scenePlan = story.animationPlans?.[sceneIdx];
+  const camera = calculateCameraFrame(
+    scene,
+    scenePlan,
+    sceneLocalTime,
+    sceneProgress
+  );
 
   ctx.save();
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
-
-  // Smooth cinematic camera motion
-  let camScale = 1.06;
-  let camX = 0;
-  let camY = 0;
-  const eased = easeInOut(sceneProgress);
-
-  switch (scene.cameraMove) {
-    case 'zoom_in':
-      camScale = lerp(1.04, 1.14, eased);
-      break;
-    case 'zoom_out':
-      camScale = lerp(1.14, 1.04, eased);
-      break;
-    case 'pan_right':
-      camScale = 1.1;
-      camX = lerp(38, -38, eased);
-      break;
-    case 'pan_left':
-      camScale = 1.1;
-      camX = lerp(-38, 38, eased);
-      break;
-    case 'crane_up':
-      camScale = 1.09;
-      camY = lerp(22, -16, eased);
-      break;
-    case 'dolly_follow':
-      camScale = 1.08;
-      camX = lerp(26, -26, eased);
-      break;
-  }
-
-  ctx.translate(WIDTH / 2 + camX, HEIGHT / 2 + camY);
-  ctx.scale(camScale, camScale);
+  ctx.translate(WIDTH / 2 + camera.x, HEIGHT / 2 + camera.y);
+  ctx.scale(camera.scale, camera.scale);
   ctx.translate(-WIDTH / 2, -HEIGHT / 2);
 
   // 1. Hand-Painted Digital Concept Art Background Plate
@@ -526,6 +1037,8 @@ export function renderStoryFrame(
   } else {
     drawPaintedFallbackBackdrop(ctx, scene, lighting, timeSec);
   }
+
+  drawProceduralSceneProps(ctx, scene, timeSec);
 
   // Animated water shimmer ripples for lakeside / oasis scenes
   if (scene.environment === 'waterfront' || scene.environment === 'desert_oasis') {
@@ -557,11 +1070,14 @@ export function renderStoryFrame(
   }
 
   // 2. Animated Semi-Realistic Disney Storybook Characters (disabled in Image Story Mode)
-  if (story.videoMode !== 'image_slideshow') {
+  if (story.videoMode !== 'image_slideshow' && !skipCharacters) {
     scene.characters.forEach((char) => {
       const canTravel =
         Math.abs(char.endX - char.startX) > 0.035 &&
-        (char.action === 'walking' || char.kind === 'dove' || char.kind === 'fish');
+        (char.action === 'walking' ||
+          char.action === 'running' ||
+          char.kind === 'dove' ||
+          char.kind === 'fish');
       const travelT = canTravel
         ? easeInOut(Math.max(0, Math.min(1, (sceneProgress - 0.04) / 0.9)))
         : 0;
@@ -605,28 +1121,50 @@ export function renderStoryFrame(
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-  // Scene Transition Overlay (first 0.85s of scene)
-  if (sceneLocalTime < 0.85 && sceneIdx > 0) {
-    const tp = sceneLocalTime / 0.85;
-    ctx.save();
-    if (scene.transitionIn === 'iris_open') {
-      const radius = tp * WIDTH * 0.8;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
+  drawTitleAndMoralOverlays(ctx, story, timeSec, totalDurationSec);
+
+  const transitionDuration = 0.8;
+  if (sceneLocalTime < transitionDuration && sceneIdx > 0) {
+    const progress = easeInOut(sceneLocalTime / transitionDuration);
+    if (scene.transitionIn === 'cross_dissolve' && !transitionSource) {
+      const previousCtx = getTransitionContext();
+      if (previousCtx && transitionCanvas) {
+        const previousTime = Math.max(0, timeSec - transitionDuration);
+        renderStoryFrame(
+          previousCtx,
+          story,
+          previousTime,
+          totalDurationSec,
+          speechAmp,
+          skipCharacters,
+          true
+        );
+        ctx.save();
+        ctx.globalAlpha = 1 - progress;
+        ctx.drawImage(transitionCanvas, 0, 0);
+        ctx.restore();
+      }
+    } else if (scene.transitionIn === 'iris_open') {
+      const radius = progress * WIDTH * 0.85;
+      ctx.save();
+      ctx.fillStyle = 'rgba(20, 33, 54, 0.78)';
       ctx.beginPath();
       ctx.rect(0, 0, WIDTH, HEIGHT);
       ctx.arc(WIDTH / 2, HEIGHT / 2, radius, 0, Math.PI * 2, true);
       ctx.fill();
+      ctx.restore();
     } else if (scene.transitionIn === 'wipe_horizon') {
-      ctx.fillStyle = 'rgba(109, 40, 217, 0.28)';
-      ctx.fillRect(WIDTH * tp, 0, WIDTH * (1 - tp), HEIGHT);
-    } else {
-      ctx.fillStyle = `rgba(255, 250, 240, ${(1 - tp) * 0.38})`;
+      ctx.save();
+      ctx.fillStyle = `rgba(246, 232, 202, ${Math.sin(progress * Math.PI) * 0.46})`;
+      ctx.fillRect(WIDTH * progress, 0, WIDTH * (1 - progress), HEIGHT);
+      ctx.restore();
+    } else if (scene.transitionIn === 'sunburst') {
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 231, 165, ${Math.sin(progress * Math.PI) * 0.42})`;
       ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      ctx.restore();
     }
-    ctx.restore();
   }
-
-  drawTitleAndMoralOverlays(ctx, story, timeSec, totalDurationSec);
 }
 
 type FrameRenderCallback = (
@@ -1927,13 +2465,55 @@ export async function renderAnimatedVideo(
   onProgress: (pct: number) => void
 ): Promise<{ blob: Blob; mimeType: string }> {
   await preloadEnvironmentBackdrops(story.scenes);
+  const { createPhaserStoryRenderer } = await import('./phaserStoryRenderer');
+  let phaserRenderer: Awaited<ReturnType<typeof createPhaserStoryRenderer>> | null =
+    null;
+  try {
+    phaserRenderer = await createPhaserStoryRenderer(story);
+  } catch (error) {
+    console.warn('Phaser rendering unavailable; using the existing Canvas character renderer.', error);
+  }
 
-  return encodeCanvasVideo(
-    (ctx, timeSec, amp) =>
-      renderStoryFrame(ctx, story, timeSec, totalDurationSec, amp),
-    mixedAudio,
-    speechTimeline,
-    totalDurationSec,
-    onProgress
-  );
+  let phaserRuntimeFailed = false;
+  try {
+    return await encodeCanvasVideo(
+      (ctx, timeSec, amp) => {
+        const active = resolveActiveSceneAtTime(story, timeSec, totalDurationSec);
+        renderStoryFrame(
+          ctx,
+          story,
+          timeSec,
+          totalDurationSec,
+          amp,
+          false
+        );
+        if (phaserRenderer) {
+          try {
+            phaserRenderer.renderFrame(ctx, {
+              scene: active.scene,
+              sceneIndex: active.sceneIdx,
+              sceneLocalTime: active.sceneLocalTime,
+              sceneProgress: active.sceneProgress,
+              globalTime: timeSec,
+              speechAmp: amp,
+            });
+          } catch (error) {
+            if (!phaserRuntimeFailed) {
+              console.warn('Phaser frame rendering failed; continuing with Canvas animation.', error);
+              phaserRuntimeFailed = true;
+            }
+            phaserRenderer.destroy();
+            phaserRenderer = null;
+            renderStoryFrame(ctx, story, timeSec, totalDurationSec, amp);
+          }
+        }
+      },
+      mixedAudio,
+      speechTimeline,
+      totalDurationSec,
+      onProgress
+    );
+  } finally {
+    phaserRenderer?.destroy();
+  }
 }

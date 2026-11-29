@@ -37,6 +37,10 @@ import {
 } from './lib/musicEngine';
 import { renderAnimatedVideo } from './lib/animationRenderer';
 import { renderUploadedImagesSlideshowVideo } from './lib/imageStoryRenderer';
+import {
+  createFallbackAnimationPlan,
+  normalizeAnimationPlans,
+} from './lib/scenePlanning';
 import type {
   GeneratedStory,
   PublishResult,
@@ -825,7 +829,7 @@ export default function App() {
           );
         }
         const resolvedMode = rawStory.videoMode || mode;
-        const generatedStory: GeneratedStory = {
+        let generatedStory: GeneratedStory = {
           ...rawStory,
           storyCategory: rawStory.storyCategory || 'Bible story',
           videoMode: resolvedMode,
@@ -845,6 +849,38 @@ export default function App() {
             };
           }),
         };
+        if (resolvedMode === 'animated') {
+          generatedStory = {
+            ...generatedStory,
+            animationPlans: generatedStory.scenes.map((scene, index) =>
+              createFallbackAnimationPlan(scene, index)
+            ),
+          };
+          setStageLabel('Planning scene-specific character and camera animation locally...');
+          try {
+            const planResponse = await fetch('/api/animation/plan', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ scenes: generatedStory.scenes }),
+              signal: AbortSignal.timeout(130000),
+            });
+            const planJson = (await planResponse.json()) as { plans?: unknown; warning?: string };
+            const plans = normalizeAnimationPlans(planJson.plans, generatedStory.scenes);
+            if (planResponse.ok && plans) {
+              generatedStory = { ...generatedStory, animationPlans: plans };
+              if (planJson.warning) {
+                console.warn('Using fallback scene animation plans:', planJson.warning);
+              }
+            } else {
+              console.warn('Animation plan response was invalid; the renderer will use scene actions.');
+            }
+          } catch (planError) {
+            console.warn(
+              'Animation planning unavailable; the renderer will use scene actions.',
+              planError instanceof Error ? planError.message : planError
+            );
+          }
+        }
         const nextStoryGenerationHistory = [
           ...storyGenerationHistory,
           {
@@ -885,6 +921,75 @@ export default function App() {
       replaceAllUploadedImages,
       compileAudioAndVideoFromStory,
     ]
+  );
+
+  const handleRegenerateSceneAnimation = useCallback(
+    async (sceneNumber: number) => {
+      if (!story || story.videoMode === 'image_slideshow') return;
+      const sceneIndex = story.scenes.findIndex(
+        (scene) => scene.sceneNumber === sceneNumber
+      );
+      if (sceneIndex < 0) return;
+
+      setErrorMessage(null);
+      setStatus('Processing');
+      setProgress(5);
+      setStageLabel(`Regenerating Scene ${sceneNumber} animation only...`);
+      setActiveGenerationMode('animated');
+      clearVideoUrlOnly();
+
+      try {
+        const response = await fetch('/api/animation/plan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scenes: [story.scenes[sceneIndex]] }),
+          signal: AbortSignal.timeout(130000),
+        });
+        const result = (await response.json()) as {
+          plans?: unknown;
+          warning?: string;
+        };
+        const regenerated = normalizeAnimationPlans(result.plans, [story.scenes[sceneIndex]]);
+
+        const plans =
+          story.animationPlans?.length === story.scenes.length
+            ? [...story.animationPlans]
+            : story.scenes.map((scene, index) =>
+                createFallbackAnimationPlan(scene, index)
+              );
+        plans[sceneIndex] =
+          response.ok && regenerated
+            ? regenerated[0]
+            : createFallbackAnimationPlan(story.scenes[sceneIndex], sceneIndex);
+        const updatedStory: GeneratedStory = {
+          ...story,
+          animationPlans: plans,
+        };
+        setStory(updatedStory);
+        if (!response.ok || !regenerated || result.warning) {
+          console.warn(
+            'Using fallback scene animation plan:',
+            result.warning || 'Animation planner returned invalid data.'
+          );
+        }
+        await compileAudioAndVideoFromStory(
+          updatedStory,
+          narrationDataUrlRef.current
+        );
+        showToast(`Scene ${sceneNumber} animation regenerated and video rebuilt.`);
+      } catch (error) {
+        console.error('Scene animation regeneration failed:', error);
+        setStatus('Failed');
+        setErrorMessage(
+          error instanceof Error
+            ? error.message
+            : 'Could not regenerate this scene animation.'
+        );
+      } finally {
+        setActiveGenerationMode(null);
+      }
+    },
+    [story, clearVideoUrlOnly, compileAudioAndVideoFromStory, showToast]
   );
 
   const handleRegenerateVideo = useCallback(async () => {
@@ -1402,10 +1507,12 @@ export default function App() {
           story={story}
           history={history}
           activeProjectId={activeProjectId}
+          isBusy={isBusy}
           uploadedSceneUrls={uploadedSceneUrls}
           copy={copy}
           onLoadProject={handleLoadProject}
           onDeleteProject={handleDeleteProject}
+          onRegenerateSceneAnimation={handleRegenerateSceneAnimation}
         />
       </main>
 

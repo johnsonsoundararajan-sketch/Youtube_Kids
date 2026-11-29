@@ -26,6 +26,7 @@ import {
   renderImageSlideshowFrame,
 } from '../lib/imageStoryRenderer';
 import type { UI_COPY } from '../lib/i18n';
+import { PhaserPreview } from './PhaserPreview';
 
 interface VideoStageProps {
   story: GeneratedStory | null;
@@ -484,12 +485,16 @@ export function VideoStage({
             className="h-full w-full object-contain bg-black"
           />
         ) : story ? (
-          <canvas
-            ref={canvasRef}
-            width={1280}
-            height={720}
-            className="h-full w-full object-cover"
-          />
+          story.videoMode === 'image_slideshow' ? (
+            <canvas
+              ref={canvasRef}
+              width={1280}
+              height={720}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <PhaserPreview story={story} playing={!isBusy} />
+          )
         ) : !imgError ? (
           <img
             src={MEADOW_ART_URL}

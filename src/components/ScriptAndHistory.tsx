@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, CheckCircle2, Film, FolderOpen, Trash2 } from 'lucide-react';
+import { BookOpen, CheckCircle2, Film, FolderOpen, RotateCcw, Trash2 } from 'lucide-react';
 import type { GeneratedStory, StoryProjectRecord } from '../types/story';
 import type { UI_COPY } from '../lib/i18n';
 
@@ -7,10 +7,12 @@ interface ScriptAndHistoryProps {
   story: GeneratedStory | null;
   history: StoryProjectRecord[];
   activeProjectId: string | null;
+  isBusy: boolean;
   uploadedSceneUrls?: Record<number, string>;
   copy: (typeof UI_COPY)['en'];
   onLoadProject: (record: StoryProjectRecord) => void;
   onDeleteProject: (projectId: string) => void;
+  onRegenerateSceneAnimation: (sceneNumber: number) => void;
 }
 
 const HARBOR_ART_URL = '/src/assets/images/storybook_ark_harbor_1795731495814.jpg';
@@ -19,10 +21,12 @@ export function ScriptAndHistory({
   story,
   history,
   activeProjectId,
+  isBusy,
   uploadedSceneUrls,
   copy,
   onLoadProject,
   onDeleteProject,
+  onRegenerateSceneAnimation,
 }: ScriptAndHistoryProps) {
   const [tab, setTab] = useState<'script' | 'scenes'>('script');
   const [imgError, setImgError] = useState(false);
@@ -166,6 +170,17 @@ export function ScriptAndHistory({
                         {scene.environment} · {sceneDur ?? scene.cameraMove}
                       </div>
                     </div>
+                    {!isImageStory && (
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => onRegenerateSceneAnimation(scene.sceneNumber)}
+                        className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-violet-700 hover:text-violet-900 disabled:cursor-not-allowed disabled:opacity-50 dark:text-violet-400"
+                      >
+                        <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                        {copy.regenerateSceneAnimation}
+                      </button>
+                    )}
                     {scenePrompt && (
                       <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
                         {scenePrompt}

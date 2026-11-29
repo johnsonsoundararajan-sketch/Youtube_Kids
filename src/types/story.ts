@@ -24,7 +24,20 @@ export type SceneEnvironment =
   | 'starry_night'
   | 'hilltop'
   | 'garden'
-  | 'rainbow_sky';
+  | 'rainbow_sky'
+  | 'desert'
+  | 'mountain'
+  | 'river'
+  | 'sea'
+  | 'forest'
+  | 'palace'
+  | 'temple'
+  | 'house_interior'
+  | 'road'
+  | 'night_sky'
+  | 'storm'
+  | 'pasture'
+  | 'cave';
 
 export type TimeOfDay =
   | 'morning'
@@ -44,10 +57,15 @@ export type WeatherEffect =
 export type CameraMove =
   | 'pan_right'
   | 'pan_left'
+  | 'pan_up'
+  | 'pan_down'
   | 'zoom_in'
   | 'zoom_out'
   | 'dolly_follow'
-  | 'crane_up';
+  | 'crane_up'
+  | 'follow_character'
+  | 'focus_character'
+  | 'hold';
 
 export type TransitionType =
   | 'iris_open'
@@ -68,7 +86,27 @@ export type SceneCharacterKind =
 
 export type CharacterAction =
   | 'walking'
+  | 'running'
+  | 'standing'
+  | 'idle'
+  | 'sitting'
+  | 'kneeling'
   | 'waving'
+  | 'pointing'
+  | 'raising_hands'
+  | 'open_arms'
+  | 'talking'
+  | 'teaching'
+  | 'turning'
+  | 'looking_left'
+  | 'looking_right'
+  | 'looking_up'
+  | 'looking_down'
+  | 'comforting'
+  | 'giving'
+  | 'receiving'
+  | 'helping'
+  | 'hugging'
   | 'jumping'
   | 'praying'
   | 'celebrating'
@@ -82,7 +120,15 @@ export type CharacterMood =
   | 'amazed'
   | 'gentle'
   | 'brave'
-  | 'joyful';
+  | 'joyful'
+  | 'sad'
+  | 'surprised'
+  | 'afraid'
+  | 'angry'
+  | 'peaceful'
+  | 'thoughtful'
+  | 'crying'
+  | 'neutral';
 
 export type StoryVideoMode = 'animated' | 'image_slideshow';
 
@@ -114,6 +160,8 @@ export interface SceneCharacter {
   primaryColor: string;
   startX: number;
   endX: number;
+  direction?: 'left' | 'right' | 'none';
+  lookAt?: string;
 }
 
 export interface SceneAudioTiming {
@@ -165,9 +213,43 @@ export interface GeneratedStory {
   theme?: string;
   videoMode?: StoryVideoMode;
   scenes: StoryScene[];
+  animationPlans?: SceneAnimationPlan[];
   musicProfile: MusicProfile;
   createdAt: string;
   estimatedDurationSec: number;
+}
+
+export interface AnimationPlanCharacter {
+  characterId: string;
+  action: string;
+  direction?: 'left' | 'right' | 'none';
+  emotion?: string;
+  gesture?: string;
+  movementSpeed?: 'slow' | 'medium' | 'fast';
+  lookAt?: string;
+  riveAsset?: string;
+  position?: {
+    startX: number;
+    endX: number;
+  };
+}
+
+export interface SceneAnimationPlan {
+  sceneId: string;
+  camera: {
+    shot: 'wide' | 'medium' | 'close_up';
+    movement: CameraMove;
+    duration: number;
+    focusCharacterId?: string;
+  };
+  characters: AnimationPlanCharacter[];
+  environment: {
+    location?: SceneEnvironment;
+    wind?: 'none' | 'gentle' | 'strong';
+    clouds?: 'still' | 'slow_movement' | 'storm';
+  };
+  props?: ScenicFocus[];
+  transition?: TransitionType;
 }
 
 export interface StoryGenerationHistoryEntry {
