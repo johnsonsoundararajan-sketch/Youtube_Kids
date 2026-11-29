@@ -35,8 +35,9 @@ PORT=3000
 NODE_ENV=development
 OLLAMA_BASE_URL=http://localhost:11434
 OLLAMA_MODEL=qwen2.5:3b
-# GEMINI_API_KEY is optional when Ollama is running
-# GEMINI_API_KEY=your_optional_gemini_key_here
+# Optional Piper TTS: set both values when Piper is installed
+# PIPER_PATH=C:\Tools\Piper\piper.exe
+# PIPER_MODEL=C:\Tools\Piper\voices\en_US-lessac-medium.onnx
 ```
 
 ---
@@ -64,4 +65,6 @@ In Firebase Console, enable Google under **Authentication > Sign-in method** and
 ## 4. Verification & Testing
 
 - **Image Story Workflow**: Click **Generate Image Story**, upload a scene image, and click **Create Video from Uploaded Images**. The local synthesis and FFmpeg encoder will generate a fully synchronized H.264 + AAC-LC MP4 video complete with narration and background music.
-- **AI Provider**: The application uses local Ollama (`qwen2.5:3b`) for story generation and script breakdown, requiring zero external API keys. Story-generation history is saved in this browser (up to 1,000 story titles, references, morals, plot summaries, and variation keys) and used to avoid repeats. If Ollama and Gemini are unavailable or produce duplicates, the app creates a clearly labeled Bible-inspired fictional story from unused character, setting, conflict, lesson, and ending combinations rather than reusing a fixed fallback.
+- **AI Provider**: The application uses local Ollama (`qwen2.5:3b`) for story generation and animation planning. No cloud AI key or paid API is used.
+- **Voice**: Piper is used when `PIPER_PATH` and `PIPER_MODEL` are configured. If Piper is unavailable, the app uses a safe local synthesized narration fallback.
+- **Animation**: Phaser previews scenes in-browser. Rive's local canvas runtime is included for `.riv` character assets; characters use the existing layered/procedural fallback when no Rive file is assigned.

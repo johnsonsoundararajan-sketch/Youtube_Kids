@@ -309,6 +309,7 @@ interface CharacterPoseContext {
   talkEnergy: number;
   breathLift: number;
   headTilt: number;
+  lookX: number;
   lighting: TimeLighting;
   grainPattern: CanvasPattern | null;
 }
@@ -367,7 +368,8 @@ function buildHumanStylePalette(p: CharacterPoseContext): HumanStylePalette {
     : hairPalettes[charHash % hairPalettes.length];
 
   const sleeveBase = isGirl || !isAngel ? primaryGarment : '#F8FAFC';
-  const legStride = isActuallyWalking ? walkCycle * 16 : 0;
+  const running = char.action === 'running';
+  const legStride = isActuallyWalking ? walkCycle * (running ? 23 : 16) : 0;
   const armSwing = isActuallyWalking ? walkCycle * 0.22 : 0;
 
   let backUpper = 0.06 - armSwing;
@@ -380,6 +382,31 @@ function buildHumanStylePalette(p: CharacterPoseContext): HumanStylePalette {
     backFore = -1.0;
     frontUpper = -0.58;
     frontFore = -1.05;
+  } else if (char.action === 'raising_hands' || char.action === 'celebrating') {
+    backUpper = -1.25;
+    backFore = -0.46;
+    frontUpper = -1.38;
+    frontFore = -0.54;
+  } else if (char.action === 'open_arms' || char.action === 'comforting' || char.action === 'hugging') {
+    backUpper = -0.58;
+    backFore = -0.25;
+    frontUpper = -0.74;
+    frontFore = -0.32;
+  } else if (char.action === 'pointing') {
+    backUpper = 0.12;
+    backFore = -0.06;
+    frontUpper = -0.28;
+    frontFore = 0.08;
+  } else if (char.action === 'giving' || char.action === 'helping' || char.action === 'receiving') {
+    backUpper = -0.18;
+    backFore = -0.38;
+    frontUpper = -0.48;
+    frontFore = -0.34;
+  } else if (char.action === 'sitting' || char.action === 'kneeling') {
+    backUpper = -0.2;
+    backFore = -0.26;
+    frontUpper = -0.18;
+    frontFore = -0.22;
   } else if (isListening) {
     backUpper = 0.05;
     backFore = -0.12;
@@ -398,10 +425,10 @@ function buildHumanStylePalette(p: CharacterPoseContext): HumanStylePalette {
       const talkMove = Math.sin(globalTime * 2.8 + charHash) * 0.06 * talkEnergy;
       frontUpper = lerp(-0.08, -1.65, waveBlend) + talkMove;
       frontFore = lerp(-0.18, -0.55 + Math.sin(globalTime * 3.5) * 0.12, waveBlend);
-    } else if (char.action === 'celebrating') {
-      const talkMove = Math.sin(globalTime * 2.6 + charHash) * 0.06 * talkEnergy;
-      frontUpper = -0.28 - talkEnergy * 0.16 + talkMove;
-      frontFore = -0.45 - talkEnergy * 0.18;
+    } else if (char.action === 'teaching') {
+      const gesture = Math.sin(globalTime * 1.8 + charHash) * 0.08;
+      frontUpper = -0.3 + gesture;
+      frontFore = -0.5 + gesture * 0.45;
     } else {
       const speakWave = Math.sin(globalTime * 2.9 + charHash) * 0.07 * talkEnergy;
       frontUpper = -0.06 - talkEnergy * 0.2 + speakWave;
@@ -1094,7 +1121,7 @@ function drawHumanExpressionLayer(
   pose: CharacterPoseContext,
   style: HumanStylePalette
 ) {
-  const { char, blink, mouthOpen, breathLift, headTilt } = pose;
+  const { char, blink, mouthOpen, breathLift, headTilt, lookX } = pose;
   const { isGirl, hair, skin, irisColor } = style;
 
   ctx.save();
@@ -1106,14 +1133,21 @@ function drawHumanExpressionLayer(
   drawBlushCheek(ctx, 9.5, -194, 4.6);
 
   const eyeClosed = blink || char.action === 'praying';
-  drawDisneyEye(ctx, -5.6, -200, 4.5, 3.4, irisColor, eyeClosed, 0.35);
-  drawDisneyEye(ctx, 6.4, -200, 4.5, 3.4, irisColor, eyeClosed, 0.35);
+  drawDisneyEye(ctx, -5.6, -200, 4.5, 3.4, irisColor, eyeClosed, lookX);
+  drawDisneyEye(ctx, 6.4, -200, 4.5, 3.4, irisColor, eyeClosed, lookX);
 
   const browLift =
-    char.mood === 'amazed' || char.mood === 'joyful'
+    char.mood === 'amazed' ||
+    char.mood === 'joyful' ||
+    char.mood === 'surprised' ||
+    char.mood === 'afraid'
       ? -1.8
       : char.mood === 'curious'
       ? -1.2
+      : char.mood === 'sad' || char.mood === 'crying'
+        ? 1.6
+        : char.mood === 'angry'
+          ? 1.2
       : 0;
   ctx.strokeStyle = hair.base;
   ctx.lineWidth = isGirl ? 2.0 : 2.5;
@@ -1143,11 +1177,25 @@ function drawHumanExpressionLayer(
     ctx.fillStyle = '#F8FAFC';
     ctx.fillRect(-2.2, -188.6, 6, 1.4);
   } else {
+    const smile =
+      char.mood === 'happy' ||
+      char.mood === 'joyful' ||
+      char.mood === 'peaceful' ||
+      char.mood === 'gentle';
+    const frown =
+      char.mood === 'sad' ||
+      char.mood === 'crying' ||
+      char.mood === 'afraid';
     ctx.strokeStyle = '#7C2D12';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.moveTo(-4.2, -188);
-    ctx.quadraticCurveTo(0.8, -185.2, 5.4, -188.2);
+    ctx.moveTo(-4.2, -188.4);
+    ctx.quadraticCurveTo(
+      0.8,
+      smile ? -184.6 : frown ? -191 : -187.1,
+      5.4,
+      -188.2
+    );
     ctx.stroke();
   }
 
@@ -1639,12 +1687,15 @@ export function drawCharacter(
 
   const charHash = hashString(char.name || char.kind);
   const isMovingAcross = Math.abs(char.endX - char.startX) > 0.035;
+  const isLocomoting = char.action === 'walking' || char.action === 'running';
   const isActuallyWalking =
-    char.action === 'walking' &&
+    isLocomoting &&
     isMovingAcross &&
     sceneProgress > 0.04 &&
     sceneProgress < 0.94;
-  const walkCycle = isActuallyWalking ? Math.sin(globalTime * 4.2 + charHash) : 0;
+  const walkCycle = isActuallyWalking
+    ? Math.sin(globalTime * (char.action === 'running' ? 6.4 : 4.2) + charHash)
+    : 0;
 
   // Grounded movie physics: only flying dove or swimming fish leaves ground
   const groundOffset =
@@ -1652,11 +1703,20 @@ export function drawCharacter(
       ? Math.sin(globalTime * 2.8 + charHash) * 7 - 92
       : char.kind === 'fish' && char.action === 'swimming'
       ? Math.sin(globalTime * 2.2 + charHash) * 3
+      : char.action === 'jumping'
+        ? -Math.abs(Math.sin(globalTime * 4 + charHash)) * 12
       : 0;
 
   const walkWeightShift = isActuallyWalking ? Math.abs(walkCycle) * 1.4 : 0;
   const yOffset = groundOffset + walkWeightShift;
-  const facingRight = isMovingAcross ? char.endX >= char.startX : x <= sceneWidth * 0.52;
+  const facingRight =
+    char.direction === 'left'
+      ? false
+      : char.direction === 'right'
+        ? true
+        : isMovingAcross
+          ? char.endX >= char.startX
+          : x <= sceneWidth * 0.52;
   const dir = facingRight ? 1 : -1;
 
   const isListening = char.action === 'listening';
@@ -1667,15 +1727,32 @@ export function drawCharacter(
   const breathLift = isListening
     ? Math.sin(globalTime * 1.4 + charHash) * 0.45
     : Math.sin(globalTime * 1.9 + charHash) * 0.65;
-  const headTilt =
-    char.action === 'praying'
-      ? 0.05
-      : isListening
-      ? 0
-      : Math.sin(globalTime * 1.8 + charHash) * 0.03 * talkEnergy;
+  const lookingDown = char.action === 'looking_down' || char.action === 'praying';
+  const lookingUp = char.action === 'looking_up';
+  const turning = char.action === 'turning';
+  const headTilt = lookingDown
+    ? 0.08
+    : lookingUp
+      ? -0.07
+      : turning
+        ? Math.sin(globalTime * 1.5 + charHash) * 0.12
+        : Math.sin(globalTime * 1.8 + charHash) * 0.03 * talkEnergy;
 
   const blink = Math.sin(globalTime * 1.55 + (charHash % 17)) > 0.968;
-  const mouthOpen = Math.min(1, speechAmp * 1.5);
+  const isSpeaking =
+    char.action === 'talking' ||
+    char.action === 'teaching' ||
+    char.action === 'comforting';
+  const mouthOpen = Math.max(
+    Math.min(1, speechAmp * 1.5),
+    isSpeaking ? 0.24 + Math.abs(Math.sin(globalTime * 7.5 + charHash)) * 0.36 : 0
+  );
+  const lookX =
+    char.action === 'looking_left' || char.lookAt?.includes('left')
+      ? -1.35
+      : char.action === 'looking_right' || char.lookAt?.includes('right')
+        ? 1.35
+        : 0.35;
 
   const pose: CharacterPoseContext = {
     char,
@@ -1695,6 +1772,7 @@ export function drawCharacter(
     talkEnergy,
     breathLift,
     headTilt,
+    lookX,
     lighting,
     grainPattern,
   };
@@ -1715,6 +1793,14 @@ export function drawCharacter(
 
   // Orient character cleanly
   ctx.scale(dir, 1);
+  if (char.action === 'sitting') {
+    ctx.translate(0, 17);
+    ctx.scale(1, 0.82);
+  } else if (char.action === 'kneeling') {
+    ctx.translate(0, 12);
+    ctx.scale(1, 0.87);
+  }
+  if (turning) ctx.rotate(Math.sin(globalTime * 1.5 + charHash) * 0.035);
 
   if (isAnimal) {
     // Layers 2-8 for animals (back limb/tail -> torso -> front limb -> head -> mane -> expression -> accessories)

@@ -3,11 +3,16 @@ import express, { type Request, type Response } from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-import { GoogleGenAI, Type } from '@google/genai';
+import {
+  createFallbackAnimationPlan,
+  inferSceneEnvironment,
+  normalizeAnimationPlans,
+  parsePlanningScene,
+} from './src/lib/scenePlanning';
 
 const execFileAsync = promisify(execFile);
 
@@ -512,7 +517,6 @@ async function generateWithAi(prompt: string, systemInstruction = ''): Promise<s
   const ollamaBaseUrl = process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
   const ollamaModel = process.env.OLLAMA_MODEL || 'qwen2.5:3b';
 
-  // 1. Try Ollama first
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 60000);
@@ -540,34 +544,52 @@ async function generateWithAi(prompt: string, systemInstruction = ''): Promise<s
         return data.response;
       }
     }
+    throw new Error(`Ollama returned HTTP ${res.status}`);
   } catch (err) {
-    console.warn('Ollama generation unavailable or failed, checking Gemini fallback:', err instanceof Error ? err.message : err);
-  }
-
-  // 2. Fallback to Gemini if API key is configured
-  if (process.env.GEMINI_API_KEY) {
-    try {
-      const ai = getAiClient();
-      const response = await withRetry(() =>
-        ai.models.generateContent({
-          model: process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
-          contents: `${systemInstruction}\n\n${prompt}`,
-          config: {
-            responseMimeType: 'application/json',
-          },
-        })
-      );
-      if (response.text) {
-        return response.text;
-      }
-    } catch (geminiErr) {
-      console.warn('Gemini fallback failed:', geminiErr instanceof Error ? geminiErr.message : geminiErr);
-    }
+    console.warn('Ollama generation unavailable or failed:', err instanceof Error ? err.message : err);
   }
 
   throw new Error(
-    `Local AI provider Ollama (${ollamaBaseUrl}, model: ${ollamaModel}) is not reachable. Please ensure Ollama is running ('ollama serve' and 'ollama run qwen2.5:3b') or configure GEMINI_API_KEY.`
+    `Local AI provider Ollama (${ollamaBaseUrl}, model: ${ollamaModel}) is not reachable. Please run 'ollama serve' and 'ollama run ${ollamaModel}'.`
   );
+}
+
+async function synthesizeWithPiper(text: string): Promise<{
+  pcm: Buffer;
+  sampleRate: number;
+  channels: number;
+  bitsPerSample: number;
+}> {
+  const piperPath = process.env.PIPER_PATH?.trim();
+  const modelPath = process.env.PIPER_MODEL?.trim();
+  if (!piperPath || !modelPath) {
+    throw new Error('Piper is not configured');
+  }
+
+  const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'bkvc-piper-'));
+  const outputPath = path.join(tempDir, 'speech.wav');
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const child = spawn(piperPath, ['--model', modelPath, '--output_file', outputPath], {
+        stdio: ['pipe', 'ignore', 'pipe'],
+        windowsHide: true,
+      });
+      let errorText = '';
+      child.stderr.on('data', (chunk) => {
+        errorText += String(chunk);
+      });
+      child.on('error', reject);
+      child.on('close', (code) => {
+        if (code === 0) resolve();
+        else reject(new Error(errorText.trim() || `Piper exited with code ${code}`));
+      });
+      child.stdin.end(text);
+    });
+    const wav = await fs.promises.readFile(outputPath);
+    return extractPcmFromWav(wav);
+  } finally {
+    await fs.promises.rm(tempDir, { recursive: true, force: true }).catch(() => {});
+  }
 }
 
 function generateLocalNarrationWav(text: string, sampleRate = 24000): { pcm: Buffer; sampleRate: number; channels: number; bitsPerSample: number } {
@@ -590,40 +612,6 @@ function generateLocalNarrationWav(text: string, sampleRate = 24000): { pcm: Buf
   return { pcm, sampleRate, channels: 1, bitsPerSample: 16 };
 }
 
-function getAiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error(
-      'GEMINI_API_KEY is not configured. Please set it in Settings > Secrets.'
-    );
-  }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-}
-
-function getBetaAiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error(
-      'GEMINI_API_KEY is not configured. Please set it in Settings > Secrets.'
-    );
-  }
-  return new GoogleGenAI({
-    apiKey,
-    apiVersion: 'v1beta',
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-}
 
 function isDailyQuotaExhausted(message: string): boolean {
   const lower = message.toLowerCase();
@@ -1139,7 +1127,131 @@ async function createServer() {
   app.use(express.json({ limit: '15mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true, hasKey: Boolean(process.env.GEMINI_API_KEY) });
+    res.json({
+      ok: true,
+      paidAiEnabled: false,
+      ollamaBaseUrl: process.env.OLLAMA_BASE_URL || 'http://localhost:11434',
+      ollamaModel: process.env.OLLAMA_MODEL || 'qwen2.5:3b',
+      piperPath: process.env.PIPER_PATH || 'piper',
+      piperModel: process.env.PIPER_MODEL || null,
+    });
+  });
+
+  app.get('/api/characters', (_req: Request, res: Response) => {
+    res.json({
+      characters: [
+        { id: 'jesus', name: 'Jesus', kind: 'human', voiceProfile: 'Warm Narrator' },
+        { id: 'moses', name: 'Moses', kind: 'human', voiceProfile: 'Boy Character' },
+        { id: 'david', name: 'David', kind: 'human', voiceProfile: 'Boy Character' },
+        { id: 'goliath', name: 'Goliath', kind: 'human', voiceProfile: 'Animal Character' },
+        { id: 'noah', name: 'Noah', kind: 'human', voiceProfile: 'Cute Narrator' },
+        { id: 'abraham', name: 'Abraham', kind: 'human', voiceProfile: 'Boy Character' },
+        { id: 'sarah', name: 'Sarah', kind: 'human', voiceProfile: 'Girl Character' },
+        { id: 'daniel', name: 'Daniel', kind: 'human', voiceProfile: 'Boy Character' },
+        { id: 'peter', name: 'Peter', kind: 'human', voiceProfile: 'Boy Character' },
+        { id: 'paul', name: 'Paul', kind: 'human', voiceProfile: 'Boy Character' },
+        { id: 'children', name: 'Children', kind: 'boy', voiceProfile: 'Girl Character' },
+        { id: 'angels', name: 'Angels', kind: 'human', voiceProfile: 'Girl Character' },
+      ],
+    });
+  });
+
+  app.get('/api/tools/status', async (_req: Request, res: Response) => {
+    const ollamaBaseUrl = process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
+    let ollamaAvailable = false;
+    let ffmpegAvailable = false;
+    try {
+      const ollamaResponse = await fetch(`${ollamaBaseUrl}/api/tags`, { signal: AbortSignal.timeout(3000) });
+      ollamaAvailable = ollamaResponse.ok;
+    } catch {
+      ollamaAvailable = false;
+    }
+    try {
+      await execFileAsync('ffmpeg', ['-version'], { timeout: 3000 });
+      ffmpegAvailable = true;
+    } catch {
+      ffmpegAvailable = false;
+    }
+    res.json({
+      ollama: ollamaAvailable,
+      ollamaModel: process.env.OLLAMA_MODEL || 'qwen2.5:3b',
+      piper: Boolean(process.env.PIPER_PATH && process.env.PIPER_MODEL),
+      ffmpeg: ffmpegAvailable,
+      phaser: true,
+      rive: true,
+      paidAiEnabled: false,
+    });
+  });
+
+  app.post('/api/animation/plan', async (req: Request, res: Response) => {
+    const rawScenes = Array.isArray(req.body?.scenes) ? req.body.scenes : [];
+    if (!rawScenes.length) {
+      res.status(400).json({ error: 'Scenes are required for animation planning.' });
+      return;
+    }
+
+    const scenes = rawScenes.map((scene: unknown, index: number) =>
+      parsePlanningScene(scene, index)
+    );
+    const fallback = scenes.map((scene: ReturnType<typeof parsePlanningScene>, index: number) =>
+      createFallbackAnimationPlan(scene, index)
+    );
+
+    try {
+      const prompt = `Create structured, scene-specific animation instructions for these Bible story scenes.
+Return ONLY a valid JSON object with a "plans" array containing exactly one item per input scene, in the same order. No markdown.
+Each item must contain sceneId, camera {shot, movement, duration, focusCharacterId}, characters [{characterId, action, direction, emotion, gesture, movementSpeed, lookAt, position:{startX,endX}}], environment {location, wind, clouds}, props, transition.
+Allowed camera shots: wide, medium, close_up. Allowed camera movements: pan_right, pan_left, pan_up, pan_down, zoom_in, zoom_out, dolly_follow, crane_up, follow_character, focus_character, hold.
+Allowed actions: walking, running, standing, idle, sitting, kneeling, waving, pointing, raising_hands, open_arms, talking, teaching, turning, looking_left, looking_right, looking_up, looking_down, comforting, giving, receiving, helping, hugging, praying, celebrating, flying, swimming, listening.
+Allowed locations: meadow, village, waterfront, desert_oasis, starry_night, hilltop, garden, rainbow_sky, desert, mountain, river, sea, forest, palace, temple, house_interior, road, night_sky, storm, pasture, cave.
+Use only characters listed in each scene. Positions must be numbers from 0 to 1. Choose actions, emotions, props, setting, and camera from the scene's narration. Do not copy one generic action across unrelated scenes.
+Scenes:
+${JSON.stringify(scenes).slice(0, 16000)}`;
+      let plans: ReturnType<typeof normalizeAnimationPlans> = null;
+      let lastError = '';
+      for (let attempt = 0; attempt < 2 && !plans; attempt++) {
+        try {
+          const retryPrompt =
+            attempt === 0
+              ? prompt
+              : `${prompt}\nYour previous response was invalid. Return an object shaped exactly as {"plans":[...]} with one complete plan for every input scene.`;
+          const raw = await generateWithAi(
+            retryPrompt,
+            "You are a local animation planner for a children's Bible video. Return concise, valid JSON."
+          );
+          const parsed: unknown = JSON.parse(raw.trim());
+          let candidate: unknown = parsed;
+          if (!Array.isArray(candidate) && typeof candidate === 'object' && candidate !== null) {
+            const record = candidate as Record<string, unknown>;
+            candidate = record.plans ?? record.animationPlans ?? record.scenes;
+            if (!candidate && scenes.length === 1 && 'camera' in record) {
+              candidate = [record];
+            }
+          }
+          plans = normalizeAnimationPlans(candidate, scenes);
+          if (!plans) {
+            lastError = 'Ollama returned a plan with an invalid shape or scene count';
+          }
+        } catch (error) {
+          lastError = error instanceof Error ? error.message : String(error);
+        }
+      }
+      if (plans) {
+        res.json({ plans, source: 'ollama' });
+        return;
+      }
+      res.json({
+        plans: fallback,
+        source: 'fallback',
+        warning: lastError || 'Ollama returned an invalid animation plan',
+      });
+    } catch (error) {
+      res.json({
+        plans: fallback,
+        source: 'fallback',
+        warning: error instanceof Error ? error.message : 'Animation planner unavailable',
+      });
+    }
   });
 
   app.post('/api/story/generate', async (req: Request, res: Response) => {
@@ -1244,6 +1356,7 @@ ${modeDirective}
 - ${languageDirective}
 
 Return JSON with storyCategory, title, bibleReference, moralLesson, musicProfile, and exactly 8 scenes. Each scene must include sceneNumber, title, narration, imagePrompt, duration, subtitleCaption, environment, timeOfDay, weatherEffect, cameraMove, transitionIn, scenicFocus, storyProps, and characters.
+Choose each environment from its own narration and imagePrompt: village, desert, garden, mountain, river, sea, forest, palace, temple, house_interior, road, night_sky, storm, pasture, cave, meadow, waterfront, desert_oasis, starry_night, hilltop, or rainbow_sky. Reuse a location only when the story remains in that place. Give each scene its own justified composition, character actions, expressions, props, and camera framing; never repeat an unrelated idle pose.
 ${retryReason ? `\nThe previous candidate was rejected: ${retryReason}. Generate a completely different candidate now.` : ''}
         `.trim();
 
@@ -1406,7 +1519,7 @@ ${retryReason ? `\nThe previous candidate was rejected: ${retryReason}. Generate
               : c.endX,
         }));
 
-        return {
+        const normalizedScene = {
           ...s,
           sceneNumber: Number(s.sceneNumber) || idx + 1,
           narration: narrationText,
@@ -1415,6 +1528,11 @@ ${retryReason ? `\nThe previous candidate was rejected: ${retryReason}. Generate
           visualDescription: promptText,
           duration: estimatedSceneDur,
           characters: normalizedChars,
+        };
+        const planningScene = parsePlanningScene(normalizedScene, idx);
+        return {
+          ...normalizedScene,
+          environment: inferSceneEnvironment(planningScene),
         };
       });
 
@@ -1524,71 +1642,16 @@ ${retryReason ? `\nThe previous candidate was rejected: ${retryReason}. Generate
         return;
       }
 
-      const betaAi = getBetaAiClient();
-      let modelUsed = 'gemini-3.8-flash-lite-tts';
-
-      const synthesizeWithModel = async (
-        modelName: 'gemini-3.8-flash-lite-tts' | 'gemini-3.8-flash-tts',
-        chunkText: string
-      ) => {
-        const ttsInteraction = await withRetry(() =>
-          betaAi.interactions.create({
-            model: modelName,
-            input: [
-              {
-                type: 'text',
-                text: chunkText,
-                annotations: [
-                  {
-                    type: 'speech_metadata',
-                    style: `${style}. Speak clearly in ${language}.`,
-                  },
-                ],
-              },
-            ],
-            response_format: { type: 'audio' },
-            generation_config: {
-              speech_config: [
-                {
-                  language: language === 'Tamil' ? 'ta-IN' : 'en-US',
-                  voice: voiceName as
-                    | 'Puck'
-                    | 'Charon'
-                    | 'Kore'
-                    | 'Fenrir'
-                    | 'Zephyr',
-                },
-              ],
-            },
-          })
-        );
-
-        const base64Audio = ttsInteraction.output_audio?.data;
-        if (!base64Audio) {
-          throw new Error('Gemini TTS did not return audio data.');
-        }
-        return extractPcmFromWav(Buffer.from(base64Audio, 'base64'));
-      };
-
+      let modelUsed = 'local-synthesized-tts';
       const synthesizeChunkWithFallback = async (chunkText: string) => {
-        if (!process.env.GEMINI_API_KEY) {
+        try {
+          const piper = await synthesizeWithPiper(chunkText);
+          modelUsed = 'piper';
+          return piper;
+        } catch (piperErr) {
+          console.warn('Piper unavailable, using local synthesized narration fallback:', piperErr instanceof Error ? piperErr.message : piperErr);
           modelUsed = 'local-synthesized-tts';
           return generateLocalNarrationWav(chunkText);
-        }
-        // 1. Primary: gemini-3.8-flash-lite-tts (1 request per full story up to 3200 chars)
-        try {
-          modelUsed = 'gemini-3.8-flash-lite-tts';
-          return await synthesizeWithModel('gemini-3.8-flash-lite-tts', chunkText);
-        } catch (primaryErr: unknown) {
-          // 2. Fallback: gemini-3.8-flash-tts via v1beta Interactions API
-          try {
-            modelUsed = 'gemini-3.8-flash-tts';
-            return await synthesizeWithModel('gemini-3.8-flash-tts', chunkText);
-          } catch (fallbackErr: unknown) {
-            console.warn('Gemini TTS failed or quota exceeded, falling back to local synthesized narration WAV:', fallbackErr);
-            modelUsed = 'local-synthesized-tts';
-            return generateLocalNarrationWav(chunkText);
-          }
         }
       };
 
