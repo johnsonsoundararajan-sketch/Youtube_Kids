@@ -1,4 +1,4 @@
-import { Sparkles, Loader2, Images } from 'lucide-react';
+import { Loader2, Images, Clapperboard } from 'lucide-react';
 import type { StoryVideoMode } from '../types/story';
 
 interface HeaderBarProps {
@@ -6,16 +6,14 @@ interface HeaderBarProps {
   navStudio: string;
   navScript: string;
   navHistory: string;
-  generateLabel: string;
-  generatingLabel: string;
   generateImageStoryLabel: string;
   generatingImageStoryLabel: string;
   isBusy: boolean;
   activeGenerationMode: StoryVideoMode | null;
   activeSection: 'studio' | 'script' | 'history';
   onNavigate: (section: 'studio' | 'script' | 'history') => void;
-  onGenerate: () => void;
   onGenerateImageStory: () => void;
+  onGenerateShortsVideo: () => void;
 }
 
 export function HeaderBar({
@@ -23,19 +21,17 @@ export function HeaderBar({
   navStudio,
   navScript,
   navHistory,
-  generateLabel,
-  generatingLabel,
   generateImageStoryLabel,
   generatingImageStoryLabel,
   isBusy,
   activeGenerationMode,
   activeSection,
   onNavigate,
-  onGenerate,
   onGenerateImageStory,
+  onGenerateShortsVideo,
 }: HeaderBarProps) {
-  const isAnimatedBusy = isBusy && activeGenerationMode !== 'image_slideshow';
   const isImageBusy = isBusy && activeGenerationMode === 'image_slideshow';
+  const isShortsBusy = isBusy && activeGenerationMode !== 'image_slideshow';
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm">
@@ -94,20 +90,6 @@ export function HeaderBar({
           <button
             type="button"
             disabled={isBusy}
-            onClick={onGenerate}
-            className="inline-flex items-center gap-2 rounded-lg bg-violet-700 hover:bg-violet-800 disabled:opacity-60 disabled:cursor-not-allowed px-4 py-2.5 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
-          >
-            {isAnimatedBusy ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>{isAnimatedBusy ? generatingLabel : generateLabel}</span>
-          </button>
-
-          <button
-            type="button"
-            disabled={isBusy}
             onClick={onGenerateImageStory}
             className="inline-flex items-center gap-2 rounded-lg border border-violet-300 dark:border-violet-700 bg-violet-50 dark:bg-violet-950/60 hover:bg-violet-100 dark:hover:bg-violet-900/70 disabled:opacity-60 disabled:cursor-not-allowed px-4 py-2.5 text-sm font-semibold text-violet-800 dark:text-violet-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
           >
@@ -117,6 +99,20 @@ export function HeaderBar({
               <Images className="h-4 w-4" aria-hidden="true" />
             )}
             <span>{isImageBusy ? generatingImageStoryLabel : generateImageStoryLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={isBusy}
+            onClick={onGenerateShortsVideo}
+            className="inline-flex items-center gap-2 rounded-lg bg-violet-700 hover:bg-violet-800 disabled:opacity-60 disabled:cursor-not-allowed px-4 py-2.5 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+          >
+            {isShortsBusy ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Clapperboard className="h-4 w-4" aria-hidden="true" />
+            )}
+            <span>{isShortsBusy ? 'Generating Shorts...' : '🎬 Generate Shorts Video'}</span>
           </button>
         </div>
       </div>

@@ -6,14 +6,19 @@ import type {
   StoryScene,
   TimeOfDay,
 } from '../types/story';
-import {
-  drawCharacter,
-  type CharacterRenderSpec,
-  type TimeLighting,
-} from './characterRenderer';
-import { encodeAudioBufferToWav } from './musicEngine';
+export interface TimeLighting {
+  skyTop: string;
+  skyBottom: string;
+  gradeColor: string;
+  gradeBlend: GlobalCompositeOperation;
+  rimLight: string;
+  shadowTint: string;
+  sunCore: string;
+  sunGlow: string;
+  characterTint: string;
+}
 
-export { drawCharacter, type CharacterRenderSpec };
+import { encodeAudioBufferToWav } from './musicEngine';
 
 export const WIDTH = 1280;
 export const HEIGHT = 720;
@@ -554,36 +559,6 @@ export function renderStoryFrame(
       ctx.arc(sx, sy, (i % 2) + 1.1, 0, Math.PI * 2);
       ctx.fill();
     }
-  }
-
-  // 2. Animated Semi-Realistic Disney Storybook Characters (disabled in Image Story Mode)
-  if (story.videoMode !== 'image_slideshow') {
-    scene.characters.forEach((char) => {
-      const canTravel =
-        Math.abs(char.endX - char.startX) > 0.035 &&
-        (char.action === 'walking' || char.kind === 'dove' || char.kind === 'fish');
-      const travelT = canTravel
-        ? easeInOut(Math.max(0, Math.min(1, (sceneProgress - 0.04) / 0.9)))
-        : 0;
-      const cx = lerp(char.startX * WIDTH, char.endX * WIDTH, travelT);
-      const cy =
-        char.kind === 'fish'
-          ? 635
-          : scene.environment === 'waterfront'
-          ? 644
-          : 648;
-      drawCharacter(ctx, {
-        character: char,
-        x: cx,
-        y: cy,
-        sceneWidth: WIDTH,
-        globalTime: timeSec,
-        sceneProgress,
-        speechAmp,
-        lighting,
-        grainPattern,
-      });
-    });
   }
 
   ctx.restore();

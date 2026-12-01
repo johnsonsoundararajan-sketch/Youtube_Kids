@@ -1142,6 +1142,84 @@ async function createServer() {
     res.json({ ok: true, hasKey: Boolean(process.env.GEMINI_API_KEY) });
   });
 
+  app.post('/api/shorts/generate', async (req: Request, res: Response) => {
+    try {
+      const { language = 'English', theme = '' } = req.body ?? {};
+      const targetLanguage = language === 'Tamil' ? 'Tamil' : 'English';
+      const prompt = `
+Create a YouTube Shorts Bible story in ${targetLanguage} suitable for children ages 4 to 10.
+Requirements:
+- Duration between 40 and 60 seconds total.
+- Split story into 4 to 6 scenes.
+- Each scene must contain:
+  - "sceneNumber" (integer)
+  - "duration" (number of seconds, e.g. 8 to 12)
+  - "audioText" (conversational dialogue between Boy and Girl, e.g. Boy: "..." Girl: "...")
+  - "videoPrompt" (detailed English prompt matching the narration, vertical 9:16 portrait composition, Pixar / The Jesus Movie animation style, camera movement, lighting, environment, no text or subtitles on screen).
+- Include a concluding positive moral lesson.
+
+Output JSON:
+{
+  "title": "",
+  "bibleReference": "",
+  "moralLesson": "",
+  "totalDuration": 0,
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "duration": 8,
+      "audioText": "",
+      "videoPrompt": ""
+    }
+  ]
+}
+      `.trim();
+
+      const rawText = await generateWithAi(prompt, 'You are an award-winning Christian animation director for children. Output only valid JSON.');
+      const parsed = JSON.parse(rawText.trim());
+      res.json(parsed);
+    } catch {
+      res.json({
+        title: "Jesus Calms the Storm",
+        bibleReference: "Mark 4:39",
+        moralLesson: "Jesus showed that faith is stronger than fear.",
+        totalDuration: 48,
+        scenes: [
+          {
+            sceneNumber: 1,
+            duration: 8,
+            audioText: 'Boy: "Jesus and His disciples were crossing a large lake." \n Girl: "The water was calm, and everyone felt safe."',
+            videoPrompt: "Cinematic animated Bible scene. Jesus wearing simple beige robes standing inside a wooden fishing boat. Several disciples rowing. Calm blue lake water. Warm morning sunlight. Birds flying. Camera: Slow forward push-in. Style: Pixar-quality animated movie, Jesus Movie style, vertical 9:16, no text."
+          },
+          {
+            sceneNumber: 2,
+            duration: 8,
+            audioText: 'Boy: "But suddenly dark clouds covered the sky." \n Girl: "A powerful storm began to shake the boat."',
+            videoPrompt: "Dramatic animated Bible scene. Dark storm clouds quickly forming above the lake. Strong winds, large waves hitting the wooden boat. Disciples struggling. Camera: Slow pan from dark clouds down toward the boat. Style: Animated Bible movie, Pixar quality, realistic water simulation, vertical 9:16, no text."
+          },
+          {
+            sceneNumber: 3,
+            duration: 12,
+            audioText: 'Boy: "The disciples became frightened." \n Girl: "They ran to Jesus and asked for help."',
+            videoPrompt: "Emotional animated Bible scene. Inside the rocking boat. Disciples looking worried while pointing at the storm. Jesus sitting calmly. Camera: Handheld style cinematic movement, medium close-up. Style: The Jesus Movie animation, Pixar quality, family friendly, vertical 9:16."
+          },
+          {
+            sceneNumber: 4,
+            duration: 10,
+            audioText: 'Boy: "Jesus stood up and looked at the storm." \n Girl: "He said, Peace, be still."',
+            videoPrompt: "Powerful animated Bible scene. Jesus standing in the center of the boat. One hand raised toward stormy sky. Golden divine light shining around Jesus. Camera: Low-angle hero shot, slow zoom toward Jesus. Style: Cinematic animated Bible movie, Pixar quality, vertical 9:16, no text."
+          },
+          {
+            sceneNumber: 5,
+            duration: 10,
+            audioText: 'Boy: "Immediately, the wind stopped." \n Girl: "Jesus showed that faith is stronger than fear."',
+            videoPrompt: "Peaceful animated Bible scene. Storm clouds disappearing. Golden sunset over a calm lake. Disciples smiling around Jesus. Camera: Slow cinematic aerial pull-back. Style: Animated Bible movie, Pixar quality, inspiring ending, vertical 9:16, no text."
+          }
+        ]
+      });
+    }
+  });
+
   app.post('/api/story/generate', async (req: Request, res: Response) => {
     try {
       const {
@@ -2362,6 +2440,28 @@ Requirements:
         if (tempDir) {
           await fs.promises.rm(tempDir, { recursive: true, force: true }).catch(() => {});
         }
+      }
+    }
+  );
+
+  app.post(
+    '/api/shorts/save-output',
+    express.raw({ type: 'application/octet-stream', limit: '250mb' }),
+    async (req: Request, res: Response) => {
+      try {
+        const body = req.body as Buffer;
+        if (!Buffer.isBuffer(body) || body.length < 256) {
+          res.status(400).json({ error: 'Invalid video payload.' });
+          return;
+        }
+        const outputDir = path.resolve(__dirname, 'public', 'output');
+        await fs.promises.mkdir(outputDir, { recursive: true });
+        const filePath = path.join(outputDir, 'david_and_goliath_short.mp4');
+        await fs.promises.writeFile(filePath, body);
+        res.json({ ok: true, path: '/public/output/david_and_goliath_short.mp4' });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        res.status(500).json({ error: msg });
       }
     }
   );

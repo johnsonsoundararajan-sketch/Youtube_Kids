@@ -6,7 +6,6 @@ import type {
 } from '../types/story';
 import {
   drawAtmosphericParticles,
-  drawCharacter,
   drawPaintedFallbackBackdrop,
   drawTitleAndMoralOverlays,
   easeInOut,
@@ -822,37 +821,7 @@ function paintSceneIllustrationPlate(scene: StoryScene): HTMLCanvasElement {
     drawScenicFocusLayer(ctx, prop, scene, PLATE_W, PLATE_H);
   }
 
-  // 4. Static illustrated storybook characters & animals baked directly into the scene image
-  //    (zero character animation or movement — fixed storybook pose depicting the exact storyline)
-  const staticCharacters = resolveStaticSceneCharacters(scene);
-  if (staticCharacters.length > 0) {
-    ctx.save();
-    ctx.scale(PLATE_W / WIDTH, PLATE_H / HEIGHT);
-    staticCharacters.forEach((char, idx) => {
-      const clampedX = Math.max(0.16, Math.min(0.84, char.startX || 0.36 + idx * 0.16));
-      const cx = clampedX * WIDTH;
-      const cy =
-        char.kind === 'fish'
-          ? 635
-          : scene.environment === 'waterfront'
-          ? 644
-          : 648;
-      drawCharacter(ctx, {
-        character: { ...char, endX: clampedX },
-        x: cx,
-        y: cy,
-        sceneWidth: WIDTH,
-        globalTime: 0.35 + idx * 0.2,
-        sceneProgress: 0.5,
-        speechAmp: 0,
-        lighting,
-        grainPattern,
-      });
-    });
-    ctx.restore();
-  }
-
-  // 5. Atmospheric particles & storybook color grade baked cleanly into scene image
+  // 4. Atmospheric particles & storybook color grade baked cleanly into scene image
   ctx.save();
   ctx.scale(PLATE_W / WIDTH, PLATE_H / HEIGHT);
   drawAtmosphericParticles(ctx, scene, lighting, scene.sceneNumber * 1.4);

@@ -37,6 +37,7 @@ import {
 } from './lib/musicEngine';
 import { renderAnimatedVideo } from './lib/animationRenderer';
 import { renderUploadedImagesSlideshowVideo } from './lib/imageStoryRenderer';
+import { createShortsStoryRecord, renderShortsVideo } from './lib/shortsRenderer';
 import type {
   GeneratedStory,
   PublishResult,
@@ -769,6 +770,79 @@ export default function App() {
     [story, status, replaceAllUploadedImages, persistUploadedImagesToCache, clearVideoUrlOnly]
   );
 
+  const handleGenerateShortsVideo = useCallback(async () => {
+    setErrorMessage(null);
+    setActiveGenerationMode('image_slideshow');
+    setStatus('Generating');
+    setStageLabel('Generating YouTube Shorts Bible Story (9:16 Portrait)...');
+    setProgress(10);
+    clearVideoUrlOnly();
+    narrationDataUrlRef.current = null;
+    sceneTimingsRef.current = null;
+    preparedAudioRef.current = null;
+    setMixedAudioBuffer(null);
+    replaceAllUploadedImages({});
+
+    try {
+      const shortsStory = await createShortsStoryRecord(storyLanguage);
+      setStory(shortsStory);
+      setActiveProjectId(shortsStory.id);
+
+      const prepared = await prepareStoryAudioAndSync(shortsStory, null, false);
+      setStageLabel('Rendering vertical 9:16 portrait YouTube Shorts video...');
+      setProgress(50);
+
+      const { blob: videoBlob, mimeType } = await renderShortsVideo(
+        prepared.syncedStory,
+        prepared.mixedBuffer,
+        prepared.speechTimeline,
+        prepared.totalDurationSec,
+        (pct) => setProgress(50 + Math.round(pct * 0.45))
+      );
+
+      const record: StoryProjectRecord = {
+        id: prepared.syncedStory.id,
+        story: prepared.syncedStory,
+        durationSeconds: prepared.totalDurationSec,
+        status: 'Completed',
+        videoMimeType: mimeType,
+      };
+
+      setMediaObjectUrls({
+        videoBlob,
+        narrationBlob: prepared.narrationBlob,
+        musicBlob: prepared.musicOnlyBlob,
+        mimeType,
+      });
+      setMixedAudioBuffer(prepared.mixedBuffer);
+
+      await persistUploadedImagesToCache(prepared.syncedStory.id, {}, {
+        videoBlob,
+        narrationBlob: prepared.narrationBlob,
+        musicBlob: prepared.musicOnlyBlob,
+      });
+
+      setHistory((prev) => {
+        const filtered = prev.filter((p) => p.id !== record.id);
+        const next = [record, ...filtered];
+        saveProjectHistory(next);
+        return next;
+      });
+
+      setActiveProjectId(prepared.syncedStory.id);
+      setStatus('Completed');
+      setProgress(100);
+      setStageLabel('Completed');
+      showToast('YouTube Shorts video successfully generated! (9:16 Portrait)');
+    } catch (err) {
+      console.error('Shorts generation failed:', err);
+      setStatus('Failed');
+      setErrorMessage(err instanceof Error ? err.message : 'Shorts generation failed.');
+    } finally {
+      setActiveGenerationMode(null);
+    }
+  }, [storyLanguage, prepareStoryAudioAndSync, clearVideoUrlOnly, replaceAllUploadedImages, persistUploadedImagesToCache, showToast]);
+
   const handleGenerateStory = useCallback(
     async (mode: StoryVideoMode = 'animated') => {
       setErrorMessage(null);
@@ -1163,16 +1237,14 @@ export default function App() {
         navStudio={copy.navStudio}
         navScript={copy.navScript}
         navHistory={copy.navHistory}
-        generateLabel={copy.generateBtn}
-        generatingLabel={copy.generatingBtn}
         generateImageStoryLabel={copy.generateImageStoryBtn}
         generatingImageStoryLabel={copy.generatingImageStoryBtn}
         isBusy={isBusy}
         activeGenerationMode={activeGenerationMode}
         activeSection={activeSection}
         onNavigate={handleNavigate}
-        onGenerate={() => handleGenerateStory('animated')}
         onGenerateImageStory={() => handleGenerateStory('image_slideshow')}
+        onGenerateShortsVideo={handleGenerateShortsVideo}
       />
 
       {/* Toast Notification */}
