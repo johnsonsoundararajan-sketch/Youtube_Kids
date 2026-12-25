@@ -1,0 +1,66 @@
+{
+  "shops/facade": [
+    "219517/shop-store",
+    "210831/store-shop",
+    "155950/shop",
+    "267297/stall"
+  ],
+  "furniture/dining": [
+    "269049/table-furniture",
+    "227851/table-furniture",
+    "247110/dinner-table",
+    "80641/dining-table"
+  ],
+  "nature/roses": [
+    "267039/flower-basket",
+    "243579/flowers-bouquet",
+    "265807/flowers-bouquet"
+  ],
+  "nature/flowers": [
+    "212319/pot",
+    "144630/flower-pot",
+    "155396/flowerpot"
+  ],
+  "vehicles/sedan": [
+    "172935/car-side-view",
+    "140349/car-side-view",
+    "382120/sedan",
+    "416340/car-sedan-automobile"
+  ],
+  "backgrounds/street": [
+    "120433/city-street-view",
+    "308218/city-buildings-city-buildings",
+    "180408/skyscraper-city",
+    "268162/skyline-building"
+  ],
+  "buildings/signal": [
+    "302164/traffic-light",
+    "192436/traffic-light",
+    "124085/traffic-light"
+  ],
+  "effects/cloud": [
+    "178966/cloud-sky",
+    "243835/cloud-sky",
+    "178069/cloudy-sky"
+  ],
+  "electronics/phone": [
+    "291143/smartphone-mobile-phone",
+    "111503/smartphone"
+  ],
+  "household/strainer": [
+    "186447/strainer",
+    "186323/strainer",
+    "212220/strainer"
+  ],
+  "drinks/tea": [
+    "244433/tea",
+    "282941/tea",
+    "191707/tea",
+    "158646/herbs-tea-cup"
+  ],
+  "backgrounds/office": [
+    "190035/desk-office",
+    "20447/office",
+    "76260/office"
+  ]
+}

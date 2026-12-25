@@ -1,0 +1,44 @@
+{
+  "education/solar": [
+    "286110/sun",
+    "162620/sun",
+    "282753/sun",
+    "219692/sun",
+    "202219/sun"
+  ],
+  "education/earth": [
+    "155379/earth-globe",
+    "76181/earth-globe",
+    "258073/earth-globe",
+    "260212/worldwide-earth-globe",
+    "476885/globe-earth"
+  ],
+  "education/vision": [
+    "128734/eye",
+    "53616/eye",
+    "162770/eye",
+    "171895/eye",
+    "168479/eye"
+  ],
+  "education/molecule": [
+    "93485/molecule",
+    "21359/molecule",
+    "109131/molecule",
+    "53775/molecule",
+    "122437/molecule"
+  ],
+  "education/atlas": [
+    "166973/world-map",
+    "403931/world-map",
+    "228261/worldwide-map",
+    "480801/world-map",
+    "261961/world-map"
+  ],
+  "education/shelves": [
+    "291052/bookshelf-bookcase",
+    "48649/bookshelf",
+    "85242/bookshelf",
+    "165785/bookshelf",
+    "45766/bookshelf"
+  ]
+}

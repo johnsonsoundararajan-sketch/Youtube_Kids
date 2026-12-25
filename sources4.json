@@ -1,0 +1,50 @@
+{
+  "vehicles/sedan": [
+    "178063/car-transport",
+    "189605/car-transportation",
+    "273674/transportation-car",
+    "183735/taxi",
+    "271338/cab-taxi"
+  ],
+  "furniture/worktable": [
+    "207286/desk-table",
+    "276722/desk-table",
+    "180464/desk-table",
+    "203061/desk-table"
+  ],
+  "buildings/block": [
+    "187161/skyscraper-town",
+    "270041/building-urban",
+    "246725/cityscape-town"
+  ],
+  "shops/market": [
+    "180360/supermarket-shop",
+    "269908/supermarkets-store",
+    "224190/store-groceries"
+  ],
+  "household/panel": [
+    "288905/door-close",
+    "283087/door-close",
+    "268066/door"
+  ],
+  "electronics/laptop": [
+    "261277/laptop-computer",
+    "267809/laptop",
+    "170134/notebook"
+  ],
+  "food/apple": [
+    "243794/apple-fruit",
+    "190707/apple-fruit",
+    "202191/fruit-apple"
+  ],
+  "drinks/chaiGlass": [
+    "170458/hot-cup-of-tea",
+    "222284/tea-cup-mug",
+    "282941/tea"
+  ],
+  "nature/bunch": [
+    "244558/flowers-bouquet",
+    "266169/bouquet",
+    "47868/wild-flower-bouquet"
+  ]
+}

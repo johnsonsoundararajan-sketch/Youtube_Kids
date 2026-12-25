@@ -1,0 +1,16 @@
+[
+  {
+    "id": "b264694f-71e6-4730-b88e-f50a2cc6296f",
+    "filename": "triple-circuit-b264694f-71e6-4730-b88e-f50a2cc6296f.mp4",
+    "digest": "bb73c47254430a3c16954932731826657d34fcd8c5c6393ed1952b7331c16a5f",
+    "audioHash": "26233e9385eaef431d089754668e19ad2e9345e9ac55d56a77a17083323c149c",
+    "storyHash": "9dee506abc0fea4a16405c266ac5df160df64b957b2c563c72ff3fa681e2891f",
+    "status": "✓ Preparing story\n✓ Generating voices\n✓ Synchronizing lip movements\n✓ Animating characters\n✓ Rendering scenes\n✓ Merging video and audio\n✓ Final quality verification\n✓ Video ready",
+    "place": "Room",
+    "lag": [
+      0,
+      0,
+      0
+    ]
+  }
+]

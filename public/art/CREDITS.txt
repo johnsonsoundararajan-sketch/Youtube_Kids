@@ -1,0 +1,25 @@
+Triple Circuit artwork credits
+
+Twemoji graphics by Twitter, Inc and other contributors. CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+SVGs scaled and composited with original illustrations. No endorsement implied.
+croissant - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f950.svg
+biscuit - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f36a.svg
+bread - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f35e.svg
+donut - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f369.svg
+banana - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f34c.svg
+apple - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f34e.svg
+money - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4b5.svg
+bouquet - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f490.svg
+motorcycle - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f3cd.svg
+car - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f697.svg
+phone - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4f1.svg
+laptop - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4bb.svg
+bag - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f6cd.svg
+door - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f6aa.svg
+window - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1fa9f.svg
+plate - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f37d.svg
+sofa - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f6cb.svg
+plant - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1fab4.svg
+cake - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f9c1.svg
+juice - https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f964.svg

@@ -1,0 +1,598 @@
+{
+  "croissant": {
+    "id": "croissant",
+    "name": "croissant",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f950.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f950.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "biscuit": {
+    "id": "biscuit",
+    "name": "biscuit",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f36a.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f36a.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "bread": {
+    "id": "bread",
+    "name": "bread",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f35e.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f35e.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "donut": {
+    "id": "donut",
+    "name": "donut",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f369.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f369.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "banana": {
+    "id": "banana",
+    "name": "banana",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f34c.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f34c.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "apple": {
+    "id": "apple",
+    "name": "apple",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f34e.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f34e.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "money": {
+    "id": "money",
+    "name": "money",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4b5.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f4b5.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "bouquet": {
+    "id": "bouquet",
+    "name": "bouquet",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f490.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f490.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "motorcycle": {
+    "id": "motorcycle",
+    "name": "motorcycle",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f3cd.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f3cd.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "car": {
+    "id": "car",
+    "name": "car",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f697.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f697.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "phone": {
+    "id": "phone",
+    "name": "phone",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4f1.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f4f1.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "laptop": {
+    "id": "laptop",
+    "name": "laptop",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4bb.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f4bb.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "bag": {
+    "id": "bag",
+    "name": "bag",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f6cd.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f6cd.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "door": {
+    "id": "door",
+    "name": "door",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f6aa.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f6aa.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "window": {
+    "id": "window",
+    "name": "window",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1fa9f.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1fa9f.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "plate": {
+    "id": "plate",
+    "name": "plate",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f37d.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f37d.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "sofa": {
+    "id": "sofa",
+    "name": "sofa",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f6cb.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f6cb.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "plant": {
+    "id": "plant",
+    "name": "plant",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1fab4.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1fab4.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "cake": {
+    "id": "cake",
+    "name": "cake",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f9c1.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f9c1.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "juice": {
+    "id": "juice",
+    "name": "juice",
+    "category": "Set decoration",
+    "source": "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f964.svg",
+    "author": "Twitter, Inc and other contributors",
+    "license": "CC BY 4.0",
+    "path": "/art/1f964.svg",
+    "style": "Flat colour vector",
+    "angles": [
+      "front"
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "dimensions": [
+      36,
+      36
+    ]
+  },
+  "glass": {
+    "id": "glass",
+    "name": "glass",
+    "category": "Props",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/glass.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      112,
+      152
+    ],
+    "anchor": [
+      0.5,
+      0.6
+    ]
+  },
+  "cup": {
+    "id": "cup",
+    "name": "cup",
+    "category": "Props",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/cup.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      172,
+      130
+    ],
+    "anchor": [
+      0.5,
+      0.6
+    ]
+  },
+  "kettle": {
+    "id": "kettle",
+    "name": "kettle",
+    "category": "Props",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/kettle.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      372,
+      310
+    ],
+    "anchor": [
+      0.5,
+      0.6
+    ]
+  },
+  "bench": {
+    "id": "bench",
+    "name": "bench",
+    "category": "Furniture",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/bench.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      540,
+      324
+    ],
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  "table": {
+    "id": "table",
+    "name": "table",
+    "category": "Furniture",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/table.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      640,
+      380
+    ],
+    "anchor": [
+      0.5,
+      0
+    ]
+  },
+  "jar": {
+    "id": "jar",
+    "name": "jar",
+    "category": "Props",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/jar.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      154,
+      214
+    ],
+    "anchor": [
+      0.5,
+      0.6
+    ]
+  },
+  "chai": {
+    "id": "chai",
+    "name": "chai",
+    "category": "Environment",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/chai.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      0.94
+    ]
+  },
+  "cafe": {
+    "id": "cafe",
+    "name": "cafe",
+    "category": "Environment",
+    "source": "./make-art.mjs",
+    "author": "Triple Circuit",
+    "license": "Original project art",
+    "style": "Illustrated vector",
+    "path": "/art/cafe.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      0.94
+    ]
+  }
+}

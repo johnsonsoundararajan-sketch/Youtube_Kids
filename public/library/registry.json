@@ -1,0 +1,1236 @@
+{
+  "chai": {
+    "id": "chai",
+    "name": "chai",
+    "category": "shops",
+    "source": "project:public/art/chai.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/shops/chai.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "c1e4b00136d74274bf6458b67841582cd83a44859b3a9ba5dff58c2b4252b0ab",
+    "original": "/art/chai.svg"
+  },
+  "cafe": {
+    "id": "cafe",
+    "name": "cafe",
+    "category": "shops",
+    "source": "project:public/art/cafe.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/shops/cafe.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "bd999a81c1fb5591ca5bdf367442ac04fb0ba5e018451324070715a05327537f",
+    "original": "/art/cafe.svg"
+  },
+  "jar": {
+    "id": "jar",
+    "name": "jar",
+    "category": "food",
+    "source": "project:public/art/jar.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/food/jar.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      154,
+      214
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "8e7302b3104e60ea360fb80d51292a3e743b46e0ef4be1cccdfb387a7f29c207",
+    "original": "/art/jar.svg"
+  },
+  "cup": {
+    "id": "cup",
+    "name": "cup",
+    "category": "drinks",
+    "source": "project:public/art/cup.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/drinks/cup.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      172,
+      130
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "e3d4a78b83256720e52993850d8fe57667c2e5d43d6ac071bcfa0eaa0c6a3a58",
+    "original": "/art/cup.svg"
+  },
+  "tower": {
+    "id": "tower",
+    "category": "buildings",
+    "source": "https://www.svgrepo.com/svg/246725/cityscape-town",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      503.467,
+      503.467
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/buildings/tower.svg",
+    "sha256": "c6e18029659563344b7865651abff0ee745c390491ce5bbd004ea0af53699f23",
+    "name": "tower",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/buildings/tower.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "signal": {
+    "id": "signal",
+    "category": "buildings",
+    "source": "https://www.svgrepo.com/svg/302164/traffic-light",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/buildings/signal.svg",
+    "sha256": "e4921eb89f204251e04bfa4e120a702805b557a8c7a08250c9d9ddf3fcd9040f",
+    "name": "signal",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/buildings/signal.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "lamp": {
+    "id": "lamp",
+    "category": "buildings",
+    "source": "https://www.svgrepo.com/svg/273302/streetlight",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/buildings/lamp.svg",
+    "sha256": "a7d3c7cf6edd982a866ec2d15f0781ab8c087ea40ea057501145e603907c417f",
+    "name": "lamp",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/buildings/lamp.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "store": {
+    "id": "store",
+    "category": "shops",
+    "source": "https://www.svgrepo.com/svg/250308/shop-store",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/shops/store.svg",
+    "sha256": "a7870f0e25735b675258c6ca8a57ede943aba88ec7cffd1a00c93eb761430fc9",
+    "name": "store",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/shops/store.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "grocery": {
+    "id": "grocery",
+    "category": "shops",
+    "source": "https://www.svgrepo.com/svg/224190/store-groceries",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512.001,
+      512.001
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/shops/grocery.svg",
+    "sha256": "100a105b798debdc61c8c963479bb9bcbd558c0034677818194e370de4cf2810",
+    "name": "grocery",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/shops/grocery.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "market": {
+    "id": "market",
+    "category": "shops",
+    "source": "https://www.svgrepo.com/svg/269908/supermarkets-store",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/shops/market.svg",
+    "sha256": "f236b95cbfd9d349afe284248eb612747b86f78dc46e7cd6ca2e8ce154d5216b",
+    "name": "market",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/shops/market.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "bike": {
+    "id": "bike",
+    "category": "vehicles",
+    "source": "https://www.svgrepo.com/svg/275462/motorbike-motorcycle",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      511.99,
+      511.99
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/vehicles/bike.svg",
+    "sha256": "5880cbe13f891947dd67da8bbdc4913577be751edb5be915d3089f713a9dd693",
+    "name": "bike",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "front": [
+        0.854,
+        0.655
+      ],
+      "rear": [
+        0.146,
+        0.655
+      ]
+    },
+    "original": "/library/vehicles/bike.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "bouquet": {
+    "id": "bouquet",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/288791/bouquet",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      511.999,
+      511.999
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/bouquet.svg",
+    "sha256": "c12cab56582f4cca52e7dec9d35a6dc14824fbdfe7c9c8e66979652427991f2d",
+    "name": "bouquet",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "grip": [
+        0.5,
+        0.79
+      ]
+    },
+    "original": "/library/nature/bouquet.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "plant": {
+    "id": "plant",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/228579/plant-pot",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/plant.svg",
+    "sha256": "b71fb32ded65293ccf1b7dc984bcb0391896b25e8bcd8a3b37f49cf8798c6525",
+    "name": "plant",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/plant.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "flowers": {
+    "id": "flowers",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/155396/flowerpot",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      480,
+      480
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/flowers.svg",
+    "sha256": "58f414c8336f85caf445a4fc8c1a778a4340025dceb86aac58bc1bd4c3eb26bc",
+    "name": "flowers",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/flowers.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "bunch": {
+    "id": "bunch",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/244558/flowers-bouquet",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/bunch.svg",
+    "sha256": "50493870cfe3d4a4b4e2bdd0e2123a29782ad68b90fd4d102068025c4f558ac7",
+    "name": "bunch",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/bunch.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "roses": {
+    "id": "roses",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/267039/flower-basket",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/roses.svg",
+    "sha256": "511269509a2dd597334a1032aa84b8727b6e23907535c401b64233b4cd7c2f62",
+    "name": "roses",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/roses.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "basket": {
+    "id": "basket",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/4373/basket",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      58,
+      58
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/basket.svg",
+    "sha256": "663d1dfe62e00979cbab2be38234d6acd480c92d52dd3d374d36e3118f3bf886",
+    "name": "basket",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "handle": [
+        0.5,
+        0.07
+      ]
+    },
+    "original": "/library/household/basket.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "peeler": {
+    "id": "peeler",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/186371/peeler-furniture-and-household",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      511.999,
+      511.999
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/peeler.svg",
+    "sha256": "8c7779ae50039d63938c9380d95ab710cdf63dd4215da70290bbd6b029ea1c34",
+    "name": "peeler",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/household/peeler.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "strainer": {
+    "id": "strainer",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/186323/strainer",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512.001,
+      512.001
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/strainer.svg",
+    "sha256": "aec85ac70be5e64313a9114e851024fd3f3adc69c927a869ebfa8c516d11f81d",
+    "name": "strainer",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/household/strainer.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "panel": {
+    "id": "panel",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/288905/door-close",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/panel.svg",
+    "sha256": "c69136824c316daf924eb248a7bc4e08162d06648c388585fd9defd0d80fe12a",
+    "name": "panel",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "hinge": [
+        0.17,
+        0.5
+      ]
+    },
+    "original": "/library/household/panel.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "fan": {
+    "id": "fan",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/300080/fan",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/fan.svg",
+    "sha256": "b428e3f6a9438d7a1fbbe62a500059f1401d2b3b1ca3f2f5dd3cacbcf5613d95",
+    "name": "fan",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "axle": [
+        0.5,
+        0.348
+      ]
+    },
+    "original": "/library/household/fan.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "laptop": {
+    "id": "laptop",
+    "category": "electronics",
+    "source": "https://www.svgrepo.com/svg/267809/laptop",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/electronics/laptop.svg",
+    "sha256": "3a8a453dfe2b5654dbf26119071e48ce932b3d2f5d55b10e6b6db255fdafc021",
+    "name": "laptop",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/electronics/laptop.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "phone": {
+    "id": "phone",
+    "category": "electronics",
+    "source": "https://www.svgrepo.com/svg/291143/smartphone-mobile-phone",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/electronics/phone.svg",
+    "sha256": "4372b04d95594f3cd6207d291a2e7dba5ed4ec073e1350153c13baf5848212e2",
+    "name": "phone",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/electronics/phone.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "computer": {
+    "id": "computer",
+    "category": "electronics",
+    "source": "https://www.svgrepo.com/svg/259544/computer-desktop",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      200,
+      216
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/electronics/computer.svg",
+    "sha256": "f90a1281e0be8eff5d48dc3de2a55c6d874af4a7a10d134dc37c23891d329f28",
+    "name": "computer",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/electronics/computer.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "cloud": {
+    "id": "cloud",
+    "category": "effects",
+    "source": "https://www.svgrepo.com/svg/178069/cloudy-sky",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      432.056,
+      432.056
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/effects/cloud.svg",
+    "sha256": "846a7478c4d7e01b231365f5e0d333321416bdb34d13b11f721f29f07d7f359d",
+    "name": "cloud",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/effects/cloud.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "biscuit": {
+    "id": "biscuit",
+    "category": "food",
+    "source": "https://www.svgrepo.com/svg/155602/cookie",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/food/biscuit.svg",
+    "sha256": "e0fd5fb5d7e80e821a446cd6355be9a679f01a91be292a5d9d4bc48eaa9722f6",
+    "name": "biscuit",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/food/biscuit.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "chair": {
+    "id": "chair",
+    "category": "furniture",
+    "source": "https://www.svgrepo.com/svg/208017/chair",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/furniture/chair.svg",
+    "sha256": "a2c4be3859432ff18ff28d4aa7620ccc2cdb28d56a03a084a21dc888055a2f98",
+    "name": "chair",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "seat": [
+        0.5,
+        0.57
+      ]
+    },
+    "original": "/library/furniture/chair.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "kettle": {
+    "id": "kettle",
+    "category": "drinks",
+    "source": "https://www.svgrepo.com/svg/229199/kettle-teapot",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/drinks/kettle.svg",
+    "sha256": "9000f0dc4168cd93bed7a0a08d6269a34a79b4829aa1b2ba4632fd40adf9562d",
+    "name": "kettle",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "handle": [
+        0.48,
+        0.17
+      ],
+      "spout": [
+        0.98,
+        0.45
+      ]
+    },
+    "original": "/library/drinks/kettle.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "park": {
+    "id": "park",
+    "category": "backgrounds",
+    "source": "https://www.svgrepo.com/svg/246264/park",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/backgrounds/park.svg",
+    "sha256": "3597fa68a1f55b05b716ecded8651c91430d84691d44d3ff34c3a776489a34d8",
+    "name": "park",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/backgrounds/park.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "road": {
+    "id": "road",
+    "category": "backgrounds",
+    "source": "https://www.svgrepo.com/svg/224098/road",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/backgrounds/road.svg",
+    "sha256": "d096f74ab82388909a736e84937fe155cfa2499055603e7a16c7896ee374db6d",
+    "name": "road",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/backgrounds/road.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "office": {
+    "id": "office",
+    "category": "backgrounds",
+    "source": "https://www.svgrepo.com/svg/190035/desk-office",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      503.607,
+      503.607
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/backgrounds/office.svg",
+    "sha256": "06fa43935bf7c8ef65a0241a59a4f247ac4d1522b4eea0cd2db222d0dab74ac4",
+    "name": "office",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/backgrounds/office.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "carFront": {
+    "id": "carFront",
+    "category": "vehicles",
+    "source": "https://www.svgrepo.com/svg/278833/car",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      509,
+      509
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/vehicles/carFront.svg",
+    "sha256": "ecd797dd09f5feed928c9e315db385ea0939b87bab4ee0aadcf642183062e380",
+    "name": "car Front",
+    "adapt": "Removed backdrop disc",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/vehicles/car.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "fruit": {
+    "id": "fruit",
+    "category": "food",
+    "source": "https://www.svgrepo.com/svg/190707/apple-fruit",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      508,
+      508
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/food/fruit.svg",
+    "sha256": "508512d9c68eb4c3726b65812ce7b1b53c4987362bfc123b4ab41cc062b80d7c",
+    "name": "fruit",
+    "adapt": "Removed backdrop",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/food/apple.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "tableTop": {
+    "id": "tableTop",
+    "category": "furniture",
+    "source": "https://www.svgrepo.com/svg/276722/desk-table",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      278
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/furniture/tableTop.svg",
+    "sha256": "e6612371636c3584d4949fd3678ac4907e59522f1e12859cb0dd663b3902fcd6",
+    "name": "table Top",
+    "adapt": "Isolated wooden table and adjusted viewBox",
+    "anchors": {
+      "surface": [
+        0.5,
+        0.05
+      ]
+    },
+    "original": "/library/furniture/worktable.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "teaGlass": {
+    "id": "teaGlass",
+    "category": "drinks",
+    "source": "https://www.svgrepo.com/svg/244727/glass-of-water",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      112,
+      152
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/drinks/teaGlass.svg",
+    "sha256": "197d5ae7de728b33754d36331a0b271b9e7eceb8c5bcd89c8376315fbdc1941e",
+    "name": "tea Glass",
+    "adapt": "Recoloured water to tea and added rim and reflection from project glass",
+    "anchors": {
+      "rim": [
+        0.5,
+        0.05
+      ],
+      "grip": [
+        0.77,
+        0.52
+      ]
+    },
+    "original": "/library/drinks/glass.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "florist": {
+    "id": "florist",
+    "name": "florist",
+    "category": "shops",
+    "source": "project:public/art/chai.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/shops/florist.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "Shop shell and counter re-dressed for flowers",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "9d5709c6b443d0ac53e985cd986d75b4cd893f82d4495d898937668398900e34",
+    "original": "/art/chai.svg"
+  },
+  "studio": {
+    "id": "studio",
+    "name": "studio",
+    "category": "backgrounds",
+    "source": "project:public/art/chai.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/backgrounds/studio.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "Interior floor, brickwork and wainscot",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "0edfdcf1cf38699b9014779f5b4daf6793b4dc976b22eeb7844317c3d5ed5d01",
+    "original": "/art/chai.svg"
+  },
+  "earth": {
+    "id": "earth",
+    "category": "education",
+    "source": "https://www.svgrepo.com/svg/155379/earth-globe",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      473.931,
+      473.931
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/education/earth.svg",
+    "sha256": "96fd529bf1d89342894b8c31ffad70db36057d7f23e6cba8c8dc5a1c32547240",
+    "name": "earth",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/education/earth.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "vision": {
+    "id": "vision",
+    "category": "education",
+    "source": "https://www.svgrepo.com/svg/53616/eye",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      420.66,
+      420.66
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/education/vision.svg",
+    "sha256": "b4a2c703eafed23b3b40aac59aa3964a86f2a5c1bb84836451fa32e1e3ec6878",
+    "name": "vision",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/education/vision.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "solar": {
+    "id": "solar",
+    "category": "education",
+    "source": "https://www.svgrepo.com/svg/122303/sun",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      496,
+      496
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/education/solar.svg",
+    "sha256": "d7239a49fb29c1e7f8d30f90b183cf135d0e996fc2060f8ab739377a7ded4d3e",
+    "name": "solar",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/education/solar.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "shelves": {
+    "id": "shelves",
+    "category": "education",
+    "source": "https://www.svgrepo.com/svg/85242/bookshelf",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      460,
+      460
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/education/shelves.svg",
+    "sha256": "e5ce6a51b7dc59dada183d460fd196405243d696be3daf245a3a2e73328fe8cf",
+    "name": "shelves",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/education/shelves.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  },
+  "atlas": {
+    "id": "atlas",
+    "category": "education",
+    "source": "https://www.svgrepo.com/svg/228261/worldwide-map",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      506,
+      506
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/education/atlas.svg",
+    "sha256": "a0ab11afd7fec66ba6ec6f32d20b84b27bc810311cf3cd990171558e854d0110",
+    "name": "atlas",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/education/atlas.svg",
+    "attribution": "Optional credit to SVG Repo. No standalone resale."
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Triple Circuit · Motion tests</title>
+<style>
+body{background:#101d20;color:#fff6e2;font:17px system-ui;margin:4vh auto;padding:0 4vw;max-width:1130px}small{color:#efbd76;letter-spacing:.19em;font-weight:bold}h1{letter-spacing:-.04em;font-size:clamp(26px,4vw,46px);margin:6px 0 24px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,a{font:inherit;color:inherit;text-decoration:none}button{background:#223438;border:none;border-radius:10px;padding:10px 16px;cursor:pointer}button[aria-pressed=true]{background:#ffd694;color:#142329}video{width:100%;max-height:61vh;background:#071113;border-radius:15px;display:block;margin:18px auto}footer{display:flex;justify-content:space-between;color:#e1d6c4;gap:20px;flex-wrap:wrap}a{color:#ffd694;text-decoration:underline}</style>
+<small>TRIPLE CIRCUIT　 /　 V10</small><h1>Character motion tests</h1>
+<nav id="actors" aria-label="Actor"></nav><nav id="moves" aria-label="Action"></nav>
+<video controls playsinline preload="auto"></video>
+<footer><span id="label"></span><a download>Save MP4</a></footer>
+<script>
+const names=['John','Ram','Siva','Priyanka','Meera','Senior Akka'],tests=['A　Walk','B　Gesture','C　Drink tea','D　Sit down']
+let who=0,what=0
+const v=document.querySelector('video')
+function update(){
+ for(const [root,options,selected] of [[actors,names,who],[moves,tests,what]]){
+ root.replaceChildren(...options.map((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=name;b.setAttribute('aria-pressed',selected===i)
+ b.onclick=()=>{if(root===actors)who=i;else what=i;update();v.play()}
+ return b
+ }))
+ }
+ document.querySelector('a').href=v.src=names[who].split(' ')[0]+'-'+tests[what][0]+'.mp4'
+ label.textContent=names[who]+' · 5 seconds · 720p · 30 fps · Silent study'
+}
+update()
+</script></html>

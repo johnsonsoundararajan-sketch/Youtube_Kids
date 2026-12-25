@@ -1,0 +1,42 @@
+{
+  id: '935a5fee-b909-4e89-b30f-63ab0fdf4e6c',
+  loudness: '-14.0',
+  streams: [
+    {
+      codec_name: 'h264',
+      width: 1920,
+      height: 1080,
+      r_frame_rate: '30/1',
+      duration: '30.000000',
+      nb_frames: '900',
+      side_data_list: [Array]
+    },
+    {
+      codec_name: 'aac',
+      r_frame_rate: '0/0',
+      duration: '30.000000',
+      nb_frames: '1408'
+    }
+  ],
+  voice: 'Piper ValluvarNeural',
+  gestures: [
+    'Question',
+    'Count',
+    'Rest',
+    'Count',
+    'Point',
+    'Open palm',
+    'Count',
+    'Conclusion'
+  ],
+  pacing: {
+    spokenSeconds: 24.3,
+    coverage: 0.81,
+    maxSilence: 0.8533333333333322
+  },
+  lagMs: [
+    0, 0, 0, 0,
+    0, 0, 0, 0
+  ],
+  assets: [ 'cloud', 'shelves', 'plant' ]
+}

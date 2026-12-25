@@ -1,0 +1,22 @@
+bc3f3453-765a-450e-b8a5-79d7824b5d7e
+Synchronizing lip movements 
+Animating characters 
+Rendering scenes 1 of 8
+Merging video and audio 
+node:internal/deps/undici/undici:13484
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:13484:13
+    at async api (file:///C:/Users/johns/OneDrive/Documents/Mr.John/Youtube/Skill%20Based%20AI%20video%20Generator/board-test.mjs:3:36)
+    at async file:///C:/Users/johns/OneDrive/Documents/Mr.John/Youtube/Skill%20Based%20AI%20video%20Generator/board-test.mjs:11:21 {
+  [cause]: Error: read ECONNRESET
+      at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}
+
+Node.js v22.12.0

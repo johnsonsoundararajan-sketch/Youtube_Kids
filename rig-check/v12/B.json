@@ -1,0 +1,280 @@
+{
+  "bike": {
+    "id": "bike",
+    "category": "vehicles",
+    "source": "https://www.svgrepo.com/svg/275462/motorbike-motorcycle",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      511.99,
+      511.99
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/vehicles/bike.svg",
+    "sha256": "5880cbe13f891947dd67da8bbdc4913577be751edb5be915d3089f713a9dd693",
+    "name": "bike",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "front": [
+        0.854,
+        0.655
+      ],
+      "rear": [
+        0.146,
+        0.655
+      ]
+    },
+    "original": "/library/vehicles/bike.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "carFront": {
+    "id": "carFront",
+    "category": "vehicles",
+    "source": "https://www.svgrepo.com/svg/278833/car",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      509,
+      509
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/vehicles/carFront.svg",
+    "sha256": "ecd797dd09f5feed928c9e315db385ea0939b87bab4ee0aadcf642183062e380",
+    "name": "car Front",
+    "adapt": "Removed backdrop disc",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/vehicles/car.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "cloud": {
+    "id": "cloud",
+    "category": "effects",
+    "source": "https://www.svgrepo.com/svg/178069/cloudy-sky",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      432.056,
+      432.056
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/effects/cloud.svg",
+    "sha256": "846a7478c4d7e01b231365f5e0d333321416bdb34d13b11f721f29f07d7f359d",
+    "name": "cloud",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/effects/cloud.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "grocery": {
+    "id": "grocery",
+    "category": "shops",
+    "source": "https://www.svgrepo.com/svg/224190/store-groceries",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512.001,
+      512.001
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/shops/grocery.svg",
+    "sha256": "100a105b798debdc61c8c963479bb9bcbd558c0034677818194e370de4cf2810",
+    "name": "grocery",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/shops/grocery.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "lamp": {
+    "id": "lamp",
+    "category": "buildings",
+    "source": "https://www.svgrepo.com/svg/273302/streetlight",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/buildings/lamp.svg",
+    "sha256": "a7d3c7cf6edd982a866ec2d15f0781ab8c087ea40ea057501145e603907c417f",
+    "name": "lamp",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/buildings/lamp.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "road": {
+    "id": "road",
+    "category": "backgrounds",
+    "source": "https://www.svgrepo.com/svg/224098/road",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/backgrounds/road.svg",
+    "sha256": "d096f74ab82388909a736e84937fe155cfa2499055603e7a16c7896ee374db6d",
+    "name": "road",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/backgrounds/road.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "signal": {
+    "id": "signal",
+    "category": "buildings",
+    "source": "https://www.svgrepo.com/svg/302164/traffic-light",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/buildings/signal.svg",
+    "sha256": "e4921eb89f204251e04bfa4e120a702805b557a8c7a08250c9d9ddf3fcd9040f",
+    "name": "signal",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/buildings/signal.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "store": {
+    "id": "store",
+    "category": "shops",
+    "source": "https://www.svgrepo.com/svg/250308/shop-store",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/shops/store.svg",
+    "sha256": "a7870f0e25735b675258c6ca8a57ede943aba88ec7cffd1a00c93eb761430fc9",
+    "name": "store",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/shops/store.svg",
+    "scenes": [
+      "B"
+    ]
+  },
+  "tower": {
+    "id": "tower",
+    "category": "buildings",
+    "source": "https://www.svgrepo.com/svg/246725/cityscape-town",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      503.467,
+      503.467
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/buildings/tower.svg",
+    "sha256": "c6e18029659563344b7865651abff0ee745c390491ce5bbd004ea0af53699f23",
+    "name": "tower",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/buildings/tower.svg",
+    "scenes": [
+      "B"
+    ]
+  }
+}

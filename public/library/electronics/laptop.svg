@@ -1,0 +1,14 @@
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+	 viewBox="0 0 512 512" xml:space="preserve">
+<path style="fill:#616064;" d="M473.6,390.4V148.48c0-28.984-23.496-52.48-52.48-52.48H90.88c-28.984,0-52.48,23.496-52.48,52.48
+	V390.4H473.6z"/>
+<path d="M256,390.4V96H90.88c-28.984,0-52.48,23.496-52.48,52.48V390.4H256z"/>
+<rect x="76.8" y="147.2" style="fill:#00D7DF;" width="358.4" height="243.2"/>
+<rect x="76.8" y="147.2" style="fill:#00A1A7;" width="179.2" height="243.2"/>
+<g>
+	<polygon style="fill:#FFFFFF;" points="300.8,249.6 269.419,296.671 224,224 160,326.4 352,326.4 	"/>
+	<circle style="fill:#FFFFFF;" cx="281.6" cy="204.8" r="19.2"/>
+</g>
+<rect y="364.8" style="fill:#DEDDE0;" width="512" height="51.2"/>
+<rect y="364.8" style="fill:#BDBCC1;" width="256" height="51.2"/>
+</svg>

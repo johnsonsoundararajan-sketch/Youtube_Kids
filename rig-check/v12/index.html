@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><title>Triple Circuit · Artwork</title>
+<style>body{background:#122325;color:#edebdb;font:16px system-ui;margin:4%}a,b{color:#80debe}main,nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px}article{background:#203437;border-radius:12px;padding:18px;line-height:1.6}img{width:100%;height:155px;object-fit:contain;background:#e9e2cc;border-radius:6px}small{display:block;color:#c0ced2}video{width:100%}nav{margin-bottom:30px}h2{margin:8px 0}</style>
+<small>TRIPLE CIRCUIT / DEVELOPER</small><h1>Artwork inspection</h1><nav></nav><main></main>
+<script type=module>
+const read=async url=>(await fetch(url,{cache:'no-store'})).json()
+const usage=await read('usage.json')
+for(const [key,{location}] of Object.entries(usage))document.querySelector('nav').insertAdjacentHTML('beforeend','<div>'+key+' · '+location+'<video controls src="'+key+'.mp4"></video></div>')
+const id=new URLSearchParams(location.search).get('id')
+if(id){
+ const result=await fetch('/review',{method:'POST',body:JSON.stringify({id})})
+ const data=await result.json()
+ if(!data.plan?.library)document.querySelector('h1').textContent='No verified V12 manifest for this generation'
+ else for(const scene of data.plan.lines)usage[scene.sceneId]={location:scene.location,used:scene.assets}
+}
+const registry=await read('/library/registry.json')
+for(const [id,a] of Object.entries(registry)){
+const card=document.createElement('article'),scenes=Object.entries(usage).filter(([k,s])=>s.used.includes(id)).map(([k,s])=>k+' '+s.location)
+card.innerHTML='<img><small>'+a.category+'</small><h2>'+a.name+'</h2><b>Checking</b><br>'+(a.source.startsWith('https:')?'<a href="'+a.source+'">SVG Repo</a>':'Triple Circuit')+' · '+a.license+'<small>Tests — '+(scenes.join(', ')||'unused')+'</small><small>public'+a.path+'</small>'
+document.querySelector('main').append(card)
+const im=card.querySelector('img'),status=card.querySelector('b')
+;(async()=>{try{const res=await fetch(a.path,{cache:'no-store'}),data=await res.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('')
+if(hash!==a.sha256)throw Error()
+im.src=a.path;await im.decode();status.textContent='Loaded · verified'}catch{status.textContent='Missing or changed'}})()
+}
+</script>

@@ -1,0 +1,300 @@
+{
+  "biscuit": {
+    "id": "biscuit",
+    "category": "food",
+    "source": "https://www.svgrepo.com/svg/155602/cookie",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/food/biscuit.svg",
+    "sha256": "e0fd5fb5d7e80e821a446cd6355be9a679f01a91be292a5d9d4bc48eaa9722f6",
+    "name": "biscuit",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/food/biscuit.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "chai": {
+    "id": "chai",
+    "name": "chai",
+    "category": "shops",
+    "source": "project:public/art/chai.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/shops/chai.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "c1e4b00136d74274bf6458b67841582cd83a44859b3a9ba5dff58c2b4252b0ab",
+    "original": "/art/chai.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "chair": {
+    "id": "chair",
+    "category": "furniture",
+    "source": "https://www.svgrepo.com/svg/208017/chair",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/furniture/chair.svg",
+    "sha256": "a2c4be3859432ff18ff28d4aa7620ccc2cdb28d56a03a084a21dc888055a2f98",
+    "name": "chair",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "seat": [
+        0.5,
+        0.57
+      ]
+    },
+    "original": "/library/furniture/chair.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "fan": {
+    "id": "fan",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/300080/fan",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/fan.svg",
+    "sha256": "b428e3f6a9438d7a1fbbe62a500059f1401d2b3b1ca3f2f5dd3cacbcf5613d95",
+    "name": "fan",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "axle": [
+        0.5,
+        0.348
+      ]
+    },
+    "original": "/library/household/fan.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "jar": {
+    "id": "jar",
+    "name": "jar",
+    "category": "food",
+    "source": "project:public/art/jar.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/food/jar.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      154,
+      214
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "8e7302b3104e60ea360fb80d51292a3e743b46e0ef4be1cccdfb387a7f29c207",
+    "original": "/art/jar.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "kettle": {
+    "id": "kettle",
+    "category": "drinks",
+    "source": "https://www.svgrepo.com/svg/229199/kettle-teapot",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/drinks/kettle.svg",
+    "sha256": "9000f0dc4168cd93bed7a0a08d6269a34a79b4829aa1b2ba4632fd40adf9562d",
+    "name": "kettle",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "handle": [
+        0.48,
+        0.17
+      ],
+      "spout": [
+        0.98,
+        0.45
+      ]
+    },
+    "original": "/library/drinks/kettle.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "plant": {
+    "id": "plant",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/228579/plant-pot",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/plant.svg",
+    "sha256": "b71fb32ded65293ccf1b7dc984bcb0391896b25e8bcd8a3b37f49cf8798c6525",
+    "name": "plant",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/plant.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "tableTop": {
+    "id": "tableTop",
+    "category": "furniture",
+    "source": "https://www.svgrepo.com/svg/276722/desk-table",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      278
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/furniture/tableTop.svg",
+    "sha256": "e6612371636c3584d4949fd3678ac4907e59522f1e12859cb0dd663b3902fcd6",
+    "name": "table Top",
+    "adapt": "Isolated wooden table and adjusted viewBox",
+    "anchors": {
+      "surface": [
+        0.5,
+        0.05
+      ]
+    },
+    "original": "/library/furniture/worktable.svg",
+    "scenes": [
+      "A"
+    ]
+  },
+  "teaGlass": {
+    "id": "teaGlass",
+    "category": "drinks",
+    "source": "https://www.svgrepo.com/svg/244727/glass-of-water",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      112,
+      152
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/drinks/teaGlass.svg",
+    "sha256": "197d5ae7de728b33754d36331a0b271b9e7eceb8c5bcd89c8376315fbdc1941e",
+    "name": "tea Glass",
+    "adapt": "Recoloured water to tea and added rim and reflection from project glass",
+    "anchors": {
+      "rim": [
+        0.5,
+        0.05
+      ],
+      "grip": [
+        0.77,
+        0.52
+      ]
+    },
+    "original": "/library/drinks/glass.svg",
+    "scenes": [
+      "A"
+    ]
+  }
+}

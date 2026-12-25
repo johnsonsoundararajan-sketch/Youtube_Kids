@@ -1,0 +1,64 @@
+{
+  "shops/store": [
+    "250308/shop-store",
+    "219517/shop-store",
+    "210831/store-shop",
+    "155950/shop"
+  ],
+  "drinks/glass": [
+    "418170/tea-drink-glass",
+    "244727/glass-of-water",
+    "227386/glass-of-water-drink",
+    "189303/beverage-glass"
+  ],
+  "furniture/dining": [
+    "36708/table",
+    "428386/table",
+    "191751/desk",
+    "245652/desk"
+  ],
+  "nature/flowers": [
+    "136402/flowers",
+    "56289/bunch-of-flowers",
+    "247031/bouquet-flowers"
+  ],
+  "nature/plant": [
+    "228579/plant-pot",
+    "169235/garden-plant-in-a-pot",
+    "287566/plant-pot-plant"
+  ],
+  "food/biscuit": [
+    "280835/biscuit-cookie",
+    "155602/cookie",
+    "213216/cookie"
+  ],
+  "household/door": [
+    "281468/open-door-doorway",
+    "166499/doors-open",
+    "360351/door"
+  ],
+  "electronics/computer": [
+    "259544/computer-desktop",
+    "259540/desktop",
+    "163616/desktop-computer"
+  ],
+  "buildings/signal": [
+    "266883/traffic-light",
+    "201264/traffic-light",
+    "286626/trafficlight"
+  ],
+  "backgrounds/road": [
+    "273530/road-highway",
+    "224098/road",
+    "225965/road-way"
+  ],
+  "vehicles/motorcycle": [
+    "91402/motorcycle",
+    "48795/motorcycle",
+    "137787/motorcycle"
+  ],
+  "buildings/skyline": [
+    "195414/cityscape-town",
+    "187174/cityscape-city"
+  ]
+}

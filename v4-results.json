@@ -1,0 +1,20 @@
+{
+  "ids": [
+    "91bcc0c3-1235-4ec5-b413-5f7b828cfb3a"
+  ],
+  "hashes": [
+    [
+      "694d0139631f7b46fc92f98a122bb6e57238a09685c26f0bf2ca0b9cff8538a5",
+      "2b84103e3371568051b4c0b5e37565b64daf87a3dc794773d937374f49d42a67"
+    ]
+  ],
+  "errors": [],
+  "checks": [
+    "cancel resets preview",
+    "MP4 playback and seeking",
+    "download matches encoded bytes",
+    "upload preview",
+    "changed dialogue clears take",
+    "missing speech blocked"
+  ]
+}

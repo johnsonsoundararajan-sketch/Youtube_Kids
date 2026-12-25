@@ -1,0 +1,8 @@
+file:///C:/Users/johns/OneDrive/Documents/Mr.John/Youtube/Skill%20Based%20AI%20video%20Generator/v4-ui.mjs:18
+if(!await p.locator('.reading').count())throw Error(await p.locator('aside').innerText())
+                                              ^
+
+Error: fetch failedDismiss
+    at file:///C:/Users/johns/OneDrive/Documents/Mr.John/Youtube/Skill%20Based%20AI%20video%20Generator/v4-ui.mjs:18:47
+
+Node.js v22.12.0

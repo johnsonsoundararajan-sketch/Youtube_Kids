@@ -1,0 +1,24 @@
+
+> skill-based-ai-video-generator@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 861 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               0.33 kB │ gzip:   0.24 kB
+dist/assets/index-QehaGMEb.css                3.17 kB │ gzip:   1.33 kB
+dist/assets/CanvasPool-DK0pllkd.js            2.75 kB │ gzip:   1.20 kB
+dist/assets/canvasUtils-Cb8CtR_a.js           6.15 kB │ gzip:   1.91 kB
+dist/assets/getTexelRangeBoxes-D8ziS3zf.js   11.64 kB │ gzip:   3.07 kB
+dist/assets/webworkerAll-CH2xNVp1.js         16.33 kB │ gzip:   5.11 kB
+dist/assets/CanvasRenderer-CmdSW1Zb.js       18.55 kB │ gzip:   6.22 kB
+dist/assets/browserAll-DN64Ra3A.js           44.53 kB │ gzip:  11.62 kB
+dist/assets/RenderTargetSystem-B4vY_utU.js   55.42 kB │ gzip:  15.30 kB
+dist/assets/WebGPURenderer-DFh8yib1.js       62.86 kB │ gzip:  18.09 kB
+dist/assets/WebGLRenderer-DA6sbt9Z.js        78.14 kB │ gzip:  21.44 kB
+dist/assets/index-Bv24ft6_.js               250.99 kB │ gzip:  80.29 kB
+dist/assets/board-BMT7vgNc.js               332.17 kB │ gzip: 103.19 kB
+dist/assets/stage-KvPf3LK5.js               413.38 kB │ gzip: 144.61 kB
+✓ built in 11.40s

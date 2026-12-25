@@ -1,0 +1,218 @@
+[
+  {
+    "name": "John",
+    "k": "A",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 10.59,
+    "wrist": 19.37,
+    "heel": 11.86
+  },
+  {
+    "name": "John",
+    "k": "B",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 1.43,
+    "wrist": 12.08,
+    "heel": 0
+  },
+  {
+    "name": "John",
+    "k": "C",
+    "planted": 0,
+    "grip": 1.19,
+    "elbow": 3.69,
+    "wrist": 8.81,
+    "heel": 0
+  },
+  {
+    "name": "John",
+    "k": "D",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 8.68,
+    "wrist": 14.88,
+    "heel": 9.87
+  },
+  {
+    "name": "Ram",
+    "k": "A",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 12.1,
+    "wrist": 19.18,
+    "heel": 13.78
+  },
+  {
+    "name": "Ram",
+    "k": "B",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 1.7,
+    "wrist": 10.27,
+    "heel": 0
+  },
+  {
+    "name": "Ram",
+    "k": "C",
+    "planted": 0,
+    "grip": 1.71,
+    "elbow": 8.42,
+    "wrist": 9.35,
+    "heel": 0
+  },
+  {
+    "name": "Ram",
+    "k": "D",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 15,
+    "wrist": 14.53,
+    "heel": 11.47
+  },
+  {
+    "name": "Siva",
+    "k": "A",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 10.11,
+    "wrist": 19.05,
+    "heel": 11.68
+  },
+  {
+    "name": "Siva",
+    "k": "B",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 1.4,
+    "wrist": 12.64,
+    "heel": 0
+  },
+  {
+    "name": "Siva",
+    "k": "C",
+    "planted": 0,
+    "grip": 1.91,
+    "elbow": 3.7,
+    "wrist": 8.58,
+    "heel": 0
+  },
+  {
+    "name": "Siva",
+    "k": "D",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 9.7,
+    "wrist": 14.61,
+    "heel": 9.72
+  },
+  {
+    "name": "Priyanka",
+    "k": "A",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 8.34,
+    "wrist": 15.71,
+    "heel": 8.23
+  },
+  {
+    "name": "Priyanka",
+    "k": "B",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 1.55,
+    "wrist": 10.99,
+    "heel": 0
+  },
+  {
+    "name": "Priyanka",
+    "k": "C",
+    "planted": 0,
+    "grip": 1.49,
+    "elbow": 3.78,
+    "wrist": 7.75,
+    "heel": 0
+  },
+  {
+    "name": "Priyanka",
+    "k": "D",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 11.22,
+    "wrist": 13.88,
+    "heel": 10.21
+  },
+  {
+    "name": "Meera",
+    "k": "A",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 7.89,
+    "wrist": 15.58,
+    "heel": 7.01
+  },
+  {
+    "name": "Meera",
+    "k": "B",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 1.31,
+    "wrist": 10.67,
+    "heel": 0
+  },
+  {
+    "name": "Meera",
+    "k": "C",
+    "planted": 0,
+    "grip": 1.18,
+    "elbow": 3.3,
+    "wrist": 7.49,
+    "heel": 0
+  },
+  {
+    "name": "Meera",
+    "k": "D",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 12.3,
+    "wrist": 13.65,
+    "heel": 8.7
+  },
+  {
+    "name": "Senior",
+    "k": "A",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 7.77,
+    "wrist": 17.26,
+    "heel": 7.79
+  },
+  {
+    "name": "Senior",
+    "k": "B",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 1.41,
+    "wrist": 13.43,
+    "heel": 0
+  },
+  {
+    "name": "Senior",
+    "k": "C",
+    "planted": 0,
+    "grip": 2.32,
+    "elbow": 3.68,
+    "wrist": 7.75,
+    "heel": 0
+  },
+  {
+    "name": "Senior",
+    "k": "D",
+    "planted": 0,
+    "grip": 0,
+    "elbow": 10.94,
+    "wrist": 15.03,
+    "heel": 9.66
+  }
+]

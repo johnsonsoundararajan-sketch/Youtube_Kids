@@ -1,0 +1,2435 @@
+[
+  {
+    "repo": "jjk",
+    "f": ".env.example",
+    "bytes": 778,
+    "sha": "6f7812ae0f98397bacd25d86c804c26ee06ee75696e4526a27118e4d95c74392",
+    "features": [
+      "upload",
+      "oauth",
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": ".gitignore",
+    "bytes": 71,
+    "sha": "26bb37dfe79f5407682cfed35ee773f148b39197ed179cc0576a1416e6e1ba2c",
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "README.md",
+    "bytes": 6,
+    "sha": "7df930de875f1983901076eb2cf6f4169334751fdb21bac6dfef3f0afe822c21",
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "bun.lock",
+    "bytes": 146283,
+    "sha": "0986a61a45f86e646d7b232498c7b824ed4c2ad5f351015a830ba59f80d2ad56",
+    "features": [
+      "schedule",
+      "metadata",
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "components.json",
+    "bytes": 352,
+    "sha": "71f90241638eddc8d6db903dd3bd21d9223db3069e34b0c2d84b9d60603934a4",
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "eslint.config.js",
+    "bytes": 228,
+    "sha": "6017592b1eb914cabad584066f82ca2577e9b41e625e5d33390b9fbc5d4fbdb9",
+    "defs": [],
+    "imports": [
+      "@firebase/eslint-plugin-security-rules"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "favicon.ico",
+    "bytes": 153894,
+    "sha": "264d5ab1427158d5544f3feb35f5b7c06de9f9ca07950c292160306d9f6e6f12"
+  },
+  {
+    "repo": "jjk",
+    "f": "firebase-applet-config.json",
+    "bytes": 556,
+    "sha": "6ae2684f69b5bd5eae697073ac1e0d03969c9d0ea5bd9b09c8647a0cd44e64fe",
+    "features": [
+      "oauth"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "firebase-blueprint.json",
+    "bytes": 24898,
+    "sha": "5af0d07047ab2eee46c61e2354226c1215333efde3bd33ede7b07651e4b63f98",
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "firestore.rules",
+    "bytes": 44680,
+    "sha": "87205015756fed3cea3aa4254c81d4e67c072686fade03e91fb2696b1b7e696d",
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "firestore.rules.test.ts",
+    "bytes": 4333,
+    "sha": "525b683c4a6e06161a9f4a63c2c04b5257c8673614d8c2376e2a3b366744da2b",
+    "defs": [],
+    "imports": [],
+    "features": [
+      "upload",
+      "oauth",
+      "metadata",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "index.html",
+    "bytes": 1515,
+    "sha": "b55254de34405c9f84017f9f7f0397d1808387cecfd1eb7658b977180b38c7c2",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "metadata.json",
+    "bytes": 251,
+    "sha": "7e45397b9fc3b5ff36ac0c1f1e640dfce17941462dcbcebe90d944937816eab5",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "package.json",
+    "bytes": 1546,
+    "sha": "cf9a4721b2e0d87c7bf1f4abc54ece5be78a4a5469feb532a014cf9e7348c3ba",
+    "features": [
+      "review",
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Aari_Character_ffbff61f.png",
+    "bytes": 1895025,
+    "sha": "ffbff61fd60257adb27b4fb9248d08c5e03af36a7c982bc752e6198ad4921c3b"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Gemini_Generated_Image_bvsnbybvsnbybvsn_-_Copy_c441f9ce.png",
+    "bytes": 1137072,
+    "sha": "c441f9ce2daf47ce71dc3718f096f86e1bf52f9a9dff54333eb4a5fab5f193af"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/JK__2__49b9e01b.png",
+    "bytes": 1590161,
+    "sha": "49b9e01b837ef1d6722a9df0a0ff8221922b73bc9ff2e9bd4a47d02841f24c23"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/J__2__1e188ffb.png",
+    "bytes": 1498228,
+    "sha": "1e188ffbdd88fe477971dd74ce7f47223a4d4be76bbc8861a2f2b2313270f428"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Meera_Characters_8ab63776.png",
+    "bytes": 2232929,
+    "sha": "8ab63776f87cfcdf2a2d1aaa74141dace9ea94e324088c17701008d825259115"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Priyanka_Character_8748583b.png",
+    "bytes": 2224838,
+    "sha": "8748583be49a0a96292a73ca629650ade194770c3361c57de9be72e6aef60a79"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Ram_character_3c9fd0a3.png",
+    "bytes": 4224071,
+    "sha": "3c9fd0a3e7f5cddafb39928bb9f31a609eca3232e719c9e3c6f0c7adab0b3111"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/SKILL_401bfd8c.md",
+    "bytes": 9940,
+    "sha": "4e10275975e673b7eafe4d0a971a85cf83df4b7cdf7397205b0c4ff4f3438308",
+    "features": [
+      "upload",
+      "duration",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Senior_Crush_Character_d42b7a5a.png",
+    "bytes": 1969658,
+    "sha": "d42b7a5ac1d1462baea9823bf0a02cf0aedc6fe2f61ff7dc57f03f277acb75ef"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Siva_Character_aa956643.png",
+    "bytes": 1833592,
+    "sha": "aa956643d14685ad3be3cc43ccb2476f7002ee76baf4817c43921c6acb99b33a"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/Siva_Characters_8effd08a.png",
+    "bytes": 1896367,
+    "sha": "8effd08a8e6caef0c96883b74efc04027cf8db7bc4985ca8d93855f0423b7a73"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_03e98e7e.png",
+    "bytes": 51464,
+    "sha": "03e98e7e8851c5dbf32f9e23fd533382e10af475df96da502595689b5e3978b9"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_04a29ab4.png",
+    "bytes": 293749,
+    "sha": "04a29ab4b2abe849a5521285d933208666b906d0cee27ab220fe30f6aea24c1e"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_170b5ff9.png",
+    "bytes": 98015,
+    "sha": "170b5ff95e2acaec172815bcc220c8a4e7a4c2522e8a95eab2f0cb0979016213"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_19fb9a6c.png",
+    "bytes": 87729,
+    "sha": "19fb9a6ca7e9490eb9c425a0575e686a3ae852ccfebae17b82bf70563cf815dd"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_1f654789.png",
+    "bytes": 16970,
+    "sha": "1f65478953a1197efa869102af6e763c2a0d84505cb59a9b61493c0494a66cc1"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_1fbdf423.png",
+    "bytes": 12877,
+    "sha": "1fbdf423246a3d87acc4d0bbf64e25bc3aeade668f9e6cccceb96f5734439cea"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_29f6617e.png",
+    "bytes": 131703,
+    "sha": "29f6617e840f9d46cb48b2f87af3f24298a376cec18dbf6bb697ce7546466723"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_39d11d3b.png",
+    "bytes": 268620,
+    "sha": "39d11d3b18e8eb5678437893799c36d7912444e4516cb5b438b8ea883dc4798a"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_3cdb994e.png",
+    "bytes": 75653,
+    "sha": "3cdb994e594183e154f75fe7fdd35850c45569ce808a8a0cfc71339c8be536cd"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_49d1dd2c.png",
+    "bytes": 37312,
+    "sha": "49d1dd2c22bdf8467d47d685d4c5a8d75351f65840433f6d6632943675a20b6b"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_4f521157.png",
+    "bytes": 97009,
+    "sha": "4f5211579bda1adb8143b9f694c6d5958d303be98b0e0c8592d94227a7647fb1"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_4f6dac6b.png",
+    "bytes": 8752,
+    "sha": "4f6dac6bae89ba8bb156ee340ad94b15e3cbccf305ab5ea6f8e2dbc873cf8617"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_5ee7e62a.png",
+    "bytes": 42036,
+    "sha": "5ee7e62aeaa4feedf5b47793c0679ed8c1571b6f08c925c3cfa416d42df1f17b"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_732ca04e.png",
+    "bytes": 8965,
+    "sha": "732ca04e7de185cbad552c5099f36599f0578aa5a47a0c90bf9fd64c2054ebaa"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_8371ffd0.png",
+    "bytes": 672100,
+    "sha": "8371ffd00693156fd835f183371595c183e24cc4655eb8276db8aeccff806a51"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_903f1fab.png",
+    "bytes": 9697,
+    "sha": "903f1fab6dcd606cfab0bf58fda4f9c38edbba95012efd6e6a4d9e69e7587e92"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_91db8912.png",
+    "bytes": 57445,
+    "sha": "91db891296490ad109a4c89995104e4f13cbb1851beb52bb194afcdfc5251938"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_96976764.png",
+    "bytes": 63361,
+    "sha": "96976764097971964fa2ebd887adf6faa9a7bd2a1c0b2ac5eef82c2e1d54ee93"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_9a4dba06.png",
+    "bytes": 27667,
+    "sha": "9a4dba0661ca638cec76a02f786641945c86e50d73b7e46a9aeb9b7a650b00e7"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_9efbfa59.png",
+    "bytes": 64902,
+    "sha": "9efbfa592dfc97b066b0a95105465381ec35190c3a05c61e90001c3a49230ca4"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_a1f1ad02.png",
+    "bytes": 74395,
+    "sha": "a1f1ad02350cdff47672957e33cb23a9496a1d1a8fa9cd66867145a6f84bf270"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_b43a538c.png",
+    "bytes": 143784,
+    "sha": "b43a538c72dbf3e73b4f8ddde4643d251084806bd2f260f0cb34250d790e7a1d"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/assets/aistudio/image_fea71e58.png",
+    "bytes": 21885,
+    "sha": "fea71e58bd4db59b583f71c2aad1b4839b77134ab0fe18c59b8f8199ec909494"
+  },
+  {
+    "repo": "jjk",
+    "f": "public/favicon.ico",
+    "bytes": 153894,
+    "sha": "264d5ab1427158d5544f3feb35f5b7c06de9f9ca07950c292160306d9f6e6f12"
+  },
+  {
+    "repo": "jjk",
+    "f": "security_spec.md",
+    "bytes": 3477,
+    "sha": "97a1888b4e79aae5a373e07a6e012713ecd2c371e8af2a433db3ed62d1be78aa",
+    "features": [
+      "schedule",
+      "upload",
+      "oauth",
+      "metadata",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server.ts",
+    "bytes": 109456,
+    "sha": "e33242bc14cb34bedddcf2adbf7ee8f49f808d0754893d283a7ee6e8a8b491ce",
+    "defs": [
+      "getAuthModule",
+      "getGeminiModule",
+      "getMediaModule",
+      "getYouTubeModule",
+      "getShortsModule",
+      "getMemesModule",
+      "getComedyEngineModule",
+      "getCustomMediaModule",
+      "getCustomAnalysisModule",
+      "getCustomStoryEngineModule",
+      "getCustomPipelineModule",
+      "getMulterLib",
+      "requireAuth",
+      "createScopedDiskStorage",
+      "getSingleUploadMiddleware",
+      "getMemoryImageUploadMiddleware",
+      "lazyMulterSingle",
+      "isValidUploadUuid",
+      "persistChunkSessionMeta",
+      "getOrRecoverChunkSession",
+      "cleanupChunkSession",
+      "pruneExpiredChunkSessions",
+      "parseSingleByteRange",
+      "pipeFileStream",
+      "finalizeAndProbeSceneVideo",
+      "oauthCallbackHandler",
+      "getCustomUploadMiddleware",
+      "pruneExpiredCustomRefSessions",
+      "parseCliFlag",
+      "startServer"
+    ],
+    "imports": [
+      "dotenv/config",
+      "node:crypto",
+      "node:fs",
+      "node:http",
+      "node:path",
+      "express",
+      "multer",
+      "zod",
+      "./server/auth.ts",
+      "./server/config.ts"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/auth.ts",
+    "bytes": 2199,
+    "sha": "26303857e6cc5b2e04030efa42999f5e32f28718d3c175269481f18d0bda8d22",
+    "defs": [
+      "verifyFirebaseIdToken",
+      "requireAuth"
+    ],
+    "imports": [
+      "express",
+      "jose",
+      "./config.ts"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "server/characters.ts",
+    "bytes": 15534,
+    "sha": "33bb7508e3711044e4761900741fc6abc8f6041867e6682b395d1e9cde81f964",
+    "defs": [
+      "normalizeCharCode",
+      "getCanonicalCharacter",
+      "resolveCastProfiles",
+      "formatVoiceForLanguage",
+      "buildCharacterPromptBlock",
+      "buildVoicesSummary",
+      "getUnselectedNames"
+    ],
+    "imports": [],
+    "features": [
+      "prompt",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/comedyEngine.ts",
+    "bytes": 80339,
+    "sha": "fcce5ad90a0f4ea556c905dbbd4dc12c4b0c4b0b6e3361b5685eb5c424a59e33",
+    "defs": [
+      "loadSkill",
+      "getLoadedSkillsMetadata",
+      "getAiClient",
+      "isGeminiRetryable",
+      "callComedyJson",
+      "clampStr",
+      "clampNum",
+      "clampStrArray",
+      "resolveAspectRatioForFormat",
+      "getFormatSpec",
+      "resolveEffectiveCategories",
+      "buildCollegeSafetyRule",
+      "formatCompleteEnvironmentDescription",
+      "normalizeEnvironments",
+      "build17FieldFlowPrompt",
+      "normalizeScenes",
+      "buildValidationReport",
+      "rebuildPromptsForStory",
+      "normalizeBeats",
+      "buildLanguageDirective",
+      "generateComedyConcepts",
+      "developComedyStory",
+      "normalizeRubric",
+      "scoreStoryOnce",
+      "rewriteWeakStory",
+      "reviewAndImproveComedyStory",
+      "transformComedyScript",
+      "runContinuityCheckForStory"
+    ],
+    "imports": [
+      "node:fs",
+      "node:path",
+      "@google/genai",
+      "./characters.ts",
+      "./config.ts",
+      "./providers.ts",
+      "./continuity.ts",
+      "./flowPolicy.ts"
+    ],
+    "features": [
+      "duration",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/config.ts",
+    "bytes": 6558,
+    "sha": "81162e3b6f00c81f17bd5fef602cf1a4c0dbfe79bda031adccce82a440ec41f8",
+    "defs": [
+      "ensureStorageDirs",
+      "safeResolve",
+      "isSafeId",
+      "isSafeFilename",
+      "getOrCreateLocalFallbackKey",
+      "getEncryptionKey",
+      "encryptText",
+      "decryptText",
+      "getSigningSecret",
+      "signPayload",
+      "verifySignedPayload",
+      "createSignedMediaUrl",
+      "getAppBaseUrl",
+      "loadFirebaseProjectId"
+    ],
+    "imports": [
+      "node:crypto",
+      "node:fs",
+      "node:path"
+    ],
+    "features": [
+      "oauth"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/continuity.ts",
+    "bytes": 23341,
+    "sha": "6618a424fde8f0b02842bacd4e23475d1aa88b368a58bae98b443dc2e07f6685",
+    "defs": [
+      "loadSceneContinuitySkill",
+      "getAiClient",
+      "callContinuityJson",
+      "toSafeCount",
+      "normalizeStates",
+      "normalizeIssues",
+      "runHeuristicContinuityHints",
+      "finalizeReport",
+      "checkAndRepairStructuredContinuity",
+      "checkAndRepairPlainScriptContinuity"
+    ],
+    "imports": [
+      "node:fs",
+      "node:path",
+      "@google/genai",
+      "./config.ts",
+      "./providers.ts"
+    ],
+    "features": [
+      "duration",
+      "prompt",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/customStory/analysisEngine.ts",
+    "bytes": 16583,
+    "sha": "f8fc2cc9a221a70362f9ac0c20545d0ca062e2545fd23d2f28b5fe0dbd97ddb4",
+    "defs": [
+      "getGeminiClient",
+      "getGeminiV1BetaClient",
+      "isQuotaOrUnavailableError",
+      "generateWithModelFallback",
+      "transcribeAudioFile",
+      "analyzeMemeOrComicImage",
+      "analyzeVideoFrames",
+      "understandReferenceContent"
+    ],
+    "imports": [
+      "node:fs",
+      "@google/genai",
+      "../providers.ts",
+      "./mediaProcessor.ts",
+      "./types.ts"
+    ],
+    "features": [
+      "prompt",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/customStory/mediaProcessor.ts",
+    "bytes": 9492,
+    "sha": "9792d44719e92c231cd40920e7f61e9ae44898368f6a9835d75b514fe5e50801",
+    "defs": [
+      "ensureCustomRefsDir",
+      "createRefWorkDir",
+      "cleanupRefDir",
+      "classifyUploadedFile",
+      "probeMediaFile",
+      "extractAudioFromVideo",
+      "sampleVideoFrames",
+      "normalizeImageMime",
+      "normalizeAudioMime"
+    ],
+    "imports": [
+      "node:child_process",
+      "node:fs",
+      "node:path",
+      "node:util",
+      "../config.ts",
+      "./types.ts"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "metadata"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/customStory/pipeline.ts",
+    "bytes": 6991,
+    "sha": "e1dcede7f29a261253271b29e7a448b1eea388375fa8246f5c99a15a30dcd9c0",
+    "defs": [
+      "runCustomMediaAnalysisPipeline"
+    ],
+    "imports": [
+      "./analysisEngine.ts",
+      "./mediaProcessor.ts",
+      "./types.ts"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/customStory/storyEngine.ts",
+    "bytes": 11835,
+    "sha": "7a27dac958ee22b0589f7295940256a297ddb625ade903b40b5ccb56f41223fe",
+    "defs": [
+      "getGeminiClient",
+      "normalizeLanguageForEngine",
+      "buildLanguageInstruction",
+      "generateCustomStoryConcepts",
+      "developCustomStory",
+      "transformCustomStory",
+      "reviewCustomStory"
+    ],
+    "imports": [
+      "@google/genai",
+      "../characters.ts",
+      "../comedyEngine.ts",
+      "../providers.ts",
+      "./types.ts"
+    ],
+    "features": [
+      "duration",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/customStory/types.ts",
+    "bytes": 3670,
+    "sha": "3f8d557e7a8d86f1763d27085d8b95e780d3f436f22624df1495b0f01172aa53",
+    "defs": [],
+    "imports": [
+      "../characters.ts",
+      "../comedyEngine.ts",
+      "../continuity.ts"
+    ],
+    "features": [
+      "duration",
+      "metadata",
+      "review",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/flowPolicy.ts",
+    "bytes": 7417,
+    "sha": "90dc9340b41a143179871876e8f5cc588505971abb1b116909d8e8b892abde35",
+    "defs": [
+      "sanitizeFlowVisualText",
+      "sanitizeFlowDialogueText",
+      "sanitizeCompleteFlowPrompt"
+    ],
+    "imports": [],
+    "features": [
+      "upload",
+      "prompt",
+      "script",
+      "flow",
+      "veo"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/gemini.ts",
+    "bytes": 77563,
+    "sha": "6203c59eaa120a3b419a71e7ecea296337ac06b6ac7834b61773234407c5d4c8",
+    "defs": [
+      "getAiClient",
+      "getTtsClient",
+      "parseJsonResponse",
+      "formatGeminiError",
+      "withRetry",
+      "normalizeScriptNewlines",
+      "calculateRecommendedSceneCount",
+      "buildJjkTamilComedyRule",
+      "generateStoryScript",
+      "polishScriptDialogue",
+      "sanitizePromptClipDuration",
+      "enforceMandatoryPromptHeader",
+      "generateScenePrompts",
+      "generateYouTubeMetadata",
+      "generateStoryIdea",
+      "buildWavFromPcm16",
+      "ensurePlayableWavOrAudio",
+      "hashTtsKey",
+      "getCachedTts",
+      "setCachedTts",
+      "parseQuotaCooldownMs",
+      "callGeminiTtsModel",
+      "synthesizeVoicePreview"
+    ],
+    "imports": [
+      "node:crypto",
+      "node:fs",
+      "node:path",
+      "@google/genai",
+      "./config.ts",
+      "./providers.ts",
+      "./characters.ts",
+      "./continuity.ts",
+      "./flowPolicy.ts"
+    ],
+    "features": [
+      "duration",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/media.ts",
+    "bytes": 29783,
+    "sha": "d5145afead1aed418dfb380d690a5154ed3d02334f2100b045946213d19a4f30",
+    "defs": [
+      "parseFrameRate",
+      "probeMediaFile",
+      "persistRenderJob",
+      "pruneOldRenderJobs",
+      "isValidRenderJobId",
+      "getRenderJob",
+      "startRenderJob",
+      "updateJob",
+      "runFfmpeg",
+      "escapeConcatPath",
+      "snapDurationToFrames",
+      "normalizeSingleClip",
+      "concatSegmentsDemuxer",
+      "xfadeBatchSegments",
+      "runFfmpegMerge",
+      "deleteStoredFile",
+      "THUMBNAILS_DIR_REF"
+    ],
+    "imports": [
+      "node:child_process",
+      "node:crypto",
+      "node:fs",
+      "node:path",
+      "./config.ts"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/memes.ts",
+    "bytes": 59238,
+    "sha": "0d531979d205af9142e22c7bb039a1cc678a1e224819de44e5bc4060a5931ee1",
+    "defs": [
+      "pickRandom",
+      "normalizeCharacterCode",
+      "countDialogueWords",
+      "countComicWords",
+      "resolveLayoutSpec",
+      "getDefaultStoryPurpose",
+      "getDefaultPanelBeat",
+      "getReferenceImageParts",
+      "getAiClient",
+      "clampText",
+      "pickEnum",
+      "sanitizePropText",
+      "hardTrimToWords",
+      "formatSpeakerLabel",
+      "formatSpeakerBubbleColor",
+      "buildMasterComicPrompt",
+      "buildFallbackReason",
+      "tightenDialogueWithAI",
+      "deterministicTrimPanels",
+      "generateMemeComic"
+    ],
+    "imports": [
+      "node:fs",
+      "node:path",
+      "@google/genai",
+      "./config.ts",
+      "./providers.ts"
+    ],
+    "features": [
+      "upload",
+      "prompt",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/providers.ts",
+    "bytes": 10859,
+    "sha": "4ae6ed09e569e99c51144dd32e9bf12441b338b313b22accab70ff7b54a972d1",
+    "defs": [
+      "getProviderDisplayName",
+      "isProviderBillingOrAuthError",
+      "isProviderFallbackableError",
+      "markProviderCooldown",
+      "getProviderCooldownReason",
+      "clearProviderCooldown",
+      "formatProviderFallbackNotice",
+      "getProviderStatus",
+      "parseLooseJson",
+      "fetchWithTimeout",
+      "callOpenAIJson",
+      "callAnthropicJson",
+      "callOpenAiTts"
+    ],
+    "imports": [],
+    "features": [
+      "prompt"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/shorts.ts",
+    "bytes": 53939,
+    "sha": "0992ef59bff5240e71241efa2e9b905485d28eeea23e8bd45d675f4de00cd378",
+    "defs": [
+      "isShortModelFallbackableError",
+      "buildShortFallbackReason",
+      "getAiClient",
+      "planShortClipWindows",
+      "clampText",
+      "normalizeSceneLock",
+      "resolveDefaultVoicePreset",
+      "formatDialogueBlock",
+      "buildLockedShortVideoPrompt",
+      "getVibeDirection",
+      "pickRandomItem",
+      "generateShortScript",
+      "promoteShortClipToRender",
+      "enhanceShortRender"
+    ],
+    "imports": [
+      "node:child_process",
+      "node:crypto",
+      "node:fs",
+      "@google/genai",
+      "./config.ts",
+      "./media.ts",
+      "./providers.ts",
+      "./characters.ts",
+      "./continuity.ts",
+      "./flowPolicy.ts"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "server/youtube.ts",
+    "bytes": 37029,
+    "sha": "67f6a94605bb3c8a1525d2cc34f6836e991a901b3dff64b44839878548337e40",
+    "defs": [
+      "getTokenVaultPath",
+      "readVault",
+      "writeVault",
+      "isYouTubeOAuthConfigured",
+      "getYouTubeRedirectUri",
+      "buildYouTubeAuthUrl",
+      "normalizeHandle",
+      "fetchConnectedChannel",
+      "handleYouTubeOAuthCallback",
+      "getValidAccessToken",
+      "getYouTubeConnectionStatus",
+      "disconnectYouTubeChannel",
+      "getUploadJob",
+      "startYouTubeResumableUpload",
+      "sanitizeYouTubeText",
+      "sanitizeYouTubeTags",
+      "formatYouTubeApiError",
+      "parseCommittedRangeEnd",
+      "queryResumableUploadOffset",
+      "executeResumableUpload",
+      "checkYouTubeVideoStatus",
+      "publishYouTubeCommunityPost"
+    ],
+    "imports": [
+      "node:crypto",
+      "node:fs",
+      "./config.ts"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "oauth",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/character-intelligence/SKILL.md",
+    "bytes": 2551,
+    "sha": "fc34799a7e306e2ad30f872905596439d2b719dd37ab0cc5f4a9bb5f641bb8bd",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/comedy-engineering/SKILL.md",
+    "bytes": 2123,
+    "sha": "63a78975966cf08e8ae4a20b30e3e932e5bd2097c56f82e054352af5a7aa8717",
+    "features": [
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/references/comedy-techniques.md",
+    "bytes": 1366,
+    "sha": "bbcf23645427377cdeba48d29a674314640471a3c61e1bd9b5654108b2365fae",
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/references/story-examples.md",
+    "bytes": 1604,
+    "sha": "f9dfed72b90871bf70e7581644cf449a7b5ff1bf24e6a709e9f2c3d36bc6aefd",
+    "features": [
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/scene-continuity-checker/SKILL.md",
+    "bytes": 5099,
+    "sha": "c36a633414d56a558f3ae1ebb730b77dc764983318a3c5602b81cfed88e98ac3",
+    "features": [
+      "prompt",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/script-quality-reviewer/SKILL.md",
+    "bytes": 1984,
+    "sha": "fbf70f45d9ccdfcb567df288c9925691def7c61effeeb8d5a165b203ad2b4397",
+    "features": [
+      "review",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/story-development/SKILL.md",
+    "bytes": 1985,
+    "sha": "ac5327b0f640bcbacc982dcdd1159dc2002b81598b494b71e0b85b2d8867af8e",
+    "features": [
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/story-idea-generator/SKILL.md",
+    "bytes": 2387,
+    "sha": "8880da315325ded542c730e0c173f6784d558cc48d58428c90999ae1b7ce7530",
+    "features": [
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "skills/comedy_engine/tamil-dialogue-writer/SKILL.md",
+    "bytes": 2603,
+    "sha": "797334a4d90ac858ffcc15c3ed94f8b46710080d9688f8faf748d65caa5eff87",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/App.tsx",
+    "bytes": 99817,
+    "sha": "1756343e7296992fde12496d3573c664ceec7d661502cb6b6446e8b9281ee4e0",
+    "defs": [
+      "extractErrorMessage",
+      "App",
+      "onMessage",
+      "handleSignIn",
+      "handleSignOut",
+      "handleConnectYouTube",
+      "handleDisconnectYouTube",
+      "patchStoryInState",
+      "runGenerateScriptForStory",
+      "handlePolishScript",
+      "handleCreateStory",
+      "handleSelectStory",
+      "handleSaveScript",
+      "handleApproveScript",
+      "handleGenerateScenes",
+      "handleDeduplicateScenes",
+      "handleAddScene",
+      "handleUpdateScene",
+      "handleDeleteScene",
+      "handleReorderScene",
+      "handleUploadSceneVideo",
+      "handleBatchUploadSceneVideos",
+      "handleDeleteSceneVideo",
+      "handleToggleSceneVideoApproval",
+      "handleApproveAllSceneVideos",
+      "handleUpdateClipControls",
+      "handleStartRender",
+      "handleGenerateMetadata",
+      "handleSaveMetadata",
+      "handleApproveForPublishing",
+      "handleUploadThumbnail",
+      "handleSetThumbnailApproval",
+      "handleSaveSchedule",
+      "handleUploadToYouTube",
+      "handleRefreshVideoStatus",
+      "handleDeleteDraft",
+      "handleSaveProfile",
+      "handleUpdateCharacterVoice"
+    ],
+    "imports": [
+      "react",
+      "firebase/auth",
+      "lucide-react",
+      "sonner",
+      "@/components/GoogleSignInButton",
+      "@/components/StatusText",
+      "@/components/ui/button",
+      "@/components/ui/select",
+      "@/components/views/StudioView",
+      "@/components/views/ScriptScenesView",
+      "@/components/views/VideoEditorView",
+      "@/components/views/MetadataView",
+      "@/components/views/ScheduleView",
+      "@/components/views/HistoryView",
+      "@/components/views/SettingsView",
+      "@/components/views/YouTubeShortsView",
+      "@/components/views/CharacterLibraryView",
+      "@/components/views/ComedyStoryEngineView",
+      "@/components/views/CustomStoryGeneratorView",
+      "@/components/views/MemeGeneratorView",
+      "@/components/views/ApprovalModal",
+      "@/lib/firebase",
+      "@/lib/firestore",
+      "@/lib/api",
+      "@/lib/flowClipRules",
+      "@/lib/sceneDedup",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/AudioSamplePlayer.tsx",
+    "bytes": 9634,
+    "sha": "34d93a56dca23ba9d2cebf055b3fb7c3cda53dadb09c5a10fdb7f886ee603445",
+    "defs": [
+      "stopBrowserSpeech",
+      "AudioSamplePlayer"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "@/lib/api"
+    ],
+    "features": [
+      "review"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/CharacterLightbox.tsx",
+    "bytes": 2048,
+    "sha": "23a4b2bcde635d591535356a001f2448b525bf9e237b49d1479603bf0ebdb181",
+    "defs": [
+      "CharacterLightbox"
+    ],
+    "imports": [
+      "@/components/ui/dialog",
+      "lucide-react"
+    ],
+    "features": [
+      "script",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ErrorBoundary.tsx",
+    "bytes": 3637,
+    "sha": "f2a9f0b246a985e863ce0022d9c64e38470092b53d54f21c6fe0c345cb05e5a5",
+    "defs": [
+      "ErrorBoundary"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "@/components/ui/button",
+      "@/lib/firebase"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/GoogleSignInButton.tsx",
+    "bytes": 4122,
+    "sha": "4773108ca69d034c395c28543aca3d64af21b06c08c912f971c99d37ab1ad9c1",
+    "defs": [
+      "GoogleSignInButton",
+      "StudioLoginGate"
+    ],
+    "imports": [
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ScriptReader.tsx",
+    "bytes": 17378,
+    "sha": "e16501e597aad4dbb2edc81089638bf94477aa35da9bc10e654de0c40a2cb3dc",
+    "defs": [
+      "splitInlineBodyIntoLines",
+      "parseSingleLine",
+      "parseSceneHeader",
+      "parseScreenplay",
+      "speakerStyles",
+      "ScriptReader",
+      "NumberedBeatList"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button"
+    ],
+    "features": [
+      "script",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/StatusText.tsx",
+    "bytes": 1016,
+    "sha": "c33f67cc46dd2c8f4b0c36f0fbab4ae6b0570dabd9b53fc7e8b4bc754362fc4e",
+    "defs": [
+      "StatusText"
+    ],
+    "imports": [
+      "lucide-react",
+      "@/lib/utils"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/studio/CharacterCastSelector.tsx",
+    "bytes": 6350,
+    "sha": "642e0ec4001c9074b8417d2a0c7e47a3bbb587d2187e6a90812f99a4e0a38460",
+    "defs": [],
+    "imports": [
+      "react",
+      "lucide-react",
+      "@/types/studio",
+      "@/components/ui/button",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/ui/controls"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/button.tsx",
+    "bytes": 2186,
+    "sha": "aef476a2003e1f53817d0b5e446db120e33bfa68b5237a8be692dece26f6e976",
+    "defs": [],
+    "imports": [
+      "react",
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "@/lib/utils"
+    ],
+    "features": [
+      "duration"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/card.tsx",
+    "bytes": 2024,
+    "sha": "0991b7f01a9468d8fdd55e9438414f10dde3669e81b2ee288c863908f691979e",
+    "defs": [],
+    "imports": [
+      "react",
+      "@/lib/utils"
+    ],
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/controls.tsx",
+    "bytes": 4463,
+    "sha": "f815aa35b891d2f911cba01046cb97e4f6dcd303762a761a799c32bd9c1e80c0",
+    "defs": [],
+    "imports": [
+      "react",
+      "@radix-ui/react-switch",
+      "@radix-ui/react-checkbox",
+      "@radix-ui/react-progress",
+      "@radix-ui/react-slider",
+      "@radix-ui/react-separator",
+      "lucide-react",
+      "@/lib/utils"
+    ],
+    "features": [
+      "duration",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/dialog.tsx",
+    "bytes": 3115,
+    "sha": "8ca7a207828114f1f877e87766670b5c60b43e808dfa0d3d4106b9dac5633356",
+    "defs": [],
+    "imports": [
+      "react",
+      "@radix-ui/react-dialog",
+      "lucide-react",
+      "@/lib/utils"
+    ],
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/input.tsx",
+    "bytes": 1405,
+    "sha": "9b77bcf8c3167f57ace17705eb7dab64563030a2ebf1adbf9c9f37b69e5ef832",
+    "defs": [],
+    "imports": [
+      "react",
+      "@/lib/utils"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/label.tsx",
+    "bytes": 602,
+    "sha": "a2c44f89a7a228fae264e3ca03eff390d082838ef0b5041ed628437e738f21c5",
+    "defs": [],
+    "imports": [
+      "react",
+      "@radix-ui/react-label",
+      "@/lib/utils"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/select.tsx",
+    "bytes": 3195,
+    "sha": "71908c28cf2c31cf0af6772d1e49854c47817fc50deb417b5e72e526827061ff",
+    "defs": [],
+    "imports": [
+      "react",
+      "@radix-ui/react-select",
+      "lucide-react",
+      "@/lib/utils"
+    ],
+    "features": [
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/ui/tabs.tsx",
+    "bytes": 1787,
+    "sha": "b273a07cd9b425c1c3c12bb3bbcd68cd0817c80bf216ab369be65c6b1db5b93a",
+    "defs": [],
+    "imports": [
+      "react",
+      "@radix-ui/react-tabs",
+      "@/lib/utils"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/ApprovalModal.tsx",
+    "bytes": 65473,
+    "sha": "e367e625c4ba063f20a85447ae1137a1a065e6c4fe05583572204c16af64cecc",
+    "defs": [
+      "buildMetadataChecklist",
+      "localDateTimeToUtcIso",
+      "ApprovalModal"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/controls",
+      "@/components/ui/dialog",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/ui/tabs",
+      "@/components/StatusText",
+      "@/lib/utils",
+      "@/types/studio",
+      "@/lib/api"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/CharacterLibraryView.tsx",
+    "bytes": 30655,
+    "sha": "8a8dd22263c35499df6850063eb941bc88e41d046ba44590c91270702fce4ada",
+    "defs": [],
+    "imports": [
+      "react",
+      "lucide-react",
+      "@/types/studio",
+      "@/lib/api",
+      "@/lib/firestore",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/controls",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/ui/input"
+    ],
+    "features": [
+      "upload",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/ComedyStoryEngineView.tsx",
+    "bytes": 82346,
+    "sha": "23a1ab25a9da6076dcb9d25fa40de511156811598d02f183e32ccf32ffa0e0e2",
+    "defs": [
+      "buildMasterPackMarkdown",
+      "ComedyStoryEngineView",
+      "toggleCategory",
+      "handleFormatChange",
+      "handleGenerateIdeas",
+      "runReviewAndAutoImprove",
+      "handleDevelopStory",
+      "handleTransform",
+      "handleCheckContinuity",
+      "handleApproveAndSave",
+      "copyText"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/studio/CharacterCastSelector",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/ui/tabs",
+      "@/lib/api",
+      "@/lib/firestore",
+      "@/lib/flowClipRules",
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/CustomStoryGeneratorView.tsx",
+    "bytes": 72385,
+    "sha": "57730b30ce60ed5e1833ab873f10535698fb59e98cda94cf4b2325f9cd826748",
+    "defs": [
+      "getFileExt",
+      "formatBytes",
+      "sanitizeForGoogleFlow",
+      "sanitizePromptForFlow",
+      "getFlowSafetyWarning",
+      "buildUpdatedVideoPrompt",
+      "parseScriptLines",
+      "groupLinesIntoClips",
+      "syncScenesWithEditedScript",
+      "CustomStoryGeneratorView"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/studio/CharacterCastSelector",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/ui/tabs",
+      "@/lib/api",
+      "@/lib/firestore",
+      "@/lib/flowClipRules",
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/HistoryView.tsx",
+    "bytes": 22714,
+    "sha": "d58a91452d6019ef065006dbe099d5a90d8b4850b8cd61afa66385438cc5638e",
+    "defs": [
+      "HistoryView",
+      "handleRefresh",
+      "handleCheckStatus",
+      "confirmDelete"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/dialog",
+      "@/components/ui/input",
+      "@/components/ui/select",
+      "@/components/StatusText",
+      "@/lib/utils",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "metadata",
+      "review",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/MemeGeneratorView.tsx",
+    "bytes": 104572,
+    "sha": "71e1463f358a97d528ce0bbd9a7880f1c78cc5f91f9d7116c4a7b24e57c5c432",
+    "defs": [
+      "getPanelCharacters",
+      "normalizeSpeaker",
+      "formatSpeakerLabel",
+      "formatSpeakerBubbleColor",
+      "countDialogueWords",
+      "getPanelBubbles",
+      "countComicWords",
+      "getDefaultStoryPurpose",
+      "getLayoutMeta",
+      "inferLayoutFromPanelCount",
+      "normalizePanelsStrictWhite",
+      "safeParsePanels",
+      "buildComicPromptFromPanels",
+      "fitFileToCanvas",
+      "MemeGeneratorView"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/lib/api",
+      "@/lib/firestore",
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/MetadataView.tsx",
+    "bytes": 22683,
+    "sha": "715c10d2cff43fe92e68f6e752c3ead1d9ec67ff3124d6ed385ea0f4bc0ba426",
+    "defs": [
+      "MetadataView"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/controls",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/StatusText",
+      "@/components/views/ApprovalModal",
+      "@/lib/utils",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/ScheduleView.tsx",
+    "bytes": 28064,
+    "sha": "78842f128a07b1f2ee5b2d987ba14cb3b66af0e1f69c570c7c4f381c6db3f7c4",
+    "defs": [
+      "localWallClockToUtcIso",
+      "utcIsoToLocalParts",
+      "ScheduleView",
+      "handleSave"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/controls",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/StatusText",
+      "@/lib/utils",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "metadata",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/ScriptScenesView.tsx",
+    "bytes": 65863,
+    "sha": "62a5b6c8f420f3d95a71ceabecbad4d9f99278105fe27268e66fcf738af8924e",
+    "defs": [
+      "getModelLabel",
+      "ScriptScenesView"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/controls",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/ui/dialog",
+      "@/components/StatusText",
+      "@/components/AudioSamplePlayer",
+      "@/components/CharacterLightbox",
+      "@/components/ScriptReader",
+      "@/lib/api",
+      "@/lib/flowClipRules",
+      "@/lib/sceneDedup",
+      "@/lib/utils",
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/SettingsView.tsx",
+    "bytes": 25015,
+    "sha": "89f02630a421995ca7f9e8b85dab61d0b6624f25699705a27b34f0e6ce2d8ada",
+    "defs": [
+      "SettingsView",
+      "handleSaveDefaults",
+      "handleSaveVoices",
+      "previewVoice"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/AudioSamplePlayer",
+      "@/components/StatusText",
+      "@/lib/api",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "review",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/StudioView.tsx",
+    "bytes": 53658,
+    "sha": "dc622089ba2d8853a7cc19be2e371661c25d74bfc43a1dffdec178e0e74a42dd",
+    "defs": [
+      "StudioView"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/dialog",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/AudioSamplePlayer",
+      "@/components/CharacterLightbox",
+      "@/components/studio/CharacterCastSelector",
+      "@/components/StatusText",
+      "@/lib/api",
+      "@/lib/utils",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/VideoEditorView.tsx",
+    "bytes": 54001,
+    "sha": "0753af5489862ad1c7ddb51338a7e9826da65c1c4af7b1cf9e568d9947f62068",
+    "defs": [
+      "snapFpsPreset",
+      "VideoEditorView"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/controls",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/StatusText",
+      "@/lib/api",
+      "@/lib/sceneDedup",
+      "@/lib/utils",
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/components/views/YouTubeShortsView.tsx",
+    "bytes": 102537,
+    "sha": "c978e4da9bb9fe255f469f54f0ddf175d653641987d1634ab660d8c86a4ca2dc",
+    "defs": [
+      "safeParseJson",
+      "resolveCharacterVoices",
+      "getStatusMeta",
+      "isVerticalRatio",
+      "YouTubeShortsView"
+    ],
+    "imports": [
+      "react",
+      "lucide-react",
+      "sonner",
+      "@/components/ui/button",
+      "@/components/ui/card",
+      "@/components/ui/controls",
+      "@/components/ui/input",
+      "@/components/ui/label",
+      "@/components/ui/select",
+      "@/components/StatusText",
+      "@/components/studio/CharacterCastSelector",
+      "@/lib/api",
+      "@/lib/firestore",
+      "@/lib/utils",
+      "@/lib/flowClipRules",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/index.css",
+    "bytes": 3206,
+    "sha": "98236250e65be73e99e3a1df5e0ef0d12468b2d7bf976dc3f0365c5355035487",
+    "features": [
+      "duration"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/lib/api.ts",
+    "bytes": 51915,
+    "sha": "544973dbef1cb055dfcf81407d4d30cacae69ff31c576469b4caf506ca46e97a",
+    "defs": [
+      "describeNonJsonResponse",
+      "ApiHttpError",
+      "sleepMs",
+      "waitForServerWarm",
+      "apiFetchJsonWithRetry",
+      "authedJsonPost",
+      "authedGet",
+      "fetchServerHealth",
+      "signMediaUrls",
+      "deleteMediaFile",
+      "apiGenerateStoryIdea",
+      "apiGenerateScript",
+      "apiPolishScript",
+      "apiGenerateScenes",
+      "apiGenerateMetadata",
+      "stopActiveAudioPreview",
+      "apiSynthesizeVoicePreview",
+      "unlockAudioContext",
+      "resumeWithTimeout",
+      "decodeWavPcm16Fallback",
+      "playAudioBlob",
+      "apiSynthesizeVoiceTrack",
+      "uploadFetchJsonWithRetry",
+      "uploadSceneVideoChunked",
+      "apiUploadSceneVideo",
+      "apiUploadAudio",
+      "apiUploadThumbnail",
+      "apiUploadCharacterRef",
+      "apiStartRender",
+      "apiGetRenderJob",
+      "apiGetYouTubeStatus",
+      "apiGetYouTubeAuthUrl",
+      "apiDisconnectYouTube",
+      "apiStartYouTubeUpload",
+      "apiGetYouTubeUploadJob",
+      "apiCheckYouTubeVideoStatus",
+      "apiGenerateShortScript",
+      "apiPromoteShortRender",
+      "apiEnhanceShortRender",
+      "apiGenerateMemeComic",
+      "apiPublishYouTubeCommunityPost",
+      "apiComedyGetSkills",
+      "apiComedyGenerateIdeas",
+      "apiComedyDevelopStory",
+      "apiComedyReviewStory",
+      "apiComedyTransformStory",
+      "apiComedyCheckContinuity",
+      "apiCustomAnalyzeFile",
+      "apiCustomAnalyzeText",
+      "apiCustomGenerateIdeas",
+      "apiCustomDevelopStory",
+      "apiCustomReviewStory",
+      "apiCustomTransformStory"
+    ],
+    "imports": [
+      "./firebase",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "review",
+      "prompt",
+      "script",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/lib/firebase.ts",
+    "bytes": 2825,
+    "sha": "2b8f4de787757df91946a0dab725c96be8ba8721ce02b11a33955631af24c50b",
+    "defs": [
+      "signInWithGoogleAccount",
+      "signOutGoogleAccount",
+      "testConnection",
+      "handleFirestoreError"
+    ],
+    "imports": [
+      "firebase/app",
+      "firebase/auth",
+      "firebase/firestore",
+      "../../firebase-applet-config.json"
+    ],
+    "features": [
+      "upload",
+      "prompt"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/lib/firestore.ts",
+    "bytes": 61218,
+    "sha": "c8730891469778637e00df0b4f11fe918675f3b325f3e3e9a92920eb228de482",
+    "defs": [
+      "makeId",
+      "clampStr",
+      "cleanStrList",
+      "detectBrowserTimezone",
+      "readLocalFlag",
+      "writeLocalFlag",
+      "profileDefaultsMigrationKey",
+      "jkVoiceMigrationKey",
+      "tripleCircuitBiosMigrationKey",
+      "ensureUserProfile",
+      "updateUserProfile",
+      "loadOrSeedOriginalCharacters",
+      "updateCharacterVoice",
+      "updateCharacterDetails",
+      "saveYouTubeChannelRecord",
+      "getYouTubeChannelRecord",
+      "listUserStories",
+      "toMillis",
+      "createStory",
+      "updateStoryBrief",
+      "updateStoryProgress",
+      "deleteStoryDraft",
+      "findOwnedStoryDoc",
+      "loadStoryWorkspace",
+      "saveScript",
+      "replaceStoryScenes",
+      "deleteScenesBatch",
+      "addSingleScene",
+      "updateSceneFields",
+      "updateSceneStatus",
+      "persistSceneOrder",
+      "deleteSceneDoc",
+      "saveSceneVideo",
+      "updateSceneVideoControls",
+      "approveSceneVideosBatch",
+      "deleteSceneVideoDoc",
+      "saveFinalVideo",
+      "approveFinalVideoDoc",
+      "saveMetadata",
+      "saveThumbnail",
+      "updateThumbnailApproval",
+      "savePublishingSchedule",
+      "listUserSchedules",
+      "createYouTubeUploadRecord",
+      "updateYouTubeUploadRecord",
+      "listUserUploads",
+      "listUserMetadata",
+      "listUserFinalVideos",
+      "listUserShorts",
+      "saveYouTubeShort",
+      "deleteYouTubeShortDoc",
+      "listUserMemeComics",
+      "saveMemeComic",
+      "deleteMemeComicDoc"
+    ],
+    "imports": [
+      "firebase/firestore",
+      "firebase/auth",
+      "./firebase",
+      "@/types/studio"
+    ],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "metadata",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/lib/flowClipRules.ts",
+    "bytes": 11838,
+    "sha": "821a0bf225f1f6fcc1857a25a69ba1eaf6b32f5fda49a2b4abdb5ea15b1aee4e",
+    "defs": [
+      "findOverLimitPromptDurations",
+      "sanitizeClientFlowPrompt",
+      "sanitizeFlowVisualText",
+      "sanitizeFlowDialogueText",
+      "sanitizeCompleteFlowPrompt"
+    ],
+    "imports": [
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "prompt",
+      "script",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/lib/sceneDedup.ts",
+    "bytes": 4610,
+    "sha": "e55d9d351fe61daba17157f760404fd3f13281820f2cef6734973380c4315b2b",
+    "defs": [
+      "normText",
+      "scoreSceneCandidate",
+      "planSceneDeduplication"
+    ],
+    "imports": [
+      "@/types/studio"
+    ],
+    "features": [
+      "upload",
+      "duration",
+      "story"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/lib/utils.ts",
+    "bytes": 4405,
+    "sha": "88e535bc7a3c3414ca95f723ec00d5d5a124f4d29c1c23326223053ccdc106d4",
+    "defs": [
+      "cn",
+      "formatSeconds",
+      "formatBytes",
+      "formatTimestamp",
+      "formatDurationLabel",
+      "extractSpokenDialogue",
+      "estimateSpeechSeconds"
+    ],
+    "imports": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "features": [
+      "duration",
+      "script"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/main.tsx",
+    "bytes": 347,
+    "sha": "cd3753e0e724389d9ba70c4a3268841276f8a2a22090abf014a1811191c26ffa",
+    "defs": [],
+    "imports": [
+      "react",
+      "react-dom/client",
+      "./components/ErrorBoundary",
+      "./App",
+      "./index.css"
+    ],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "src/types/studio.ts",
+    "bytes": 38616,
+    "sha": "da349a4ae33e928854379222ecc54f3e2a7d57f6c9439a09ddcd47a667802ede",
+    "defs": [
+      "resolveCharacterSelection"
+    ],
+    "imports": [],
+    "features": [
+      "schedule",
+      "upload",
+      "duration",
+      "oauth",
+      "metadata",
+      "prompt",
+      "script",
+      "story",
+      "flow"
+    ]
+  },
+  {
+    "repo": "jjk",
+    "f": "src/vite-env.d.ts",
+    "bytes": 39,
+    "sha": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92",
+    "defs": [],
+    "imports": [],
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "tsconfig.json",
+    "bytes": 632,
+    "sha": "8029efb765676d9267125c0c45dadf7fa2b1948e13cc0fe15ce3652d7a5c7bac",
+    "features": []
+  },
+  {
+    "repo": "jjk",
+    "f": "vite.config.ts",
+    "bytes": 1297,
+    "sha": "a2cb7263b369d2f5618caf89cd82df6a3f18408146618b721a70e0939ce8b56a",
+    "defs": [],
+    "imports": [
+      "node:path",
+      "@tailwindcss/vite",
+      "@vitejs/plugin-react",
+      "vite"
+    ],
+    "features": []
+  },
+  {
+    "repo": "yt",
+    "f": ".claude-plugin/marketplace.json",
+    "bytes": 651,
+    "sha": "662b6c50a8609309bf0a2b15959447eb20e693b034091e6e03abbaed38313f31",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": ".claude-plugin/plugin.json",
+    "bytes": 842,
+    "sha": "16c8f82be4de379e3d93c08414b43457f1bff72f945dbcf0370986e5a8dc2396",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": ".gitignore",
+    "bytes": 32,
+    "sha": "df43e5994fb84e1a57a0db6bd9d242a2b6c9d68cc6d952475a6b631cbdf27dfe",
+    "features": []
+  },
+  {
+    "repo": "yt",
+    "f": "LICENSE",
+    "bytes": 1094,
+    "sha": "9f65c2af3935669d28c1afb82da45e5da609c590a636c233866a4888e84f91f4",
+    "features": []
+  },
+  {
+    "repo": "yt",
+    "f": "README.md",
+    "bytes": 5403,
+    "sha": "de885791e264139af356cffefa0bea9c92adadda22672ba3c4990e0fc5beeeab",
+    "features": [
+      "upload",
+      "oauth",
+      "prompt",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-audit/SKILL.md",
+    "bytes": 2375,
+    "sha": "bc42894a1f5dd65382da74a3733b42ed5a19d6d9cd25ae990a0e84f90e3001e0",
+    "features": [
+      "upload",
+      "review",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-chapters/SKILL.md",
+    "bytes": 1419,
+    "sha": "8ab2b77259229fbc0d1f3b6c8f428972b68457c45d8bdddc37dd317c688b1050",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-chapters/chapters.py",
+    "bytes": 3819,
+    "sha": "130828a149e48be48f2911f4f9871111a82a7d5331ac69b768a586f4212f739e",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-comment/SKILL.md",
+    "bytes": 2355,
+    "sha": "9190aac74984eeff800f2bc192c1b0659c98bc7bbae9bb75b08ae91035962b25",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-edit/SKILL.md",
+    "bytes": 1678,
+    "sha": "75b886010faf59b9dcc9efe42e123455c995083dfc2af0d2e0a7c51b0589a383",
+    "features": [
+      "upload",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-edit/deadair.py",
+    "bytes": 4330,
+    "sha": "e307742fce24c3885e88b2e01cb40138e153660b6039e95062c4f6094c73be24",
+    "features": [
+      "duration",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-package/SKILL.md",
+    "bytes": 2352,
+    "sha": "cdef76c694f3488c1fcd072549570a4f54c4074b8dcecbe23cd316e5b839dea7",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-package/title.py",
+    "bytes": 4161,
+    "sha": "4e13b5a77c9f9eaa552708de6c5177cf0a09e4af8762bdd06005cc3ba948ff28",
+    "features": []
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-plan/SKILL.md",
+    "bytes": 2143,
+    "sha": "93bf601821df40ac799be6cd384d3f41733466c06199841dd6f9708c5cefc0ca",
+    "features": [
+      "upload",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-retention/SKILL.md",
+    "bytes": 1737,
+    "sha": "92aeaf59e37311b14c5d5b876809c382cd21abb65f3293bc5a772c6eae33d222",
+    "features": [
+      "duration",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-retention/retention.py",
+    "bytes": 4756,
+    "sha": "2f9ed3744a8e4ad59c7b9043b47967824ba00550a4d96d37cf37bdc586dbd56e",
+    "features": [
+      "duration",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-script/SKILL.md",
+    "bytes": 2743,
+    "sha": "be590f3e0645708309f8a87782da47cf79d1ff21d02b31275b35ad095eab660f",
+    "features": [
+      "prompt",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-script/hooks.json",
+    "bytes": 10161,
+    "sha": "aaca94a00ab265be1ae922bd5ff4c1fce181336f61a70c3c4c24bdf1ff1df204",
+    "features": [
+      "schedule",
+      "upload",
+      "prompt",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-script/hookscore.py",
+    "bytes": 5832,
+    "sha": "70e53442f72bf52a1ee5da3dc8d6af8e4618766bbaac40e72e9d0035e9502d93",
+    "features": []
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-seo/SKILL.md",
+    "bytes": 2223,
+    "sha": "8de4b99440accb5f4f514b671dea05d81ce48c377c6b487fa6ffb46a655adfe3",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-shorts/SKILL.md",
+    "bytes": 1552,
+    "sha": "9a3fbaff4a86d07921a23f1f96148e0745def4261fdfb49fec2a8fb3424990ec",
+    "features": [
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-viral/SKILL.md",
+    "bytes": 1793,
+    "sha": "997b048a6a1df2db767139dbc2a6f00e33ddac40f0fc069159f269154d707594",
+    "features": [
+      "duration",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "skills/yt-viral/swipe.py",
+    "bytes": 3647,
+    "sha": "30d14e8eae258c75b4cbae4a02bf1e43fe681f07de666f4ddeba8c22decd5221",
+    "features": [
+      "duration",
+      "script"
+    ]
+  },
+  {
+    "repo": "yt",
+    "f": "templates/voice.md",
+    "bytes": 1173,
+    "sha": "624aa5798032a22ef7cbee3087fbde4c83fc4fadc4728a3216d9a6eaf88ed00f",
+    "features": [
+      "prompt",
+      "script"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "a": {
+    "id": "678ecc41-0c73-49ef-b698-04badb572370",
+    "filename": "triple-circuit-678ecc41-0c73-49ef-b698-04badb572370.mp4",
+    "digest": "bed0a96f58a89b8fe00f9ad6a419fbb0c73db7e398dc3e0db5c4648d0a65c4d3",
+    "audioHash": "694d0139631f7b46fc92f98a122bb6e57238a09685c26f0bf2ca0b9cff8538a5",
+    "storyHash": "c9356ca465b924c8dbe43b5e1ec812fe21c5093b6aff29f66cff803514a1bd72"
+  },
+  "b": {
+    "id": "825cbde4-ddea-4710-9cef-9c52db203fdc",
+    "filename": "triple-circuit-825cbde4-ddea-4710-9cef-9c52db203fdc.mp4",
+    "digest": "7c29b14fec6f135441205dcb7d2130b36420d4efdaa6e1cb6b0c36c5f0dd4f18",
+    "audioHash": "6d8838ab8cec1e13f12d8bc671954461e432d6738d46b6ff2898ca6f546ef3a7",
+    "storyHash": "1f785be32d174f7ffae2af524b6087d0d427ab787fa295360e279f5b3c58f468"
+  }
+}

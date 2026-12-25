@@ -1,0 +1,26 @@
+{
+  "vehicles/taxi": [
+    "183735/taxi",
+    "201269/taxi",
+    "271338/cab-taxi"
+  ],
+  "vehicles/auto": [
+    "189605/car-transportation",
+    "273674/transportation-car",
+    "12413/car"
+  ],
+  "buildings/tower": [
+    "246725/cityscape-town",
+    "128741/skyscrapers",
+    "5215/cityscape"
+  ],
+  "household/wheel": [
+    "29225/wheel",
+    "523111/wheel"
+  ],
+  "shops/grocery": [
+    "224190/store-groceries",
+    "202755/shopping-store-supermarket",
+    "269937/stores-supermarket"
+  ]
+}

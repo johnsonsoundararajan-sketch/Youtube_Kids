@@ -1,0 +1,71 @@
+{
+  "drinks/kettle": [
+    "282989/tea-kettle",
+    "229199/kettle-teapot",
+    "157447/teapot"
+  ],
+  "furniture/table": [
+    "105863/table",
+    "36708/table",
+    "428386/table"
+  ],
+  "furniture/chair": [
+    "208017/chair",
+    "92458/chair",
+    "72243/chair"
+  ],
+  "nature/bouquet": [
+    "288791/bouquet",
+    "265807/flowers-bouquet",
+    "247031/bouquet-flowers"
+  ],
+  "household/basket": [
+    "89282/basket",
+    "4373/basket"
+  ],
+  "shops/store": [
+    "286350/store-online-store",
+    "510246/store"
+  ],
+  "buildings/city": [
+    "246239/cityscape-urban",
+    "195414/cityscape-town",
+    "187174/cityscape-city"
+  ],
+  "vehicles/car": [
+    "278833/car"
+  ],
+  "vehicles/bike": [
+    "275462/motorbike-motorcycle",
+    "91402/motorcycle"
+  ],
+  "nature/tree": [
+    "135940/tree",
+    "83824/tree"
+  ],
+  "drinks/glass": [
+    "193326/cup-tea-cup",
+    "212271/tea-cup-tea",
+    "122297/glass"
+  ],
+  "backgrounds/park": [
+    "246264/park",
+    "280400/park"
+  ],
+  "household/fan": [
+    "300080/fan",
+    "102373/fan"
+  ],
+  "furniture/desk": [
+    "258952/office-desk",
+    "191751/desk"
+  ],
+  "electronics/computer": [
+    "166271/computer",
+    "159732/computer"
+  ],
+  "buildings/lamp": [
+    "273634/street-light-street",
+    "273302/streetlight"
+  ]
+}

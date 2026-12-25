@@ -1,0 +1,288 @@
+{
+  "basket": {
+    "id": "basket",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/4373/basket",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      58,
+      58
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/basket.svg",
+    "sha256": "663d1dfe62e00979cbab2be38234d6acd480c92d52dd3d374d36e3118f3bf886",
+    "name": "basket",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "handle": [
+        0.5,
+        0.07
+      ]
+    },
+    "original": "/library/household/basket.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "bouquet": {
+    "id": "bouquet",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/288791/bouquet",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      511.999,
+      511.999
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/bouquet.svg",
+    "sha256": "c12cab56582f4cca52e7dec9d35a6dc14824fbdfe7c9c8e66979652427991f2d",
+    "name": "bouquet",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "grip": [
+        0.5,
+        0.79
+      ]
+    },
+    "original": "/library/nature/bouquet.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "bunch": {
+    "id": "bunch",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/244558/flowers-bouquet",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/bunch.svg",
+    "sha256": "50493870cfe3d4a4b4e2bdd0e2123a29782ad68b90fd4d102068025c4f558ac7",
+    "name": "bunch",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/bunch.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "florist": {
+    "id": "florist",
+    "name": "florist",
+    "category": "shops",
+    "source": "project:public/art/chai.svg",
+    "author": "Triple Circuit",
+    "license": "Project artwork",
+    "style": "Illustrated vector",
+    "path": "/library/shops/florist.svg",
+    "angles": [
+      "front",
+      "slightly elevated"
+    ],
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "adapt": "Shop shell and counter re-dressed for flowers",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "sha256": "9d5709c6b443d0ac53e985cd986d75b4cd893f82d4495d898937668398900e34",
+    "original": "/art/chai.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "flowers": {
+    "id": "flowers",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/155396/flowerpot",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      480,
+      480
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/flowers.svg",
+    "sha256": "58f414c8336f85caf445a4fc8c1a778a4340025dceb86aac58bc1bd4c3eb26bc",
+    "name": "flowers",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/flowers.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "market": {
+    "id": "market",
+    "category": "shops",
+    "source": "https://www.svgrepo.com/svg/269908/supermarkets-store",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/shops/market.svg",
+    "sha256": "f236b95cbfd9d349afe284248eb612747b86f78dc46e7cd6ca2e8ce154d5216b",
+    "name": "market",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/shops/market.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "panel": {
+    "id": "panel",
+    "category": "household",
+    "source": "https://www.svgrepo.com/svg/288905/door-close",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/household/panel.svg",
+    "sha256": "c69136824c316daf924eb248a7bc4e08162d06648c388585fd9defd0d80fe12a",
+    "name": "panel",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ],
+      "hinge": [
+        0.17,
+        0.5
+      ]
+    },
+    "original": "/library/household/panel.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "plant": {
+    "id": "plant",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/228579/plant-pot",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/plant.svg",
+    "sha256": "b71fb32ded65293ccf1b7dc984bcb0391896b25e8bcd8a3b37f49cf8798c6525",
+    "name": "plant",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/plant.svg",
+    "scenes": [
+      "C"
+    ]
+  },
+  "roses": {
+    "id": "roses",
+    "category": "nature",
+    "source": "https://www.svgrepo.com/svg/267039/flower-basket",
+    "license": "SVG Repo License",
+    "licenseURL": "https://www.svgrepo.com/page/licensing/",
+    "dimensions": [
+      512,
+      512
+    ],
+    "style": "Illustrated colour vector",
+    "anchor": [
+      0.5,
+      1
+    ],
+    "path": "/library/nature/roses.svg",
+    "sha256": "511269509a2dd597334a1032aa84b8727b6e23907535c401b64233b4cd7c2f62",
+    "name": "roses",
+    "adapt": "",
+    "anchors": {
+      "base": [
+        0.5,
+        1
+      ]
+    },
+    "original": "/library/nature/roses.svg",
+    "scenes": [
+      "C"
+    ]
+  }
+}
