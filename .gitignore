@@ -8,3 +8,4 @@ auditions/
 .tc-private/
 test-story.json
 rig-check/oauth-*/
+output/

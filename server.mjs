@@ -1,4 +1,4 @@
-import {story as bilingual,episode,rejected} from './episodes.mjs'
+import {story as bilingual,episode,rejected,startStoryGeneration,getStoryGeneration,resumeStoryGeneration,cancelStoryGeneration} from './episodes.mjs'
 import {lesson} from './explain.mjs'
 import {automatic} from './automatic.mjs'
 import {studio} from './publish.mjs'
@@ -6,8 +6,15 @@ import http from 'node:http'
 import fs from 'node:fs'
 import {synth} from './neural.mjs'
 import {audition} from './voice-api.mjs'
+import {listVoices,synthesize as synthesizeEdge,readVoiceSettings,saveCharacterVoice} from './edge-tts.mjs'
 import {jobs,origin,prepare,render,fileHash,hash} from './production.mjs'
 const port=Number(process.env.PORT||4183)
+async function readJson(req,limit){
+ let raw=''
+ req.setEncoding('utf8')
+ for await(const part of req){raw+=part;if(raw.length>limit)throw Error('Request is too large.')}
+ return JSON.parse(raw)
+}
 http.createServer(async(req,res)=>{
  const url=new URL(req.url,origin),path=url.pathname
  const json=o=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(o))}
@@ -17,6 +24,32 @@ http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
  if(await studio(req,res,url,json))return
  if(path==='/audition'||path.startsWith('/audition/'))return await audition(req,res,json)
+ if(path==='/edge/voices'&&req.method==='GET')return json({voices:await listVoices(true)})
+ if(path==='/edge/settings'&&req.method==='GET')return json(readVoiceSettings())
+ if(path==='/edge/sample'&&req.method==='POST'){
+ const {voice,text,rate,pitch,volume}=await readJson(req,12000)
+ const audio=await synthesizeEdge({voice,text,rate,pitch,volume})
+ res.setHeader('Content-Type','audio/mpeg')
+ res.setHeader('Content-Disposition','inline; filename="voice-preview.mp3"')
+ return res.end(audio)
+ }
+ if(path==='/edge/default'&&req.method==='POST'){
+ const data=await readJson(req,12000)
+ const available=await listVoices(true)
+ if(!available.some(voice=>voice.id===data.voice))throw Error('That voice is no longer available. Refresh voices and retry.')
+ return json(saveCharacterVoice(data))
+ }
+ if(path==='/story-jobs'&&req.method==='POST'){
+  const data=await readJson(req,100000)
+  return json(startStoryGeneration(data))
+ }
+ const storyJobRoute=path.match(/^\/story-jobs\/([a-f0-9-]{36})(?:\/(resume))?$/i)
+ if(storyJobRoute){
+  const [,id,action]=storyJobRoute
+  if(req.method==='GET'&&!action)return json(getStoryGeneration(id))
+  if(req.method==='POST'&&action==='resume')return json(resumeStoryGeneration(id))
+  if(req.method==='DELETE'&&!action)return json(cancelStoryGeneration(id))
+ }
  if(path==='/speech'&&req.method==='POST'){
  let raw=''
  req.setEncoding('utf8')
@@ -90,7 +123,7 @@ http.createServer(async(req,res)=>{
  if(!/^dist\/[\w./-]+$/.test(file)||file.includes('..')||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',({js:'text/javascript',css:'text/css',txt:'text/plain; charset=utf-8',svg:'image/svg+xml',png:'image/png',html:'text/html'})[file.split('.').pop()]||'application/octet-stream')
  fs.createReadStream(file).pipe(res)
- }catch(e){res.statusCode=400;json({error:e.message})}
+ }catch(e){res.statusCode=e.status||400;json({error:e.message})}
 }).listen(port,'127.0.0.1',()=>console.log(origin))
 
 

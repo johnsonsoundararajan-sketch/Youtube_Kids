@@ -2,7 +2,11 @@ import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import script from './recorded.json' with {type:'json'}
+import {speakingActor} from './motion.mjs'
 const base='http://127.0.0.1:'+(process.env.PORT||4183)
+assert.equal(speakingActor(0,null,[0,1]),0)
+assert.equal(speakingActor(0,{actor:1,key:'laugh'},[0,1]),1,'a reaction cue may speak over the closing dialogue scene')
+assert.throws(()=>speakingActor(0,{actor:2,key:'laugh'},[0,1]),/Invalid body or speaker track/)
 async function api(path,body){
  const r=await fetch(base+path,body?{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
  const data=await r.json();if(data.error)throw Error(data.error);return data

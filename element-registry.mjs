@@ -155,6 +155,7 @@ const ALIASES = {
  math: 'math_symbol',
  question: 'question_mark',
  check: 'checkmark',
+ checkmarl: 'checkmark',
  warning: 'warning_symbol',
  label: 'callout'
 }
@@ -162,6 +163,60 @@ const ALIASES = {
 export function normalizeElementId(raw) {
  const key = String(raw || '').trim().toLowerCase().replace(/[\s-]+/g, '_')
  return ALIASES[key] || key
+}
+
+function oneEditAway(a,b) {
+ if(Math.abs(a.length-b.length)>1)return false
+ let i=0,j=0,diff=0
+ while(i<a.length&&j<b.length){
+  if(a[i]===b[j]){i++;j++;continue}
+  if(++diff>1)return false
+  if(a.length>=b.length)i++
+  if(b.length>=a.length)j++
+ }
+ return diff+(i<a.length||j<b.length?1:0)<=1
+}
+
+export function resolveElementId(raw) {
+ const id=normalizeElementId(raw)
+ if(ALL_VALID_ELEMENTS.has(id))return id
+ if(id.length<6)return null
+ const matches=[...ALL_VALID_ELEMENTS].filter(candidate=>oneEditAway(id,candidate))
+ return matches.length===1?matches[0]:null
+}
+
+export function inferRelevantElements(text) {
+ const s=String(text||'').toLowerCase()
+ const rules=[
+  [/\b(?:saturn|jupiter|venus|mercury|planet)\b/,['கோள','சனி','வியாழ','வெள்ளி','புதன்'],'planets'],
+  [/\bmars\b/,['செவ்வாய்'],'mars'],
+  [/\bearth\b/,['பூமி','புவி'],'earth'],
+  [/\b(?:moon|lunar)\b/,['நிலா','நிலவு'],'moon'],
+  [/\b(?:rotation|rotate|spin)\b/,['சுழற்சி','சுழல'],'planet_rotation'],
+  [/\b(?:day|night|sunrise|sunset)\b/,['பகல்','இரவு','சூரிய உதயம்'],'day_night'],
+  [/\b(?:orbit|orbital)\b/,['சுற்றுப்பாதை'],'orbital_path'],
+  [/\bsolar system\b/,['சூரிய குடும்பம்'],'solar_system'],
+  [/\b(?:water cycle|evaporation)\b/,['மழை சுழற்சி','நீர்ச் சுழற்சி'],'water_cycle'],
+  [/\b(?:wifi|wireless)\b/,['வைஃபை','வை பை'],'wifi_signal'],
+  [/\b(?:internet|network)\b/,['இணையம்','வலைப்பின்னல்'],'internet_network'],
+  [/\b(?:atom|molecule|chemical)\b/,['அணு','மூலக்கூறு'],'molecule'],
+  [/\b(?:magnet|magnetic)\b/,['காந்த'],'magnetic_field'],
+  [/\b(?:electric|circuit)\b/,['மின்சுற்று','மின்சாரம்'],'circuit'],
+  [/\b(?:temperature|hot|cold)\b/,['வெப்பநிலை','சூடு','குளிர்'],'temperature'],
+  [/\b(?:distance|diameter|measure|length)\b/,['அளவு','விட்டம்','தூரம்'],'measurement'],
+  [/\b(?:time|hour|minute|second)\b/,['நேரம்','மணி','நிமிடம்'],'clock'],
+  [/\b(?:compare|comparison|larger|smaller)\b/,['விட பெரிய','ஒப்பீடு'],'comparison_chart'],
+  [/\b(?:number|percent|percentage)\b/,['மடங்கு','சதவீதம்','எண்'],'number_counter'],
+  [/\b(?:question|why|how)\b/,['எப்படி','ஏன்'],'question_mark'],
+  [/\b(?:answer|conclusion|result)\b/,['முடிவு','பதில்'],'checkmark']
+ ]
+ for(const [pattern,terms,id] of rules)if(pattern.test(s)||terms.some(term=>s.includes(term)))return [id]
+ if(/\b(?:explain|idea|fact)\b/.test(s)||/கவனிக்க|உண்மை/.test(s))return ['callout']
+ return []
+}
+
+export function registeredElementCatalogue() {
+ return Object.entries(ELEMENT_CATEGORIES).map(([category,ids])=>({category,ids:[...ids]}))
 }
 
 export function isRegisteredElement(id) {

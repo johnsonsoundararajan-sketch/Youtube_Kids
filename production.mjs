@@ -24,7 +24,7 @@ export async function fileHash(file){
 export const jobs=new Map()
 export const origin='http://127.0.0.1:'+(process.env.PORT||4183)
 const write=(dir,key,v)=>fs.writeFileSync(dir+'/'+key+'.json',JSON.stringify(v,null,2))
-export function prepare({explain,requestedDuration,cast,lines,takes=[],place,vertical,duration,language,category,previous,scene},id=randomUUID()){
+export function prepare({explain,requestedDuration,cast,lines,takes=[],place,vertical,duration,language,category,previous,scene,voiceSettings},id=randomUUID()){
  if(!Array.isArray(cast)||!cast.length||cast.some(x=>!Number.isInteger(x)||x<0||(x>5&&x!==7))||new Set(cast).size!==cast.length||!['Auto',...places].includes(place)||!Number.isInteger(duration)||duration<1||duration>600||!lines?.length||lines.length>180||!['English','Tamil'].includes(language))throw Error('Check cast, duration, language and setting')
  const dir='renders/'+id
  const parent=jobs.get(previous)
@@ -39,7 +39,7 @@ export function prepare({explain,requestedDuration,cast,lines,takes=[],place,ver
  const pcm=take?Buffer.from(take.pcm,'base64'):Buffer.from(decode(ref).buffer)
  const frames=Math.ceil(pcm.length/1470)+8
  total+=frames
- const l={actor,text,expression:expression||'neutral',action,shot}
+ const l={actor,text,expression:expression||'neutral',action,shot,...(take?.voice?{voice:take.voice}:{}),...(take?.voiceProvider?{voiceProvider:take.voiceProvider}:{})}
  return {...l,action:direct(l,place,i),sceneId:id+'-'+(i+1),ref,frames,offset:demo?[.44,.12,.12][i]:.1,audioHash:hash(pcm),location:place,backgroundId:place,characters:cast,positions:cast.map((actor,index)=>({actor,index,slot:cast.length===2?(index?'right':'left'):cast.length===1?'center':'grid '+(index+1)})),emotion:l.expression,handGesture:direct(l,place,i),listeners:cast.filter(c=>c!==actor).map(actor=>({actor,reaction:'Listen and respond at speech end'})),cameraMovement:shot==='Close'?'Push in':'Drift',props:place==='Room'?['sofa','window']:place==='College'?['board']:['sign'],sfx:[],transition:'continuous'}
  })
 
@@ -55,7 +55,7 @@ export function prepare({explain,requestedDuration,cast,lines,takes=[],place,ver
  l.start=frame/30;l.duration=l.frames/30;frame+=l.frames
  }
  if((demo||scene!=null)&&frame!==duration*30)throw Error("Scene duration mismatch")
- const plan={explain,id,requestedDuration,aspect:resolveAspectRatioForFormat(vertical?'youtube_shorts':'short_episode'),cast,vertical:!!vertical,duration,language,category,place,lines:scenes,demo}
+ const plan={explain,id,requestedDuration,aspect:resolveAspectRatioForFormat(vertical?'youtube_shorts':'short_episode'),cast,vertical:!!vertical,duration,language,category,place,lines:scenes,demo,...(voiceSettings?{voiceSettings}:{})}
  if(demo&&plan.place==="Auto")plan.place="Room"
  if(explain)instruct(plan,lines);else directStory(plan,lines)
  if(!demo){

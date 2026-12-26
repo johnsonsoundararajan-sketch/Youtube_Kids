@@ -1,7 +1,7 @@
 import {gait,gesture} from './skeleton'
 import {shop} from './shop'
 import {art} from './environment'
-import {smooth} from './motion.mjs'
+import {smooth,speakingActor} from './motion.mjs'
 export function cinema(app:any,cast:any[],job:any,W:number,H:number,assets:Map<string,HTMLImageElement>){
  const output=document.createElement('canvas');output.width=W;output.height=H
  const g=output.getContext('2d',{willReadFrequently:true})!,a=art(g),N=cast.length,portrait=job.vertical
@@ -25,7 +25,7 @@ export function cinema(app:any,cast:any[],job:any,W:number,H:number,assets:Map<s
  function setTime(t:number){
  telemetry.length=0
  const frame=Math.round(t*30),l=job.lines.findLast((q:any)=>Math.round(q.start*30)<=frame),beat=t-l.start,p=beat/l.duration,u=smooth(p)
- const cue=job.timeline[frame],v=l.vehicle,bike=v==='Bike',car=v==='Car',speaker=ids.indexOf(l.actor),driver=0
+ const cue=job.timeline[frame],speakerActor=speakingActor(l.actor,cue,ids),v=l.vehicle,bike=v==='Bike',car=v==='Car',speaker=ids.indexOf(speakerActor),driver=0
  const walk=l.walk||l.action==='Walk'||l.action==='Run',close=['Close','Punchline','Medium','Reaction'].includes(l.cameraMovement),impact=l.cameraMovement==='Punchline'
  const spacing=portrait&&!v?Math.min(313,930/N):Math.min(501,1710/N),approach=walk?smooth(p/.86):1
  const base=portrait?1.55:1
@@ -91,7 +91,7 @@ export function cinema(app:any,cast:any[],job:any,W:number,H:number,assets:Map<s
  stage.scale.set(z);stage.position.set(ox,oy)
  let held:any=null
  for(const {x,y,s,i,person:b,seat,up,down,path,chairX,chairY,arrive} of ordering){
- const id=ids[i],speak=id===l.actor,holder=id===l.owner&&!v,step=l.walk||speak&&['Run','Walk'].includes(l.action)
+ const id=ids[i],speak=id===speakerActor,holder=id===l.owner&&!v,step=l.walk||speak&&['Run','Walk'].includes(l.action)
  stage.setChildIndex(b.root,N-1)
  b.root.position.set(x,y);b.root.scale.set(s)
  const floor=y+b.bottom*s
@@ -165,7 +165,7 @@ export function cinema(app:any,cast:any[],job:any,W:number,H:number,assets:Map<s
  })
  telemetry.push({id,state:sipping?lift>.98?'Sip':reach>.99?'Grip':p<.5?'Reach':'Release':path?'Walk '+path.index:action,seat,limbs,attached:sipping&&reach>.99?limbs[1].points[2]:null})
  }
- if(!Number.isFinite(floor)||cue&&cue.actor!==l.actor)throw Error('Invalid body or speaker track')
+ if(!Number.isFinite(floor))throw Error('Invalid body or speaker track')
  if(!v&&floor>1010)throw Error('Lost ground contact')
  if(bike){oval(x,y-5*s,48*s,55*s,'#22334b');box(x-63*s,floor-5,126*s,14,'#282a31',7)}
  }

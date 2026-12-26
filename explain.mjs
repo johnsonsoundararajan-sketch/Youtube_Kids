@@ -1,6 +1,7 @@
 import {lessons} from './lessons.mjs'
 import {config} from './neural.mjs'
 import registry from './registry.json' with {type:'json'}
+import {resolveStoryIllustration} from './illustration-registry.mjs'
 import {ALL_VALID_ELEMENTS, validateElements, normalizeExpression, inferLayout} from './element-registry.mjs'
 const illustrations={carFront:/\bcar\b|கார்/i,phone:/\b(?:phone|smartphone)\b|தொலைபேசி|மொபைல்/i,computer:/computer|கணினி/i,laptop:/laptop|மடிக்கணினி/i,fruit:/\bapple fruit\b|ஆப்பிள் பழ/i,kettle:/kettle|கெட்டில்/i,fan:/\bfan\b|மின்விசிறி/i,plant:/\bplant\b|செடி/i,bike:/motorcycle|மோட்டார் சைக்கிள்/i,cloud:/\bclouds?\b|மேகங்/i}
 const science=['sun','spectrum','earth','scatter','wave','contrast','eye','sky']
@@ -51,8 +52,10 @@ function clean(b){
  const values=Array.isArray(b.values)?b.values.slice(0,4).map(Number):[]
  if(['pie','bar','line'].includes(rawType)&&(!values.length||values.length!==labels.length||!values.every(v=>Number.isFinite(v)&&v>=0)||!Math.max(...values)))throw Error('Chart needs matching values and labels')
  const elements=Array.isArray(b.elements)&&b.elements.length?validateElements(b.elements):undefined
+ const image=typeof b.image==='string'&&Object.hasOwn(registry,b.image)?b.image:null
+ if(b.image&&!image)throw Error('Unregistered ready-made illustration: '+b.image)
  const layout=b.layout|| (elements?inferLayout({...b,elements}):undefined)
- return {type:rawType,heading:String(b.heading).slice(0,65),labels,values,formula:String(b.formula||'').slice(0,120),...(elements?{elements}:{}),...(layout?{layout}:{}),...(b.expression?{expression:normalizeExpression(b.expression)}:{})}
+ return {type:rawType,heading:String(b.heading).slice(0,65),labels,values,formula:String(b.formula||'').slice(0,120),...(elements?{elements}:{}),...(image?{image}:{}),...(layout?{layout}:{}),...(b.expression?{expression:normalizeExpression(b.expression)}:{})}
 }
 export function instruct(plan,raw){
  if(plan.cast.length!==1||raw.some(l=>l.actor!==plan.cast[0]))throw Error('Choose one presenter')
@@ -74,6 +77,7 @@ export function instruct(plan,raw){
  board.model=raw[i].board.model;board.step=i;board.total=raw.length
  plan.evidence={source:plan.explain.source}
  }
+ board.image=resolveStoryIllustration(board.image,[l.text,board.heading,...board.labels].join(' '),board.elements||[])
  const reviewed=lessons[board.type]
  if(['flight','web','bridge'].includes(board.type)){
  const step=reviewed.findIndex(r=>r[1]===l.text)

@@ -6,6 +6,15 @@ const unit=(v:number)=>Math.min(1,Math.max(0,v))
 const ease=(x:number)=>unit(x)**2*(3-2*unit(x))
 export function illustrate({g,art,q,t,p,tau,blue,ink,orange,green,text,rect,path,dark}:any){
  if(demonstrate({g,art,q,t,p,text,rect,ink,blue,green,orange,dark}))return true
+ if(q.image&&(!q.model||q.model==='dynamic')){
+  g.save();g.globalAlpha*=1-ease((p-.28)*2.6);picture(q.image,600,430,330);caption(q.labels?.join(' • ')||q.heading);g.restore()
+  if(Array.isArray(q.elements)&&q.elements.length){
+   g.save();g.globalAlpha*=ease((p-.13)*3)
+   renderDynamicBoard({g,art,t,p,tau,dark,ink,blue,orange,green,text,rect},q)
+   g.restore()
+  }
+  return true
+ }
  if(Array.isArray(q.elements)&&q.elements.length){
   if(renderDynamicBoard({g,art,t,p,tau,dark,ink,blue,orange,green,text,rect},q))return true
  }

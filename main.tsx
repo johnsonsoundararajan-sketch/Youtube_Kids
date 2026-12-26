@@ -3,18 +3,26 @@ import React,{useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import './style.css'
 import {Channel,Publishing,api} from './Publishing'
+import {VoiceSettings} from './VoiceSettings'
 const names=['John','Senior Akka','Ram','Siva','Priyanka','Meera','Aari','J']
 const masters=['John','Senior','Ram','SIva','Priyanka','Meera','Aari','J']
 const subjects=['Interesting Facts','Science','Technology','What If?','Custom topic','Custom script']
 const initial={vertical:false,duration:30,language:'Tamil',category:subjects[0],place:'Room',cast:[0]}
+async function storyJobRequest(path:string,method='GET',body?:any){
+ const response=await fetch(path,{method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined})
+ const data=await response.json()
+ if(!response.ok)throw Error(data.error||'Story generation request failed.')
+ return data
+}
 function Studio(){
  const [theme,Theme]=useState('Warm'),[topic,Topic]=useState(''),[script,Script]=useState('')
  const [repeat,Repeat]=useState(false),[provider,Provider]=useState('piper')
+ const [storyJob,StoryJob]=useState<any>()
  function explainStory(){
  reset();Ready(false)
  task('Preparing explanation',async n=>{
- const data=await api('/bilingual',{...config,topic,script,repeat})
- if(n===epoch.current){pairing.load(data);Ready(true);Repeat(false)}
+ const data=await storyJobRequest('/story-jobs','POST',{...config,topic,script,repeat})
+ if(n===epoch.current){StoryJob(data);window.history.replaceState(null,'','/?storyJob='+data.id);Repeat(false)}
  })
  }
  const [config,C]=useState(initial),[lines,L]=useState<any[]>([])
@@ -24,6 +32,8 @@ function Studio(){
  const [,Ready]=useState(false)
  const pairing=usePair(E),{pair}=pairing
  function reset(){
+ if(storyJob?.id)fetch('/story-jobs/'+storyJob.id,{method:'DELETE'}).catch(()=>{})
+ StoryJob(undefined)
  pairing.clear()
  S([]);epoch.current++;if(location.search)window.history.replaceState(null,"","/")
  if(job.current)fetch('/jobs/'+job.current,{method:'DELETE'}).catch(()=>{})
@@ -48,6 +58,16 @@ function Studio(){
  C({...initial,cast:[data.actor],category:data.category,vertical:data.vertical,place:'Room',duration:data.duration})
  }).catch(err=>E(err.message));return
  }
+ const storyJobId=new URLSearchParams(location.search).get('storyJob')
+ if(storyJobId){
+ const version=epoch.current
+ storyJobRequest('/story-jobs/'+storyJobId).then(data=>{
+ if(version!==epoch.current)return
+ StoryJob(data)
+ if(data.form){C({...initial,...data.form});Topic(data.form.topic||'');Script(data.form.script||'');Repeat(!!data.form.repeat)}
+ if(data.status==='complete'&&data.result){pairing.load(data.result);Ready(true);StoryJob(undefined);window.history.replaceState(null,'','/?episode='+data.result.id)}
+ }).catch(err=>E(err.message));return
+ }
  const id=new URLSearchParams(location.search).get('review')
  if(!id)return
  const n=epoch.current
@@ -58,10 +78,37 @@ function Studio(){
  T(![15,30,45,60,90,120,180,300].includes(duration));C({duration,language,place,category,cast,vertical});L(lines);P(plan);A(true);F(id);last.current=id
  }).catch(e=>E(e.message))
  },[])
+ React.useEffect(()=>{
+ if(!storyJob?.id||!['queued','running'].includes(storyJob.status))return
+ let live=true,timer:any
+ const poll=async()=>{
+  try{
+   const data=await storyJobRequest('/story-jobs/'+storyJob.id)
+   if(!live)return
+   StoryJob(data)
+   if(data.status==='complete'&&data.result){
+    pairing.load(data.result);Ready(true);StoryJob(undefined);window.history.replaceState(null,'','/?episode='+data.result.id);return
+   }
+  }catch(err:any){if(live)E(err.message)}
+  if(live)timer=setTimeout(poll,1300)
+ }
+ timer=setTimeout(poll,350)
+ return ()=>{live=false;clearTimeout(timer)}
+ },[storyJob?.id,storyJob?.status])
+ async function resumeStory(){
+  if(!storyJob?.id)return
+  try{StoryJob(await storyJobRequest('/story-jobs/'+storyJob.id+'/resume','POST',{}))}
+  catch(err:any){E(err.message)}
+ }
+ async function cancelStory(){
+  if(!storyJob?.id)return
+  try{StoryJob(await storyJobRequest('/story-jobs/'+storyJob.id,'DELETE'))}
+  catch(err:any){E(err.message)}
+ }
  const menu=(label:string,v:string,list:string[],fn:(value:string)=>void)=><label>{label}<select value={v} onChange={e=>fn(e.target.value)}>{list.map(x=><option key={x}>{x}</option>)}</select></label>
  return <><Channel channel={channel} set={H} report={E}/><main>
  <div className="hero"><small>TRIPLE CIRCUIT　 /　 EXPLAINS</small><h1>Teach it on the board</h1><p>One presenter, live diagrams and a narrated explanation.</p></div>
- <fieldset disabled={!!busy||pairing.locked}><section><h2>01　Production</h2>
+ <fieldset disabled={!!busy||pairing.locked||!!storyJob&&['queued','running'].includes(storyJob.status)}><section><h2>01　Production</h2>
  <div className="grid">{menu('Format',config.vertical?'YouTube Shorts · 9:16':'YouTube Video · 16:9',['YouTube Video · 16:9','YouTube Shorts · 9:16'],v=>change({vertical:v.includes('Shorts')}))}
  {menu('Duration',customTime?'Custom':config.duration+' seconds',[15,30,45,60,90,120,180,300].map(n=>n+' seconds').concat('Custom'),v=>{T(v==='Custom');change({duration:parseInt(v)||30})})}
  {customTime&&<label>Seconds<input type="number" min={1} max={600} value={config.duration} onChange={e=>change({duration:+e.target.value})}/></label>}
@@ -82,6 +129,16 @@ function Studio(){
  {pair.rows.map((r:any,i:number)=><div className="editions reading" key={i}>{[0,1].map(j=><div key={j}><strong>{i+1} · {r[j]}</strong><p lang={j?'en':'ta'}>{pair.variants[j?'English':'Tamil']?.script?.[i]||r[j+2]}</p></div>)}</div>)}
  {!pair.generation&&<button className="primary" disabled={pairing.locked} onClick={()=>pairing.start(provider,theme)}>Generate Video</button>}</>}
  </section></fieldset>
+ <VoiceSettings/>
+ {storyJob&&<section aria-live="polite"><h2>03　Story generation</h2>
+ <p role="status">{storyJob.stage} · {storyJob.completedChapters} / {storyJob.totalChapters||'—'} chapters · {storyJob.completedScenes} / {storyJob.totalScenes||'—'} scenes</p>
+ <div className="grid"><p>Tamil narration: {storyJob.tamilStatus}</p><p>English narration: {storyJob.englishStatus}</p><p>Visual registry: {storyJob.libraryStatus}</p><p>Provider limit: {storyJob.providerLimit||'none reported'}</p><p>Retry attempt: {storyJob.retryAttempt}</p></div>
+ {storyJob.retryAt&&<p>Next provider retry in {Math.max(0,Math.ceil((storyJob.retryAt-Date.now())/1000))} seconds.</p>}
+ {storyJob.error&&<p role="alert">{storyJob.error}</p>}
+ {!!storyJob.manualReview?.length&&<details><summary>Scenes requiring manual review</summary><ul>{storyJob.manualReview.map((item:any)=><li key={item.sceneId}>{item.sceneId} · {item.language} · {item.factId}: {item.reason}</li>)}</ul></details>}
+ {storyJob.resumeAvailable&&<button onClick={resumeStory}>Resume Generation</button>}
+ {['queued','running'].includes(storyJob.status)&&<button onClick={cancelStory}>Pause and save progress</button>}
+ </section>}
  {pair?.generation?<Screening pair={pair} locked={pairing.locked} channel={channel} report={E} retry={(lang:string,voiceOnly?:boolean)=>pairing.start(provider,theme,lang,voiceOnly)}/>:<>
  <section><h2>03　Production progress</h2>
  <div role="status">{steps.length?steps.map((s,i)=><div key={s}>{i<steps.length-1||film?'✓ ':error?'! ':'… '}{s}</div>):film?'Video ready':'Ready to generate'}</div>

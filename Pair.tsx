@@ -2,25 +2,33 @@ import React,{useState,useRef,useEffect} from 'react'
 import {api,Publishing} from './Publishing'
 const langs=['Tamil','English']
 function Result({lang,v,channel,report,retry,locked,topic}:any){
- const [verified,show]=useState(false),[problem,fail]=useState('')
+ const [verified,show]=useState(false),[problem,fail]=useState(''),[manifest,Manifest]=useState<any>()
  useEffect(()=>{
  if(v.state!=='ready')return
  let live=true
  api('/review',{id:v.id}).then(({plan})=>{
  if(plan.language!==lang||plan.id!==v.id||plan.explain.episode!==topic)throw Error('Output identity mismatch')
- if(live)show(true)
+ if(live){Manifest(plan);show(true)}
  }).catch(err=>{if(live)fail(err.message)})
  return ()=>{live=false}
  },[v.state,v.id])
  const url='/film/'+v.id
+ const voice=manifest?.voiceSettings?.provider==='edge-tts'?manifest.voiceSettings.voice:v.voice||lang
+ const scenes=manifest?.lines?.map((line:any,i:number)=>({scene:i+1,text:line.text,elements:line.board?.elements?.map((element:any)=>typeof element==='string'?element:element.id)||[line.board?.image||line.board?.type||'no diagram ID']}))||v.selectedElements||[]
  return <div className="edition" data-language={lang}>
  <h3>{lang} Version</h3>
- <p role="status">{problem||v.error|| (verified?v.duration+' seconds · '+(v.voice||lang):v.stage||v.state)}</p>
+ <p role="status">{problem||v.error|| (verified?v.duration+' seconds'+(v.requestedDuration&&v.duration!==v.requestedDuration?' (selected '+v.requestedDuration+'s)':'')+' · '+(v.voice||lang):v.stage||v.state)}</p>
  {v.state==='running'&&<progress max={100} value={Math.max(0,v.progress||0)}/>}
+ <details><summary>Generation details</summary>
+ <p>Voice: {voice} · provider {manifest?.voiceSettings?.provider||v.voiceSettings?.provider||'existing configured engine'} · character {manifest?.voiceSettings?.characterId||v.voiceSettings?.characterId||'—'} · base rate {manifest?.voiceSettings?.rate??v.voiceSettings?.rate??'engine default'}% · pitch {manifest?.voiceSettings?.pitch??v.voiceSettings?.pitch??'engine default'} Hz · expression variation {manifest?.voiceSettings?.expressionEnabled||v.voiceSettings?.expressionEnabled?'enabled':'disabled'}.</p>
+ <p>Audio: {manifest?.audioHash?'generated and verified':v.audioStatus||'pending'} · video: {verified?'export verified':v.stage|| (v.state==='failed'?'not exported':'pending')} · requested scenes {scenes.length}.</p>
+ <ol>{scenes.map((scene:any,i:number)=><li key={i}>{scene.text?scene.text+' — ':''}{scene.elements.join(', ')}</li>)}</ol>
+ {verified?<p>Missing or failed export elements: none.</p>:v.state==='failed'&&<p>Selected elements: export incomplete. Error: {v.error}</p>}
+ </details>
  {verified&&<><video key={v.id} controls playsInline preload="metadata" src={url}/>
  <div className="row"><a href={url} download={'triple-circuit-'+topic+'-'+(lang==='Tamil'?'ta':'en')+'.mp4'}>Download MP4</a>
- <button disabled={locked} onClick={()=>retry(lang,true)}>Regenerate {lang} voice</button>
- <button disabled={locked} onClick={()=>retry(lang,false)}>Regenerate {lang} video</button></div>
+ <button disabled={locked} onClick={()=>retry(lang,true)}>Regenerate {lang} voice + video</button>
+ <button disabled={locked} onClick={()=>retry(lang,false)}>Re-render {lang} video</button></div>
  <Publishing education id={v.id} channel={channel} report={report}/></>}
  {(problem||v.state==='failed')&&<button disabled={locked} onClick={()=>retry(lang)}>Retry {lang}</button>}
  </div>

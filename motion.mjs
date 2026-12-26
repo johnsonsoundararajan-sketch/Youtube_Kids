@@ -1,4 +1,10 @@
 export const actions = ['Auto', 'Stand', 'Ask', 'Shrug', 'Reveal', 'Wave', 'Point', 'Cross arms', 'Nod', 'Laugh', 'Surprise', 'Confusion', 'Walk', 'Run', 'Sit', 'Stand up'];
+export function speakingActor(lineActor, cue, cast) {
+    const actor = cue?.actor ?? lineActor;
+    if (!cast.includes(actor))
+        throw Error('Invalid body or speaker track');
+    return actor;
+}
 export function direct(l, place, index) {
     if (l.action && l.action !== 'Auto')
         return l.action;
